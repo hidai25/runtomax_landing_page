@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      effectiveDate="November 24, 2026"
+      effectiveDate="November 30, 2026"
       intro={
         <p>
           RunToMax is a running app for iPhone and Apple Watch. It does not
@@ -261,8 +261,9 @@ export default function PrivacyPage() {
         When workout delivery is enabled and you approve a send, the data sent
         to Garmin consists of the workout name and description, running steps
         such as warm-up, intervals and recovery, prescribed duration or distance,
-        selected pace or heart-rate targets, and scheduled calendar dates. These
-        targets can reflect your training settings. Delivery also requires
+        selected pace, heart-rate, or prescribed power targets (in watts), and
+        scheduled calendar dates. These targets can reflect your training
+        settings. Delivery also requires
         records of the corresponding RunToMax session, Garmin workout and
         calendar identifiers, and send or update status. It does not require
         sending your raw workout history, GPS routes, sleep, HRV or other raw
