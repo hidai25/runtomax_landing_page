@@ -418,9 +418,11 @@ export default function PrivacyPage() {
       </p>
       <p>
         <strong>What RunToMax sends to Strava.</strong> The runs you record
-        with RunToMax, as a run file: route, time, distance, pace, heart rate
-        and, when they were recorded, cadence, power and elevation. A run is
-        sent when you ask for it, or automatically after each run while{" "}
+        with RunToMax, as a run file: route, elevation, time, distance, pace,
+        laps, heart rate, calories and, when they were recorded, cadence, power
+        and running form. A treadmill run is sent as a summary: name, duration
+        and distance. A run is sent when you ask for it, or automatically after
+        each run while{" "}
         <strong>Auto-Sync after run</strong> is on. If you turn on shoe
         matching, RunToMax also sets the pair on the activities it sent.
       </p>
@@ -1032,9 +1034,11 @@ export default function PrivacyPage() {
         <p>
           <strong>Ce que RunToMax envoie à Strava.</strong> Les sorties que
           vous enregistrez avec RunToMax, sous forme de fichier : parcours,
-          durée, distance, allure, fréquence cardiaque et, lorsqu’elles ont
-          été enregistrées, cadence, puissance et altitude. Une sortie est
-          envoyée quand vous le demandez, ou automatiquement après chaque
+          altitude, durée, distance, allure, tours, fréquence cardiaque,
+          calories et, lorsqu’elles ont été enregistrées, cadence, puissance
+          et technique de course. Une sortie sur tapis est envoyée sous forme
+          de résumé : nom, durée et distance. Une sortie est envoyée quand
+          vous le demandez, ou automatiquement après chaque
           sortie tant que l’envoi automatique est activé. Si vous activez
           l’association des chaussures, RunToMax indique aussi la paire sur
           les activités qu’il a envoyées.
