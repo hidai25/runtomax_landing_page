@@ -185,3 +185,15 @@ Apple’s US listing showed 1.4.3. The archived iPhone and embedded Watch apps b
 ## Running shoe mileage guide, November 30, 2026
 
 Apple’s US lookup reports 1.4.4. The iPhone and embedded Watch apps in the November 29 archive both report 1.4.4 (68). At release revision `a38c6352`, the iPhone’s You tab links to the shoe library under Gear and routes. The library exposes Already run, Default pair and Choose shoes on Apple Watch. The Watch picker requires an enabled configuration and an active pair. The saved workout exposes the Shoes, flyover, export section and shoe assignment. The release-source shoe harness passed 35 tests. The synthetic mileage walkthrough was performed for the earlier release as recorded in the research notes. No physical Watch workout was recorded for this check. [US release listing](https://apps.apple.com/us/app/id6767669260) · [Research and checks](guide-research/2026-11-12-shoe-mileage.md)
+
+## Strava early access and free shoe library, published November 30, 2026
+
+Published on the owner's instruction ahead of the 1.4.5 release, so the pages are in place when that build goes to App Review. Apple's US lookup reported 1.4.4 at the time; every claim is therefore scoped to version 1.4.5 ("from version 1.4.5"). The claims describe app PR #687 (`feat/strava-early-access`). Re-check them against the 1.4.5 archive once it exists, and correct this site if the release differs.
+
+- Strava is upload only: `StravaDataPolicy.importIsAvailable = false`, scopes `read,activity:write` (`StravaConfig.scopes`), plus `profile:read_all` only for shoe matching. Older imports are removed by `StravaImportedDataPurge`.
+- Early access: Release builds open Strava with a code (`StravaEarlyAccess.isAvailable`, Settings, Connections). TestFlight and App Review installs have it open.
+- Free: no Strava path checks payment, and Strava is not on the paywall (release check rule `strava-is-never-paid`). The shoe library is free (`LibraryRootView.LibrarySection.shoes.requiresSubscription == false`).
+- Cache: Strava name seven days, shoe list 48 hours (`StravaDataPolicy`). Nothing read from Strava is in account sync (`TrainingSyncArchive.portableDayResults`; `strava.shoes.v1` is not a synced key).
+- Disconnect path and wording: Settings, Connections, Strava card, Disconnect; status line confirms the Strava data on the phone was deleted.
+- Server log: when this was published the live Worker still wrote each Strava notice (athlete id, activity id, changed fields) to Cloudflare's Workers Logs. The privacy page therefore says the service "records it in an operational log that is kept for a limited time". Once the Worker change in app PR #687 is deployed, the log holds only the kind and time of a notice: tighten the sentence, in English and French, to say so.
+- The rule-by-rule record is `STRAVA_API_COMPLIANCE.md` in the app repo. Strava API Policy 6.5 requires the usage-data paragraph on the privacy page; 9.2 requires the two third-party sentences in the terms.

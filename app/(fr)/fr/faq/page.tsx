@@ -51,7 +51,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Est-ce synchronisé avec Strava ?",
-    a: "La synchronisation directe avec Strava ne fait pas partie de la version publique 1.4. La synchronisation Strava est réservée aux testeurs des versions TestFlight compatibles. Chaque course est écrite dans Apple Santé, et les courses peuvent être exportées en fichiers FIT en attendant.",
+    a: "À partir de la version 1.4.5, RunToMax peut envoyer vers Strava chaque sortie que vous enregistrez. Cette connexion est en accès anticipé : elle n’est ouverte qu’à un petit nombre de coureurs pour l’instant, et elle est gratuite. RunToMax n’importe pas de sorties depuis Strava. Chaque sortie est aussi écrite dans Apple Santé.",
   },
   {
     q: "Quelles langues sont prises en charge ?",

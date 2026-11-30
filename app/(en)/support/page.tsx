@@ -53,23 +53,26 @@ export default function SupportPage() {
         (Settings → About), and what you were doing when it happened.
       </p>
 
-      {/* Strava section PARKED until the Strava API app is approved and the
-          feature flag ships ON in production (see the app repo's Strava
-          unlock checklist). Documenting a disconnect flow for a feature the
-          store build doesn't have reads as inaccurate metadata to App Review
-          — restore this block the day Strava goes live.
+      {/* Strava: the connection is in the App Store build from 1.4.5, in
+          early access (opened by a code). Published with the 1.4.5
+          submission (owner, 2026-11-30), so the wording is scoped to that
+          version. */}
       <h2>Disconnecting Strava</h2>
       <p>
-        In the app: <strong>Settings → Strava → Disconnect</strong>. This
-        deletes the stored authorization tokens from your device and stops any
-        further uploads.
+        The Strava connection is in early access from version 1.4.5. In the
+        app: <strong>Settings → Connections → Strava → Disconnect</strong>.
+        This withdraws RunToMax&apos;s access on Strava, deletes the
+        authorization and the Strava data on your iPhone, and stops any
+        further uploads. The app tells you when it is done.
       </p>
       <p>
-        You can also revoke RunToMax&apos;s access directly from Strava at
-        strava.com/settings/apps. Activities already uploaded to Strava stay
-        there until you delete them on Strava.
+        You can also remove RunToMax directly on Strava at{" "}
+        <a href="https://www.strava.com/settings/apps" target="_blank" rel="noreferrer">
+          strava.com/settings/apps
+        </a>
+        . Runs already sent to Strava stay there until you delete them on
+        Strava.
       </p>
-      */}
 
       <h2>Free use and the Pro trial</h2>
       <p>
