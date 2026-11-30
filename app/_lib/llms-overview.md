@@ -11,7 +11,7 @@
 - Price (US): RunToMax Pro is $29.99 a year or $5.99 a month, billed by Apple, with a free trial for eligible runners; it renews automatically unless cancelled. Apple shows the local price and trial terms before purchase. Free without a subscription: Apple Watch and iPhone recording, Garmin run import, history, Apple Health and export, and the first week of every plan.
 - Pro includes: the rest of a plan after week 1, recovery-aware coaching, analysis, structured workouts, custom watch screens, sending workouts to Garmin, and optional cloud coaching.
 - Cloud coaching is opt-in and only writes the longer coach notes; plans, paces, verdicts, scores and readiness are computed on the iPhone. Garmin data is never sent to a cloud AI.
-- Strava: sync is limited to TestFlight builds and is not in the App Store version.
+- Strava: from version 1.4.5, RunToMax can send the runs it records to Strava. The connection is free and in early access for a small number of runners. RunToMax does not import runs from Strava.
 - Data: no account required to record, no ads, no data sale. Optional Sign in with Apple training-history sync is off until the runner turns it on. See the privacy policy.
 - Developer: Hidai Bar-Mor, independent developer.
 

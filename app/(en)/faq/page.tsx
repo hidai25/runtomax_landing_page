@@ -51,7 +51,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Does it sync with Strava?",
-    a: "Not in the App Store version yet. Strava sync is available only to testers in supported TestFlight builds. Every run is written to Apple Health, and runs can be exported as FIT files in the meantime.",
+    a: "From version 1.4.5, RunToMax can send each run you record to Strava. The connection is in early access: it is open to a small number of runners for now, and it is free. RunToMax does not import runs from Strava. Every run is also written to Apple Health.",
   },
   {
     q: "Which languages does it support?",

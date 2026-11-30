@@ -32,7 +32,7 @@ export default function ShoeMileageGuide() {
         <p>If you use a note or spreadsheet, start a row for each pair with its current total. After a run, add the distance to the row for the shoes you wore. If you use Strava, open <strong>You → Profile → Gear</strong> to add your shoes. You can set one pair as the default for road runs and another for trail runs.</p>
         <h2>Carry your existing mileage into RunToMax</h2>
         <ol className="list-decimal space-y-3 pl-5">
-          <li>In RunToMax Pro on iPhone, open <strong>You</strong>. Under <strong>Gear and routes</strong>, tap <strong>Shoes</strong>. If you already have a pair, the row can show its name instead.</li>
+          <li>In RunToMax on iPhone, open <strong>You</strong> (the shoe library is free from version 1.4.5; earlier versions need Pro). Under <strong>Gear and routes</strong>, tap <strong>Shoes</strong>. If you already have a pair, the row can show its name instead.</li>
           <li>Tap <strong>Add a pair</strong> and give it a name you’ll recognize. If you rotate two pairs of the same model, use names like “Blue daily” and “White race.”</li>
           <li>In <strong>Already run</strong>, enter the distance from your old log in the unit shown. Leave it at zero for a new pair, then tap <strong>Save</strong>.</li>
         </ol>
