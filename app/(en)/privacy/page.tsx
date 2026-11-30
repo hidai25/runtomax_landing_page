@@ -437,17 +437,20 @@ export default function PrivacyPage() {
         permissions; RunToMax never requests or receives your Strava password.
         The authorization is stored in your iPhone&apos;s Keychain. Your Strava
         name is kept on your iPhone for at most seven days between reads, and
-        your shoe list for at most 48 hours. Nothing read from Strava is stored
-        on RunToMax servers, included in account sync, sent to Google Gemini or
-        any other AI service, used for analytics, or combined with other data.
+        your shoe list for at most 48 hours. Nothing the app reads from Strava
+        is stored on RunToMax servers, included in account sync, sent to Google
+        Gemini or any other AI service, used for analytics, or combined with
+        other data.
       </p>
       <p>
         To sign in and to renew the authorization, the app goes through a
         RunToMax service hosted on Cloudflare, so that the app does not carry
         the connection&apos;s secret key. The service passes the result back to
         your iPhone and does not store it. Strava may also notify the service
-        of events on your account, such as a withdrawn authorization; the
-        service keeps only the kind and time of each notice.
+        of events on your account, such as a new activity or a withdrawn
+        authorization. The service acknowledges each notice and records it in
+        an operational log that is kept for a limited time; it keeps no other
+        copy.
       </p>
       <p>
         <strong>Stopping and deleting.</strong> In the app, open{" "}
@@ -1056,7 +1059,7 @@ export default function PrivacyPage() {
           passe Strava. L’autorisation est conservée dans le trousseau de
           votre iPhone. Votre nom Strava est gardé sur votre iPhone sept jours
           au plus entre deux lectures, et votre liste de chaussures 48 heures
-          au plus. Rien de ce qui est lu sur Strava n’est conservé sur les
+          au plus. Rien de ce que l’app lit sur Strava n’est conservé sur les
           serveurs de RunToMax, inclus dans la synchronisation du compte,
           envoyé à Google Gemini ou à un autre service d’IA, utilisé à des fins
           statistiques, ni combiné à d’autres données.
@@ -1066,9 +1069,11 @@ export default function PrivacyPage() {
           passe par un service RunToMax hébergé chez Cloudflare, afin de ne
           pas contenir la clé secrète de la connexion. Ce service renvoie le
           résultat à votre iPhone sans le conserver. Strava peut aussi lui
-          signaler des événements de votre compte, par exemple une
-          autorisation retirée ; le service n’en garde que la nature et
-          l’heure.
+          signaler des événements de votre compte, par exemple une nouvelle
+          activité ou une autorisation retirée. Le service accuse réception
+          de chaque signalement et l’inscrit dans un journal technique
+          conservé pendant une durée limitée ; il n’en garde aucune autre
+          copie.
         </p>
         <p>
           <strong>Arrêter et supprimer.</strong> Dans l’app, ouvrez{" "}

@@ -54,9 +54,9 @@ export default function SupportPage() {
       </p>
 
       {/* Strava: the connection is in the App Store build from 1.4.5, in
-          early access (opened by a code). Publish this block only once 1.4.5
-          is live: documenting a flow the store build doesn't have reads as
-          inaccurate metadata to App Review. */}
+          early access (opened by a code). Published with the 1.4.5
+          submission (owner, 2026-11-30), so the wording is scoped to that
+          version. */}
       <h2>Disconnecting Strava</h2>
       <p>
         The Strava connection is in early access from version 1.4.5. In the
