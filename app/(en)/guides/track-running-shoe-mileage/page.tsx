@@ -25,7 +25,7 @@ export default function ShoeMileageGuide() {
       <h1 className="font-bebas text-5xl uppercase leading-none md:text-7xl">{guide.title}</h1>
       <GuideDetails guide={guide} />
       <div className="mt-8 rounded-2xl border border-[#1FE26C]/25 bg-[#1FE26C]/[0.07] p-6">
-        <p className="text-lg leading-relaxed"><strong>Give each pair a starting distance, then assign new runs to the pair you wore.</strong> If you switch watches halfway through a pair’s life, you can carry its mileage forward without re-entering every old workout.</p>
+        <p className="text-lg leading-relaxed"><strong>Switching from Garmin? Copy the total distance for each pair before your first Apple Watch run.</strong> Use those totals as your starting point. For each new run, add its distance only to the shoes you wore.</p>
       </div>
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
         <p>A <a href="https://www.reddit.com/r/AppleWatch/comments/1wx6f02/shoe_mileage_tracking/">runner switching from Garmin to Apple Watch</a> missed tracking mileage for each pair. If you already keep your runs in Strava, its gear log lets you change the shoes on an individual activity. <a href="https://support.strava.com/en-us/articles/15402143-how-do-i-add-gear-to-my-activities-on-strava">Strava’s gear instructions</a></p>
