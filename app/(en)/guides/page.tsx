@@ -18,7 +18,7 @@ const garminTreadmill = guideDefinitions.garminTreadmill;
 const guides = [
   {
     href: guideDefinitions.exportRun.path,
-    category: "Apple Watch · Strava and file export",
+    category: "Apple Watch · Workout export",
     title: guideDefinitions.exportRun.title,
     description: guideDefinitions.exportRun.description,
     date: guideDefinitions.exportRun.published,

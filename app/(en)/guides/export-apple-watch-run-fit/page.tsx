@@ -25,26 +25,21 @@ export default function ExportRunGuide() {
       <h1 className="font-bebas text-5xl uppercase leading-none md:text-7xl">{guide.title}</h1>
       <GuideDetails guide={guide} />
       <div className="mt-8 rounded-2xl border border-[#1FE26C]/25 bg-[#1FE26C]/[0.07] p-6">
-        <p className="text-lg leading-relaxed"><strong>If you recorded the run in Apple’s Workout app in the past 30 days, open Strava on your iPhone and import that one workout from Health.</strong> You can leave automatic uploads off. For an older run, or one recorded with RunToMax, you can upload a workout file instead.</p>
+        <p className="text-lg leading-relaxed"><strong>If your coach wants to see your splits, send a screenshot of the split table. If they want to open the run in their training software, send a FIT file.</strong> You can export a single saved run from RunToMax on your iPhone and share it directly with your coach.</p>
       </div>
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
-        <p>One runner’s 10-mile personal best never appeared on Strava, even though their other workouts that day did. Before entering the distance by hand, look in Fitness on your iPhone for the original recording. Match the date, start time and distance. That recording may still contain the splits and route you want. <a href="https://www.reddit.com/r/Strava/comments/1e7ikmp/apple_watch_not_syncing_every_run_to_strava/">The runner’s question.</a></p>
-        <h2>Import a recent Apple Workout run into Strava</h2>
+        <p>An Apple Watch runner working with a remote coach could share the workout summary, but their coach wanted the pace and heart rate for each split. A finish time and average pace alone couldn’t answer that question. <a href="https://www.reddit.com/r/AppleWatch/comments/130dxlj">Read the runner’s question.</a></p>
+        <h2>Which splits does your coach want?</h2>
+        <p>For an easy run, a coach might ask for kilometre or mile splits. For six 400 m repeats, they probably want the six work intervals and their recoveries. Check the heading above the numbers before taking your screenshot. Crop it to the relevant rows if you prefer to keep your route private.</p>
+        <h2>Export one run from RunToMax on iPhone</h2>
         <ol className="list-decimal space-y-3 pl-5">
-          <li>In Strava on iPhone, open <strong>Settings → Manage Apps and Devices → Health</strong>. Connect Apple Health if prompted and allow access to workouts. If you want the map, also allow access to workout routes.</li>
-          <li>Find the activity by date and tap <strong>Import</strong> beside that run. You can keep <strong>Automatic Uploads</strong> off.</li>
-          <li>Open the activity on Strava and check the start time and distance. If you already see the correct run, you’re done.</li>
+          <li>Open <strong>Runs</strong> and select the recording. Check the date, start time and distance, especially if you also logged a separate warm-up.</li>
+          <li>Open the <strong>•••</strong> menu and tap <strong>Export file</strong>. If you’re using the export controls in the recorded-run details, tap <strong>Export FIT</strong>, then <strong>Share file</strong>.</li>
+          <li>Choose <strong>Save to Files</strong> to keep the <strong>.fit</strong> file, or send it to your coach using the iPhone share sheet. Your coach can open it in software that accepts FIT activity files. The file can include your GPS route and heart rate, so check the recipient before sending.</li>
         </ol>
-        <p>Strava’s Health import lists eligible activities recorded by Apple’s own Workout app within the past 30 days. A run recorded by another watch app can appear in Fitness and still be absent from that list. <a href="https://support.strava.com/en-us/articles/15402024-apple-health-and-strava">Strava’s Apple Health import instructions.</a></p>
-        <h2>Upload an older run or a RunToMax recording</h2>
-        <p>If you already have the original FIT file, skip straight to the uploader. If the run is available in RunToMax on your iPhone, you can create a file for just that run without linking your RunToMax and Strava accounts.</p>
-        <ol className="list-decimal space-y-3 pl-5">
-          <li>In RunToMax, open <strong>Runs</strong> and select the saved run. Tap the <strong>•••</strong> menu and choose <strong>Export file</strong>. If you’re using the export controls in the recorded-run details instead, tap <strong>Export FIT</strong>, then <strong>Share file</strong>.</li>
-          <li>Choose <strong>Save to Files</strong> or AirDrop the file to your computer. Keep the <strong>.fit</strong> file. It carries the workout data available for that recording and may include your route and heart rate.</li>
-          <li>Sign in to <a href="https://www.strava.com/upload/select">Strava’s web file uploader</a> and choose the file. Review the activity and its visibility before saving. Strava accepts FIT files containing workout data up to 25 MB. <a href="https://support.strava.com/en-us/articles/15402066-how-do-i-get-my-activities-to-strava">Supported files and limits.</a></li>
-        </ol>
-        <h2>What if the run arrives without a map?</h2>
-        <p>Check whether the original outdoor workout has a map in Fitness. If it does, check route access for the app reading the workout. A file can only carry the GPS points available to the exporter. If the original has no route, uploading it again cannot recreate the streets you ran. <Link href="/guides/apple-watch-run-map-missing/">Check why an Apple Watch run has no map.</Link></p>
+        <h2>Why does the exported file show just one lap?</h2>
+        <p>RunToMax uses the laps available from the Watch recording. If that lap data is missing, it can write a single lap for the whole run. Your coach could see the correct overall time and distance without seeing the six individual repeats. If the original recording app still shows those splits, send a screenshot of that table as well.</p>
+        <p>For your next interval session, set up the work and recovery steps before you start. <Link href="/guides/interval-workouts-apple-watch/">How to build an interval workout for Apple Watch.</Link></p>
       </div>
       <a href={download} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax for iPhone and Apple Watch</a>
     </article>

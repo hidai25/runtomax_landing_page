@@ -3,8 +3,8 @@ import { OG_IMAGE, SITE_URL } from "./site";
 export const guides = {
   exportRun: {
     path: "/guides/export-apple-watch-run-fit/",
-    title: "Apple Watch run missing from Strava? How to upload one workout",
-    description: "Find a missing Apple Watch run, import just that activity in Strava, or export a FIT file from RunToMax when the run is older or came from another app.",
+    title: "How to export one Apple Watch run as a FIT file for your coach",
+    description: "Share a single run from your iPhone. See when a screenshot is enough, how to export a FIT file in RunToMax, and why a coach might see only one lap.",
     release: "1.4.4", devices: "iPhone and Apple Watch",
     published: "2026-12-01", updated: "2026-12-01",
   },
