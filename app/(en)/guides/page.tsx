@@ -17,6 +17,14 @@ const waterLock = guideDefinitions.waterLock;
 const garminTreadmill = guideDefinitions.garminTreadmill;
 const guides = [
   {
+    href: guideDefinitions.runningPauses.path,
+    category: "Apple Watch · Run timing",
+    title: guideDefinitions.runningPauses.title,
+    description: guideDefinitions.runningPauses.description,
+    date: guideDefinitions.runningPauses.published,
+    dateLabel: new Date(`${guideDefinitions.runningPauses.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
+  {
     href: guideDefinitions.shoeMileage.path,
     category: "Apple Watch · Running gear",
     title: guideDefinitions.shoeMileage.title,

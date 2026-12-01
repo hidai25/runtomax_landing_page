@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  runningPauses: {
+    path: "/guides/apple-watch-running-auto-pause/",
+    title: "Should you pause your Apple Watch run at traffic lights?",
+    description: "See how a red light changes your average pace, when to use elapsed time, and where to turn Auto-Pause on or off in Apple Workout and RunToMax.",
+    release: "1.4.4", devices: "iPhone and Apple Watch",
+    published: "2026-12-01", updated: "2026-12-01",
+  },
   shoeMileage: {
     path: "/guides/track-running-shoe-mileage/",
     title: "How to track running shoe mileage with an Apple Watch",

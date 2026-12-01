@@ -197,3 +197,11 @@ Published on the owner's instruction ahead of the 1.4.5 release, so the pages ar
 - Disconnect path and wording: Settings, Connections, Strava card, Disconnect; status line confirms the Strava data on the phone was deleted.
 - Server log: the Worker change from app PR #687 was deployed on December 1, 2026 (version `cf6d7ebd`). Checked live the same day with a made-up event: the log line holds `kind`, `object_type`, `aspect_type`, `event_time` and `idMismatch` only. The privacy page says the service keeps only the kind and time of a notice. Log lines written before that deploy still carried athlete and activity identifiers; they expire with Cloudflare's own log retention.
 - The rule-by-rule record is `STRAVA_API_COMPLIANCE.md` in the app repo. Strava API Policy 6.5 requires the usage-data paragraph on the privacy page; 9.2 requires the two third-party sentences in the terms.
+
+## December 1, 2026 · Apple Watch run pauses
+
+The [US App Store lookup](https://itunes.apple.com/lookup?id=6767669260&country=us) returned 1.4.4. Both iPhone and embedded Watch bundle metadata in its submission archive show 1.4.4 (68). Checked submission source `a38c6352` rather than the development branch.
+
+- Watch `Views/SettingsView.swift:37,317–318` puts Auto-Pause in Workout → Session. `Model/WorkoutManager.swift:6606–6615,8234–8259` limits automatic resume to automatic pauses and skips auto-pause during an interval workout.
+- iPhone `Views/WorkoutDetailView.swift:825–843` renders elapsed time and pace conditionally in the recorded-run summary. `Model/AppModel.swift:2193–2231` implements active plus recorded pauses bounded by wall time and scales average pace for elapsed time.
+- These are release-source and archive checks. No physical stop, restart latency, or GPS-accuracy claim is made. The 50-minute run plus five minutes waiting is arithmetic, not a captured workout.
