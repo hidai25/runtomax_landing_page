@@ -197,3 +197,12 @@ Published on the owner's instruction ahead of the 1.4.5 release, so the pages ar
 - Disconnect path and wording: Settings, Connections, Strava card, Disconnect; status line confirms the Strava data on the phone was deleted.
 - Server log: the Worker change from app PR #687 was deployed on December 1, 2026 (version `cf6d7ebd`). Checked live the same day with a made-up event: the log line holds `kind`, `object_type`, `aspect_type`, `event_time` and `idMismatch` only. The privacy page says the service keeps only the kind and time of a notice. Log lines written before that deploy still carried athlete and activity identifiers; they expire with Cloudflare's own log retention.
 - The rule-by-rule record is `STRAVA_API_COMPLIANCE.md` in the app repo. Strava API Policy 6.5 requires the usage-data paragraph on the privacy page; 9.2 requires the two third-party sentences in the terms.
+
+## December 1, 2026 · Export one Apple Watch run
+
+The US App Store lookup returned 1.4.4. The matching submission archive contains iPhone and Watch version 1.4.4 (68), source revision `a38c6352`. The Watch records the workout and the file steps in the guide take place on iPhone. These are release-source checks. No personal workout or end-to-end device export was used.
+
+- `runtomax/Views/WorkoutDetailView.swift:638–650,1096,1163–1168,5623–5626,8662–8691` gates the Export file menu by the available recording, prepares a single FIT file and presents the system share sheet.
+- `runtomax/Views/WorkoutDetailView.swift:1023–1032` and `runtomax/Views/BasicWorkoutDetailView.swift:86–117` expose Export FIT and Share file in the recorded-run view. `RunExportService.swift` provides the local file path without a direct Strava connection. A stored summary can have fewer fields than the original.
+
+- At the same release, `runtomax/Model/FITExporter.swift:576` selects available watch laps or a whole-run lap fallback. `Shared/FeatureFlags.swift:206` gates the direct Strava integration in release builds. The guide describes local export and the iPhone share sheet.
