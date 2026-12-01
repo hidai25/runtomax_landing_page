@@ -15,7 +15,7 @@ export default function TermsPage() {
   return (
     <LegalLayout
       title="Terms of Service"
-      effectiveDate="October 5, 2026"
+      effectiveDate="November 30, 2026"
       intro={
         <p>
           These Terms govern your use of the RunToMax iPhone and Apple Watch
@@ -30,7 +30,7 @@ export default function TermsPage() {
         individual sole developer who operates RunToMax (&quot;RunToMax,&quot;
         &quot;we,&quot; &quot;us&quot;). By installing or using the RunToMax
         app you agree to these Terms and to our{" "}
-        <a href="/privacy">Privacy Policy</a>.
+        <a href="/privacy/">Privacy Policy</a>.
       </p>
 
       <h2>2. Eligibility</h2>
@@ -59,8 +59,10 @@ export default function TermsPage() {
         iPhone, computes training metrics, generates adaptive plans, and
         offers Apple WeatherKit context and optional Google Gemini cloud
         coaching. Recording is free; coaching features are offered as
-        described in section 5. Purchases use Apple StoreKit. The launch version does not
-        provide a public Strava integration or use RevenueCat. Your training
+        described in section 5. Purchases use Apple StoreKit. The app does not
+        use RevenueCat. From version 1.4.5, an optional Strava connection in
+        early access can send the runs you record to your Strava account, at
+        no charge. Your training
         history is stored through Apple HealthKit and local app storage. A
         RunToMax proxy, which holds the Gemini API key server-side so the app
         never carries it, processes minimized cloud-coaching requests
@@ -149,7 +151,7 @@ export default function TermsPage() {
         device security and for configuring Apple Health backup or sync if you
         wish to preserve Health data. If you explicitly
         enable cloud coaching, the minimized data described in the{" "}
-        <a href="/privacy">Privacy Policy</a> is processed to provide that
+        <a href="/privacy/">Privacy Policy</a> is processed to provide that
         feature.
       </p>
 
@@ -201,7 +203,7 @@ export default function TermsPage() {
       <h2>9. Third-party services</h2>
       <p>
         RunToMax uses services operated by Apple and, depending on your
-        choices, Google Gemini and PostHog. Those services have their own terms
+        choices, Google Gemini, PostHog and Strava. Those services have their own terms
         and privacy policies. RunToMax is not responsible for the availability,
         accuracy, or content of third-party services. If you enable cloud
         coaching, you agree to{" "}
@@ -213,6 +215,11 @@ export default function TermsPage() {
           Google&apos;s Gemini API Additional Terms
         </a>
         .
+      </p>
+      <p>
+        If you connect Strava, your use of Strava stays subject to
+        Strava&apos;s own Terms of Service and Privacy Policy. You can withdraw
+        the connection at any time in the app or in your Strava settings.
       </p>
 
       <h2>10. Intellectual property</h2>
@@ -226,7 +233,7 @@ export default function TermsPage() {
         You retain ownership of the workout data you generate. By using
         cloud coaching, you grant us the limited right to transmit the
         minimized data described in our{" "}
-        <a href="/privacy">Privacy Policy</a> to those services on your
+        <a href="/privacy/">Privacy Policy</a> to those services on your
         behalf, solely so the integration can function.
       </p>
 
@@ -248,6 +255,13 @@ export default function TermsPage() {
         reliability, and uninterrupted operation. We do not warrant that GPS,
         heart rate, or any computed metric will be accurate.
       </p>
+      <p>
+        This disclaimer is also made on behalf of the third-party service
+        providers whose services the app uses, including Strava. To the
+        maximum extent permitted by law, they give you no warranty of any kind
+        through RunToMax, including the implied warranties of merchantability,
+        fitness for a particular purpose, and non-infringement.
+      </p>
 
       <h2>13. Limitation of liability</h2>
       <p>
@@ -261,6 +275,12 @@ export default function TermsPage() {
         exceed the greater of (a) the amount you paid us through the App
         Store for RunToMax in the twelve months before the claim, or (b) USD
         $50.
+      </p>
+      <p>
+        To the maximum extent permitted by law, the third-party service
+        providers whose services the app uses, including Strava, will not be
+        liable to you for any consequential, special, punitive, or indirect
+        damages arising out of or related to your use of the app.
       </p>
 
       <h2>14. Indemnification</h2>

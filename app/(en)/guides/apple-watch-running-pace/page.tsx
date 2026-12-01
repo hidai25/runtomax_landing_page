@@ -37,6 +37,7 @@ export default function RunningPaceGuide() {
         <h2>Why the numbers can disagree</h2>
         <p>A short window reacts sooner; a longer average changes more slowly. Both your changes of speed and the recorded distance affect the result. A believable average at the finish does not prove every live reading was accurate.</p>
         <p>One runner describes exactly that frustration: <a href="https://www.reddit.com/r/AppleWatchFitness/comments/1rol02b/pace_all_over_the_place/">jumping live pace, but a plausible final average</a>. It is an individual report, not a diagnosis of their Watch or evidence that every model behaves that way.</p>
+        <p>If the difference shows up after you stop at crossings, see <Link href="/guides/apple-watch-running-auto-pause/">how traffic-light pauses change average and elapsed pace</Link>.</p>
         <h2>Choose a field for the question you have</h2>
       </div>
       <dl className="mt-5 grid gap-4 sm:grid-cols-2">
