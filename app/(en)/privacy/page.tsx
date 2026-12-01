@@ -448,9 +448,9 @@ export default function PrivacyPage() {
         the connection&apos;s secret key. The service passes the result back to
         your iPhone and does not store it. Strava may also notify the service
         of events on your account, such as a new activity or a withdrawn
-        authorization. The service acknowledges each notice and records it in
-        an operational log that is kept for a limited time; it keeps no other
-        copy.
+        authorization. The service acknowledges each notice and keeps only
+        its kind and time in an operational log: no athlete or activity
+        identifier, and none of the notice&apos;s content.
       </p>
       <p>
         <strong>Stopping and deleting.</strong> In the app, open{" "}
@@ -1071,9 +1071,9 @@ export default function PrivacyPage() {
           résultat à votre iPhone sans le conserver. Strava peut aussi lui
           signaler des événements de votre compte, par exemple une nouvelle
           activité ou une autorisation retirée. Le service accuse réception
-          de chaque signalement et l’inscrit dans un journal technique
-          conservé pendant une durée limitée ; il n’en garde aucune autre
-          copie.
+          de chaque signalement et n’en garde que la nature et l’heure dans
+          un journal technique : aucun identifiant d’athlète ou d’activité,
+          et rien du contenu du signalement.
         </p>
         <p>
           <strong>Arrêter et supprimer.</strong> Dans l’app, ouvrez{" "}
