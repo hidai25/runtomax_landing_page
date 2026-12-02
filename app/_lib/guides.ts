@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  halfMarathonPace: {
+    path: "/guides/half-marathon-pace-chart/",
+    title: "Half marathon pace chart: mile and kilometre splits for a sub-2 finish",
+    description: "See every mile or kilometre split for a 1:59:30 half marathon, or choose a finish goal from 1:30 to 3:00. Check your elapsed time at each course marker.",
+    release: "1.4.4", devices: "iPhone and Apple Watch",
+    published: "2026-12-02", updated: "2026-12-02",
+  },
   shoeMileage: {
     path: "/guides/track-running-shoe-mileage/",
     title: "How to track running shoe mileage with an Apple Watch",

@@ -78,7 +78,7 @@ for url in urls:
             version = '1.4.1'
         if path == '/guides/apple-watch-heart-rate-zones/':
             version = '1.4.2'
-        if path == '/guides/track-running-shoe-mileage/':
+        if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
             version = '1.4.4'
         if path == '/guides/apple-watch-running-voice-cues/':
             version = '1.4.3'
