@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import PageShell from "@/app/_components/PageShell";
 import { pageMetadata } from "@/app/_lib/site";
@@ -47,6 +48,8 @@ export default function BeginnerHalfPlan() {
         <li>You can give four days a week to running, with one longer slot at the weekend (up to about two and a half hours by the end).</li>
         <li>You want to finish a half marathon comfortably, not chase a time. If you are starting from zero, build to 15 km a week first.</li>
       </ul>
+
+      <p>Already choosing a finish time? Use the <Link href="/guides/half-marathon-pace-chart/">half marathon pace chart</Link> to see your mile and kilometre splits.</p>
 
       <h2>The 12 weeks at a glance</h2>
       <div className="not-prose overflow-x-auto">

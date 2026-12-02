@@ -197,3 +197,9 @@ Published on the owner's instruction ahead of the 1.4.5 release, so the pages ar
 - Disconnect path and wording: Settings, Connections, Strava card, Disconnect; status line confirms the Strava data on the phone was deleted.
 - Server log: the Worker change from app PR #687 was deployed on December 1, 2026 (version `cf6d7ebd`). Checked live the same day with a made-up event: the log line holds `kind`, `object_type`, `aspect_type`, `event_time` and `idMismatch` only. The privacy page says the service keeps only the kind and time of a notice. Log lines written before that deploy still carried athlete and activity identifiers; they expire with Cloudflare's own log retention.
 - The rule-by-rule record is `STRAVA_API_COMPLIANCE.md` in the app repo. Strava API Policy 6.5 requires the usage-data paragraph on the privacy page; 9.2 requires the two third-party sentences in the terms.
+
+## December 2, 2026 · Half marathon pace chart
+
+The chart is a website tool. It calculates cumulative times from the 21.0975 km distance defined by [World Athletics](https://worldathletics.org/disciplines/road-races/half-marathon) using 1.609344 km per mile. Both the default chart and its example numbers represent a hypothetical 1:59:30 finish.
+
+The US App Store lookup showed 1.4.4. The matching iPhone and embedded Watch archive is build 68, source a38c6352. Shared/TrainingPlan.swift includes the half marathon plan, and Shared/LiveMirrorPayload.swift documents the Watch lap pace field. Navigation links point to the existing pace-field guide and the beginner plan. No device race or training outcome is claimed.

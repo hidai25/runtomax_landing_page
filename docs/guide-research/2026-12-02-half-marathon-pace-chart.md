@@ -1,0 +1,5 @@
+# Race-day splits for a half marathon
+
+A [runner aiming to break two hours](https://www.reddit.com/r/UKRunners/comments/1ry8zpt/sub_2hr_hm_pacing_advice/) reported two finishes around 2:06, slowing late, and asked about even splits versus banking time. The guide includes cumulative checkpoints and shows what 30 seconds behind at 5 km means for the remaining distance.
+
+The April 2026 [Semrush US keyword table for Runna](https://it.semrush.com/website/runna.com/overview/) listed an estimated monthly volume of 14,800 for “half marathon pace chart”. This is a historical third-party estimate for the broad term. [US English Google autocomplete](https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=US&q=half%20marathon%20pace%20chart) included “half marathon pace chart miles” and “half marathon pace chart km” on December 1. No volume estimate for the sub-two variant or forecast of site traffic. There was no matching article in the published English guides or open PRs. The beginner training plan covers weekly training rather than race-day checkpoints.
