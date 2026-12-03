@@ -125,10 +125,10 @@ export const guides = {
   },
   withoutPhone: {
     path: "/guides/run-apple-watch-without-iphone/",
-    title: "Can you run with Apple Watch without your iPhone?",
-    description: "You do not need cellular to record a run. Here is what to prepare in RunToMax, what works on the Watch, and what still needs a connection.",
-    release: "1.4",
-    published: "2026-11-03", updated: "2026-11-21",
+    title: "Can I run with my Apple Watch without my iPhone?",
+    description: "Leave your iPhone at home. Record a GPS run, download Apple Music or Spotify playlists to your watch, and check your headphones before heading out.",
+    release: "1.4.6",
+    published: "2026-11-03", updated: "2026-12-03",
   },
   intervals: {
     path: "/guides/interval-workouts-apple-watch/",
