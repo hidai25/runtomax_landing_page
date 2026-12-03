@@ -129,8 +129,8 @@ const guides = [
   {
     href: "/guides/run-apple-watch-without-iphone/",
     category: "Apple Watch · Getting started",
-    title: "Can you run with Apple Watch without your iPhone?",
-    description: "What works without cellular, what to sync first, and when to bring your phone.",
+    title: guideDefinitions.withoutPhone.title,
+    description: "Record a GPS run and listen to downloaded Apple Music or Spotify playlists with your iPhone at home.",
     date: "2026-11-03",
     dateLabel: "November 3, 2026",
   },

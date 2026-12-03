@@ -203,3 +203,9 @@ Published on the owner's instruction ahead of the 1.4.5 release, so the pages ar
 The chart is a website tool. It calculates cumulative times from the 21.0975 km distance defined by [World Athletics](https://worldathletics.org/disciplines/road-races/half-marathon) using 1.609344 km per mile. Both the default chart and its example numbers represent a hypothetical 1:59:30 finish.
 
 The US App Store lookup showed 1.4.4. The matching iPhone and embedded Watch archive is build 68, source a38c6352. Shared/TrainingPlan.swift includes the half marathon plan, and Shared/LiveMirrorPayload.swift documents the Watch lap pace field. Navigation links point to the existing pace-field guide and the beginner plan. No device race or training outcome is claimed.
+
+## December 3, 2026 · Running without an iPhone
+
+The US App Store lookup for app 6767669260 returned 1.4.6. The matching iPhone and Watch submission is tagged `v1.4.6-b70-submission` at `3d3fd54a`. The Watch creates its workout locally in `WorkoutManager.start(mode:)`. The iPhone workout detail in `IntervalsLibraryView` supplies the send action. The Watch home reads delivered workouts from `SentWorkoutStore`. `WatchBridge.flushOutbox()` handles pending transfers and `requestTodaysCallRefresh` checks reachability. These were release-source checks. There was no physical run or playback test. Playback instructions describe the separate Apple Music and Spotify apps.
+
+A runner reported that a downloaded Spotify playlist stopped playing once away from the phone in [Spotify Community](https://community.spotify.com/forum/en/discussion/comment/6492853). The [Apple Watch music guide](https://support.apple.com/en-euro/guide/watch/apd483798d11/27/watchos/27), [Apple’s offline Watch guide](https://support.apple.com/en-us/108300) and [Spotify’s support article](https://support.spotify.com/us/article/spotify-on-apple-watch/) cover playback, downloads and subscription requirements.

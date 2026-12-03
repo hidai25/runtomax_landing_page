@@ -6,10 +6,10 @@ import Link from "next/link";
 
 const guide = guides.withoutPhone;
 const download = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
-const apple = "https://support.apple.com/en-ca/guide/watch/-apd0443fb403/watchos";
+const apple = "https://support.apple.com/en-us/108300";
 
 export const metadata: Metadata = pageMetadata(guide.path, {
-  title: "Run with Apple Watch without your iPhone",
+  title: "Running with Apple Watch without an iPhone: GPS and offline music",
   description: guide.description,
   authors: [{ name: "RunToMax", url: "https://runtomax.com/" }],
   openGraph: { type: "article", publishedTime: guide.published, modifiedTime: guide.updated },
@@ -22,30 +22,36 @@ export default function RunWithoutPhoneGuide() {
     <article className="mx-auto max-w-3xl px-6 py-16">
       <Link href="/guides/" className="mb-8 inline-block text-sm font-medium text-zinc-400 hover:text-white">← All guides</Link>
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-[#1FE26C]">RunToMax guide · Apple Watch</p>
-      <h1 className="font-bebas text-5xl uppercase leading-none md:text-7xl">Can you run with Apple Watch without your iPhone?</h1>
+      <h1 className="font-bebas text-5xl uppercase leading-none md:text-7xl">Can I run with my Apple Watch without my iPhone?</h1>
       <GuideDetails guide={guide} />
       <div className="mt-8 rounded-2xl border border-[#1FE26C]/25 bg-[#1FE26C]/[0.07] p-6">
-        <p className="text-lg leading-relaxed"><strong>Yes. You do not need a cellular plan to record a run.</strong> The Apple Watches supported by RunToMax have their own GPS. Set up the app first, then record from your wrist while your iPhone stays at home.</p>
+        <p className="text-lg leading-relaxed"><strong>Yes. An Apple Watch with built-in GPS can record your outdoor run while your iPhone stays home.</strong> You can also listen through Bluetooth headphones without a cellular plan if the music is downloaded to the watch.</p>
       </div>
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
-        <h2>GPS recording and staying connected are different</h2>
-        <p>The Watch can track an outdoor workout and heart rate without the phone or Wi-Fi. Calling, messaging and streaming have different connection requirements. A cellular Watch with an active plan can keep you connected away from your phone where service is available. See <a href={apple}>Apple’s guide to using the Watch without its paired iPhone</a>.</p>
-        <p>Apple’s built-in Workout app also records runs without the phone. RunToMax is an option if you want its running screens, workout builder and coaching; it is not a requirement for leaving the phone behind.</p>
+        <h2>Can you run with Apple Watch without a phone and listen to music?</h2>
+        <p>Yes. Download the playlist to the watch itself and connect your AirPods or other Bluetooth headphones to the watch. A playlist saved only on your iPhone stays behind with it.</p>
+        <ul>
+          <li><strong>Apple Music.</strong> If you subscribe, open the playlist in Music on the watch. Tap the more button, choose <strong>Add to Library</strong> if needed, then open the menu again and choose <strong>Download</strong>. If you sync albums you own from your iPhone, use the Music settings in the iPhone’s Watch app. <a href="https://support.apple.com/en-euro/guide/watch/apd483798d11/27/watchos/27">Apple’s watch music instructions</a></li>
+          <li><strong>Spotify.</strong> Direct playback on the watch requires Premium. In Spotify on iPhone, open a playlist, tap the more button, choose <strong>Download to other devices</strong>, then select your watch. Once it finishes, open <strong>Your Library → Downloads</strong> in Spotify on the watch. Spotify Free can use the watch as a remote for the phone. <a href="https://support.spotify.com/us/article/spotify-on-apple-watch/">Spotify’s Apple Watch instructions</a></li>
+        </ul>
+        <p><strong>Try one song before the run.</strong> Leave your phone inside, step beyond its Bluetooth range and your home Wi-Fi, and start a fresh track from the watch’s downloads. On a cellular watch, briefly turn cellular off for this check and turn it back on afterward. If the song stays silent, check where your headphones are connected and whether the download finished.</p>
+        <h2>Do I need a cellular Apple Watch to track my run?</h2>
+        <p>A GPS model can log the route, distance and heart rate in Apple’s Workout app or RunToMax. Cellular matters if you want to stream something you haven’t downloaded, make a call or send a message away from Wi-Fi and your iPhone. <a href={apple}>What Apple Watch can do away from your iPhone</a></p>
         <h2>Before your first RunToMax run without the phone</h2>
         <ol className="list-decimal space-y-4 pl-5">
           <li><strong>Set up both apps.</strong> Open RunToMax on your iPhone and Watch, complete setup, and allow the Health and location permissions needed for recording.</li>
           <li><strong>Send the session before leaving.</strong> For a structured workout, open <strong>You → Workouts</strong> on iPhone and <strong>Send to Watch</strong> (or <strong>Send workout &amp; route</strong>). Open RunToMax on the Watch and check that the intended session has arrived. <Link href="/guides/interval-workouts-apple-watch/">Follow the interval setup guide</Link> if needed.</li>
-          <li><strong>Check the Watch itself.</strong> Confirm the workout and battery before you put the phone away. If you want music, download it to the Watch in your music app and check playback through your headphones first.</li>
+          <li><strong>Check the Watch itself.</strong> Confirm the workout and battery before you put the phone away.</li>
           <li><strong>Start on your wrist.</strong> For an ordinary run, choose <strong>Outdoor</strong> in RunToMax on the Watch. For a sent session, open that workout and follow the Watch’s start flow.</li>
         </ol>
         <p>Basic Outdoor and Treadmill recording is free. Structured guidance and additional screen layouts are Pro features; the app shows the access available to your account.</p>
         <h2>What happens when you get home?</h2>
         <p>End and save the workout on the Watch. Bring it near your iPhone and open RunToMax to review the run when syncing completes. Recording on the wrist does not require the phone to stay reachable throughout the run.</p>
-        <p>A fresh coaching decision is different from a workout already on the Watch. In RunToMax 1.4, refreshing Today’s call needs the iPhone to be reachable. Check the day’s guidance before leaving; do not assume a disconnected Watch has the latest adjustment.</p>
+        <p>A fresh coaching decision is different from a workout already on the Watch. Refreshing Today’s call needs the iPhone to be reachable. Check the day’s guidance before leaving.</p>
         <h2>When would you still carry the phone?</h2>
         <p>Bring it if you want its camera, prefer its music setup, or rely on phone-based contact or location sharing. Runners describe <a href="https://www.reddit.com/r/AppleWatch/comments/1v98ipf/jogging_with_or_without_phone_if_you_have_gps/">both choices in this discussion</a>; that is individual preference, not evidence that one setup suits everyone.</p>
         <p>GPS recording alone does not mean you can make a call or share your location live. Check the connection and safety features available on your particular Watch before relying on them.</p>
-        <p className="text-sm text-zinc-400">RunToMax instructions checked against the 1.4 release source on November 21, 2026. This is not a new device test.</p>
+        <p className="text-sm text-zinc-400">RunToMax recording and workout transfer instructions checked against the 1.4.6 release source on December 3, 2026.</p>
         <p><Link href="/features/apple-watch/">Explore RunToMax on Apple Watch</Link> · <Link href="/support/">Setup help</Link></p>
       </div>
       <a href={download} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax</a>
