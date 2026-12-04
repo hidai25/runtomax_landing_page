@@ -121,14 +121,14 @@ export const guides = {
     path: "/guides/apple-watch-running-pace/",
     title: "Apple Watch pace jumping? Choose the right pace field",
     description: "Understand Pace, Lap Pace, Smoothed Pace and Avg Pace, then choose the running fields you want in RunToMax on Apple Watch.",
-    published: "2026-11-04", updated: "2026-11-04",
+    published: "2026-11-04", updated: "2026-12-04",
   },
   withoutPhone: {
     path: "/guides/run-apple-watch-without-iphone/",
     title: "Can I run with my Apple Watch without my iPhone?",
     description: "Leave your iPhone at home. Record a GPS run, download Apple Music or Spotify playlists to your watch, and check your headphones before heading out.",
     release: "1.4.6",
-    published: "2026-11-03", updated: "2026-12-03",
+    published: "2026-11-03", updated: "2026-12-04",
   },
   intervals: {
     path: "/guides/interval-workouts-apple-watch/",
@@ -140,9 +140,9 @@ export const guides = {
   treadmill: {
     path: "/guides/apple-watch-treadmill-distance/",
     title: "Apple Watch and treadmill distance don’t match?",
-    description: "Apple Watch and treadmill showing different distance or pace? Why they don't match, which to trust, and how to calibrate the watch for indoor runs.",
-    release: "1.4",
-    published: "2026-11-02", updated: "2026-11-22",
+    description: "Calibrate your Apple Watch outdoors for better treadmill estimates. See how to save the belt distance to Apple Health after a RunToMax run.",
+    release: "1.4.6",
+    published: "2026-11-02", updated: "2026-12-04",
   },
 } as const;
 export type Guide = (typeof guides)[keyof typeof guides];

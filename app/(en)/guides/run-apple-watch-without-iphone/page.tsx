@@ -45,7 +45,7 @@ export default function RunWithoutPhoneGuide() {
         </ol>
         <p>Basic Outdoor and Treadmill recording is free. Structured guidance and additional screen layouts are Pro features; the app shows the access available to your account.</p>
         <h2>What happens when you get home?</h2>
-        <p>End and save the workout on the Watch. Bring it near your iPhone and open RunToMax to review the run when syncing completes. Recording on the wrist does not require the phone to stay reachable throughout the run.</p>
+        <p>End and save the workout on the Watch. Bring it near your iPhone and open RunToMax to review the run when syncing completes. For an outdoor run, open the same workout in Fitness on your iPhone to see the route your watch recorded. If you see a distance but no map, <Link href={guides.missingRunMap.path}>find the route map after your run</Link> and check which app has access to it.</p>
         <p>A fresh coaching decision is different from a workout already on the Watch. Refreshing Today’s call needs the iPhone to be reachable. Check the day’s guidance before leaving.</p>
         <h2>When would you still carry the phone?</h2>
         <p>Bring it if you want its camera, prefer its music setup, or rely on phone-based contact or location sharing. Runners describe <a href="https://www.reddit.com/r/AppleWatch/comments/1v98ipf/jogging_with_or_without_phone_if_you_have_gps/">both choices in this discussion</a>; that is individual preference, not evidence that one setup suits everyone.</p>
