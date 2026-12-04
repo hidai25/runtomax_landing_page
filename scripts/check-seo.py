@@ -71,8 +71,7 @@ for url in urls:
         version, byline = ('1.4', 'Par ') if path.startswith('/fr/') else ('1.3.5', 'By ')
         if path in ('/guides/apple-watch-running-cadence/', '/guides/apple-watch-run-map-missing/',
                     '/guides/send-interval-workout-garmin-connect/',
-                    '/guides/interval-workouts-apple-watch/',
-                    '/guides/apple-watch-treadmill-distance/'):
+                    '/guides/interval-workouts-apple-watch/'):
             version = '1.4'
         if path in ('/guides/garmin-treadmill-calibrate-and-save/', '/guides/apple-watch-vo2-max-accuracy/', '/fr/guides/fiabilite-vo2-max-apple-watch/'):
             version = '1.4.1'
@@ -80,7 +79,7 @@ for url in urls:
             version = '1.4.2'
         if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
             version = '1.4.4'
-        if path == '/guides/run-apple-watch-without-iphone/':
+        if path in ('/guides/run-apple-watch-without-iphone/', '/guides/apple-watch-treadmill-distance/'):
             version = '1.4.6'
         if path == '/guides/apple-watch-running-voice-cues/':
             version = '1.4.3'
