@@ -3,10 +3,9 @@ import Link from "next/link";
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.heartRateZones;
-const store = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export const metadata = pageMetadata(guide.path, {
   title: guide.title,
@@ -19,7 +18,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function HeartRateZonesGuide() {
   return (
     <PageShell lang="en" eyebrow="Running guides · Heart rate" title={guide.title}
-      updated={guide.updated} storeUrl={store}
+      updated={guide.updated} storeUrl={GUIDE_STORE_URL}
       intro={<p>Already running? In Apple’s Workout app, turn the Digital Crown until the five colored heart rate zones appear. Already home? Open <strong>Fitness → Sessions</strong> on your iPhone, choose the run, then tap <strong>Show More</strong> beside <strong>Heart Rate</strong>.</p>}>
       <h2>I can see my pulse. Where’s Zone 2?</h2>
       <p>A reading such as <strong>142 bpm</strong> tells you how fast your heart is beating. To see which zone that falls into for you, scroll through the workout views on your watch. The Heart Rate Zones view highlights your current zone and shows how long you’ve spent in it. Apple personalizes the ranges, so two runners at 142 bpm can see different zone numbers.</p>

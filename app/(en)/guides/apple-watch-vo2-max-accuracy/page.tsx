@@ -3,10 +3,9 @@ import Link from "next/link";
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.vo2Accuracy;
-const store = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export const metadata = pageMetadata(guide.path, {
   title: guide.title,
@@ -18,7 +17,7 @@ export const metadata = pageMetadata(guide.path, {
 
 export default function VO2AccuracyGuide() {
   return (
-    <PageShell lang="en" eyebrow="Running guides · Cardio fitness" title={guide.title} updated={guide.updated} alternate={guides.frVo2Accuracy.path} storeUrl={store}
+    <PageShell lang="en" eyebrow="Running guides · Cardio fitness" title={guide.title} updated={guide.updated} alternate={guides.frVo2Accuracy.path} storeUrl={GUIDE_STORE_URL}
       intro={<p>If your Apple Watch VO₂ max dropped a point after a run that felt easier, that reading alone is a weak reason to change your training. In <a href="https://pubmed.ncbi.nlm.nih.gov/42094313/">a Series 10 study by Rory Lambe and colleagues</a>, Apple’s estimates differed from lab measurements by about 6.8 mL/kg/min on average. That’s a group average, so it can’t tell you how far off your own score is.</p>}>
       <h2>How close was Apple’s estimate to a lab test?</h2>
       <p>VO₂ max is the most oxygen your body can use per minute during intense exercise, expressed relative to body weight. A lab can measure it from the air you breathe. Apple Watch estimates it from your heart rate and movement during an Outdoor Run, Outdoor Walk or Hiking workout. Age, weight and other details in your Health profile also feed into the estimate. <a href="https://support.apple.com/en-us/108790">How Apple estimates cardio fitness</a>.</p>

@@ -1,6 +1,6 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -14,11 +14,10 @@ export const metadata: Metadata = pageMetadata("/guides/interval-workouts-apple-
   alternates: guideAlternates(guide.path),
 });
 
-const download = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export default function IntervalGuide() {
   return <main className="min-h-screen bg-black text-white">
-    <nav className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl justify-between"><Link href="/" className="font-bebas text-2xl">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a href={download} className="text-sm">Get the app</a></div></nav>
+    <nav className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl justify-between"><Link href="/" className="font-bebas text-2xl">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a id="app-store-nav" href={GUIDE_STORE_URL} className="text-sm">Get the app</a></div></nav>
     <article className="mx-auto max-w-3xl px-6 py-16">
       <Link href="/guides/" className="mb-8 inline-block text-sm font-medium text-zinc-400 hover:text-white">← All guides</Link>
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-[#1FE26C]">RunToMax guide · Apple Watch</p>
@@ -35,7 +34,7 @@ export default function IntervalGuide() {
         <h2>If the workout hasn’t arrived</h2><p>Check that your iPhone and Apple Watch are paired and open RunToMax on the Watch. A queued message means the workout is waiting to be delivered; it does not mean your run has started. Screen labels may vary by app version.</p>
         <p><a href="/features/apple-watch/">Explore RunToMax on Apple Watch</a> · <a href="/support/">Get help</a></p>
       </div>
-      <a href={download} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax</a>
+      <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax</a>
     </article>
     <footer className="border-t border-zinc-900 px-6 py-8 text-center text-sm text-zinc-400"><Link href="/privacy/">Privacy</Link><span className="mx-4">·</span><Link href="/support/">Support</Link></footer>
   </main>;

@@ -1,11 +1,10 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 import Link from "next/link";
 
 const guide = guides.garminTreadmill;
-const store = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 const forerunner = "https://www8.garmin.com/manuals/webhelp/GUID-0221611A-992D-495E-8DED-1DD448F7A066/EN-US/GUID-86541696-B60E-44BC-9A46-4349C86A1CD8.html";
 const enduro = "https://www8.garmin.com/manuals/webhelp/GUID-BD965919-30AA-4EB5-95D7-A899658C50EB/EN-US/GUID-86541696-B60E-44BC-9A46-4349C86A1CD8.html";
 const accessories = "https://www8.garmin.com/manuals/webhelp/GUID-0221611A-992D-495E-8DED-1DD448F7A066/EN-GB/GUID-60BF550F-9C03-4935-AC5C-14A5F59C3E85.html";
@@ -19,7 +18,7 @@ export const metadata = pageMetadata(guide.path, {
 
 export default function GarminTreadmillGuide() {
   return (
-    <PageShell lang="en" eyebrow="Guide · Garmin" title={guide.title} updated={guide.updated} storeUrl={store}
+    <PageShell lang="en" eyebrow="Guide · Garmin" title={guide.title} updated={guide.updated} storeUrl={GUIDE_STORE_URL}
       intro={<p>The treadmill says 1.5 miles. Your Forerunner 965 says 1.4. When you stop, there’s no calibration prompt. The clue is on your wrist: the 965 needs to record 1.5 miles itself before you can enter the belt distance. Other models have different minimums.</p>}>
       <h2>What should I check before I save?</h2>
       <ol>

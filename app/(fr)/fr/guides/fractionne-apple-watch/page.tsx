@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frIntervals;
-const store = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-fractionne&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,7 +13,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function FractionneAppleWatchGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Apple Watch" title={guide.title} updated={guide.updated}
-      alternate="/guides/interval-workouts-apple-watch/" storeUrl={store}
+      alternate="/guides/interval-workouts-apple-watch/" storeUrl={FR_GUIDE_STORE_URL}
       intro={<p>Composez votre séance sur l’iPhone, puis envoyez-la à RunToMax sur votre Apple Watch. Vous pouvez partir d’une séance de la bibliothèque ou créer la vôtre.</p>}>
       <h2>Choisir une séance</h2>
       <ol>

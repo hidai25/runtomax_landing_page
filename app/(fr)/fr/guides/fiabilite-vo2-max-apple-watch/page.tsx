@@ -3,7 +3,7 @@ import Link from "next/link";
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frVo2Accuracy;
 
@@ -17,7 +17,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function GuideFiabiliteVO2Max() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Santé cardiovasculaire" title={guide.title} updated={guide.updated}
-      alternate={guides.vo2Accuracy.path} storeUrl={FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-vo2&mt=8"}
+      alternate={guides.vo2Accuracy.path} storeUrl={FR_GUIDE_STORE_URL}
       intro={<p>Votre VO₂ max a perdu un point sur l’Apple Watch alors que votre dernière sortie vous a semblé plus facile ? Cette baisse, à elle seule, ne justifie pas de revoir votre entraînement. Dans <a href="https://pubmed.ncbi.nlm.nih.gov/42094313/">une étude de Rory Lambe et de ses collègues sur l’Apple Watch Series 10</a>, l’écart moyen entre la montre et le laboratoire était d’environ 6,8 mL/kg/min. Cette moyenne ne permet pas de connaître l’écart pour votre propre mesure.</p>}>
       <h2>Quelle précision par rapport à un test en laboratoire ?</h2>
       <p>La VO₂ max correspond à la quantité maximale d’oxygène que votre corps peut utiliser en une minute lors d’un effort intense, rapportée à votre poids. En laboratoire, on la mesure en analysant les gaz respiratoires. L’Apple Watch l’estime à partir de votre fréquence cardiaque et de vos mouvements pendant une course, une marche ou une randonnée en plein air. Votre profil Santé, notamment votre âge et votre poids, entre aussi dans le calcul. <a href="https://support.apple.com/fr-fr/108790">Comment Apple estime la santé cardiovasculaire</a>.</p>
