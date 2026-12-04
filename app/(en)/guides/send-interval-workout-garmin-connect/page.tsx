@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.garminIntervalsEn;
-const store = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=guide-garmin&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,7 +13,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function GarminIntervalsGuide() {
   return (
     <PageShell lang="en" eyebrow="Guide · Garmin Connect" title={guide.title} updated={guide.updated}
-      alternate="/fr/guides/fractionne-garmin-connect-iphone/" storeUrl={store}
+      alternate="/fr/guides/fractionne-garmin-connect-iphone/" storeUrl={GUIDE_STORE_URL}
       intro={<p>If your session is ready in RunToMax, you can have it on a compatible Garmin without re-entering each repeat. You need RunToMax Pro to send it, the Garmin Connect account your watch uses, and a sync before you start.</p>}>
       <ol>
         <li><strong>Connect your account.</strong> On iPhone, open RunToMax settings, then Connections and Garmin Connect. Follow the sign-in steps and allow workouts to be sent.</li>

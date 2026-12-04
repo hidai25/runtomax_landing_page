@@ -7,7 +7,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse, unquote
+from urllib.parse import parse_qs, urlparse, unquote
 from xml.etree import ElementTree as ET
 
 class Page(HTMLParser):
@@ -103,6 +103,19 @@ for path,p in pages.items():
 check(len(urls)==len(set(urls)), 'Duplicate sitemap URLs')
 llms=(root/'llms.txt').read_text()
 guide_paths = {path for path in pages if path.startswith(('/guides/', '/fr/guides/')) and path not in GUIDE_HUBS}
+for path in guide_paths:
+    store_links = [link for link in pages[path].links
+                   if urlparse(link.get('href', '')).hostname == 'apps.apple.com'
+                   and urlparse(link['href']).path.rstrip('/').endswith('/id6767669260')]
+    check(store_links, f'{path}: no RunToMax App Store link')
+    ids = [link.get('id', '') for link in store_links]
+    check(all(i.startswith('app-store-') for i in ids) and len(ids) == len(set(ids)),
+          f'{path}: each App Store link needs a distinct placement ID')
+    for link in store_links:
+        target = urlparse(link['href'])
+        check(target.scheme == 'https' and parse_qs(target.query) ==
+              {'pt': ['126426469'], 'ct': ['website-guides'], 'mt': ['8']},
+              f'{path}: unexpected guide campaign link {link["href"]}')
 # Each hub lists only its own language; together they list every guide.
 hub = pages['/guides/']
 cards = [a['href'] for a in hub.links if a.get('href', '').startswith('/guides/') and a['href'] not in GUIDE_HUBS]

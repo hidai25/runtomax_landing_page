@@ -1,7 +1,7 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_GARMIN_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.garminFractionne;
 export const metadata = pageMetadata(guide.path, {
@@ -13,7 +13,7 @@ export default function GarminGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Garmin Connect" title={guide.title} updated={guide.updated}
       alternate="/guides/send-interval-workout-garmin-connect/"
-      storeUrl={FR_GARMIN_GUIDE_STORE_URL}
+      storeUrl={FR_GUIDE_STORE_URL}
       intro={<p>Si votre séance est déjà prête dans RunToMax, vous pouvez la retrouver sur une Garmin compatible sans ressaisir chaque répétition. Il vous faut RunToMax Pro pour l’envoi, le compte Garmin Connect associé à votre montre et une synchronisation avant le départ.</p>}>
       <ol>
         <li><strong>Associez votre compte.</strong> Sur l’iPhone, ouvrez les réglages de RunToMax, puis Connexions et Garmin Connect. Suivez les étapes de connexion et autorisez l’envoi des entraînements.</li>
