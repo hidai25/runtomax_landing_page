@@ -2,7 +2,7 @@
 
 > RunToMax is a running app and coach for iPhone, Apple Watch and Garmin watches. Runners record on an Apple Watch, on the iPhone alone (iOS 26 or later), or on a compatible Garmin; RunToMax builds a training plan from the runs they already have and adapts it with their approval. Free recording; the first week of every plan is free without a subscription. For runners aged 18 and older. English and French.
 
-## Current version: RunToMax 1.4.1 (App Store)
+## Current version: RunToMax {{APP_STORE_VERSION}} (App Store)
 
 - Requirements: iPhone with iOS 17 or later. Apple Watch recording needs watchOS 10 or later (Series 4 and newer, SE, Ultra); no phone is needed on the run. Recording with the iPhone alone needs iOS 26 or later. No Apple Watch is needed with a Garmin.
 - Garmin Connect: on iPhone, connect a Garmin Connect account. Importing new runs is free: after the watch syncs with Garmin Connect, the run arrives with what the watch recorded (distance, duration, route, laps, heart rate, cadence, running power). Only new runs are imported, not existing history. Sending planned workouts to the Garmin Connect calendar requires RunToMax Pro. An optional, separate switch imports three nightly recovery values (sleep, resting heart rate, overnight HRV). [Garmin page](https://runtomax.com/features/garmin/).
@@ -11,7 +11,7 @@
 - Price (US): RunToMax Pro is $29.99 a year or $5.99 a month, billed by Apple, with a free trial for eligible runners; it renews automatically unless cancelled. Apple shows the local price and trial terms before purchase. Free without a subscription: Apple Watch and iPhone recording, Garmin run import, history, Apple Health and export, and the first week of every plan.
 - Pro includes: the rest of a plan after week 1, recovery-aware coaching, analysis, structured workouts, custom watch screens, sending workouts to Garmin, and optional cloud coaching.
 - Cloud coaching is opt-in and only writes the longer coach notes; plans, paces, verdicts, scores and readiness are computed on the iPhone. Garmin data is never sent to a cloud AI.
-- Strava: from version 1.4.5, RunToMax can send the runs it records to Strava. The connection is free and in early access for a small number of runners. RunToMax does not import runs from Strava.
+- Strava: RunToMax can send the runs it records to Strava. The connection is free and in early access for a small number of runners. RunToMax does not import runs from Strava.
 - Data: no account required to record, no ads, no data sale. Optional Sign in with Apple training-history sync is off until the runner turns it on. See the privacy policy.
 - Developer: Hidai Bar-Mor, independent developer.
 

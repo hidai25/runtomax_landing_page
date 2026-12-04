@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
 
 permissions:
   contents: read
@@ -12,10 +14,39 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  queue: max
 
 jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.apple.outputs.version }}
+      current: ${{ steps.live.outputs.current }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: apple
+        name: Read the public US App Store release
+        run: |
+          version=$(python3 scripts/app-store-version.py)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - id: live
+        name: Check whether Pages already serves this release
+        if: github.event_name == 'schedule'
+        env:
+          VERSION: ${{ steps.apple.outputs.version }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 20 https://runtomax.com/llms.txt -o "$RUNNER_TEMP/live-llms.txt"
+          if grep -Fxq "## Current version: RunToMax $VERSION (App Store)" "$RUNNER_TEMP/live-llms.txt"; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: release
+    if: needs.release.outputs.current != 'true'
+    env:
+      RUNTOMAX_APP_STORE_VERSION: ${{ needs.release.outputs.version }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
