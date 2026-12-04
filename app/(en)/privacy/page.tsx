@@ -583,8 +583,9 @@ export default function PrivacyPage() {
       <p>
         A route you draw in the app, or pick from its suggestions, comes
         without heights. <strong>Elevation for routes</strong> is off until
-        you turn it on: the app asks the first time you save a route, and
-        you can change your answer in Settings, under Privacy and data. When
+        you turn it on: the app offers it where a route&apos;s profile will
+        show, nothing is downloaded until you say yes there, and you can
+        change your answer in Settings, under Privacy and data. When
         it is on, and when you tap Add elevation on a race course, the app
         downloads elevation tiles covering the route&apos;s area from the
         same public Terrain Tiles dataset hosted by Amazon Web Services
