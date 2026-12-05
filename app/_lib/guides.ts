@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  halfMarathonWatchDistance: {
+    path: "/guides/apple-watch-half-marathon-distance/",
+    title: "Why did my Apple Watch say I ran 13.3 miles in a half marathon?",
+    description: "Your watch beeps for mile 10 before the sign. Here’s why GPS and race distance can disagree, and how to tell if you’re still on pace for your finish time.",
+    release: "1.4.7", devices: "iPhone and Apple Watch",
+    published: "2026-12-05", updated: "2026-12-05",
+  },
   halfMarathonPace: {
     path: "/guides/half-marathon-pace-chart/",
     title: "Half marathon pace chart: mile and kilometre splits for a sub-2 finish",

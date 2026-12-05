@@ -17,6 +17,14 @@ const waterLock = guideDefinitions.waterLock;
 const garminTreadmill = guideDefinitions.garminTreadmill;
 const guides = [
   {
+    href: guideDefinitions.halfMarathonWatchDistance.path,
+    category: "Apple Watch · Race distance",
+    title: guideDefinitions.halfMarathonWatchDistance.title,
+    description: guideDefinitions.halfMarathonWatchDistance.description,
+    date: guideDefinitions.halfMarathonWatchDistance.published,
+    dateLabel: new Date(`${guideDefinitions.halfMarathonWatchDistance.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
+  {
     href: guideDefinitions.halfMarathonPace.path,
     category: "Race day · Half marathon",
     title: guideDefinitions.halfMarathonPace.title,

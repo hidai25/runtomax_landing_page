@@ -89,6 +89,8 @@ for url in urls:
             version = '1.4.4'
         if path in ('/guides/run-apple-watch-without-iphone/', '/guides/apple-watch-treadmill-distance/'):
             version = '1.4.6'
+        if path == '/guides/apple-watch-half-marathon-distance/':
+            version = '1.4.7'
         if path in ('/guides/apple-watch-running-voice-cues/', '/guides/garmin-treadmill-calibrate-and-save/'):
             version = '1.4.3'
         check(f"RunToMax {version} ·" in text and byline in text,f'{path}: missing visible attribution/version')
