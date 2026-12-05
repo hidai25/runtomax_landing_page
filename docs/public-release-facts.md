@@ -213,3 +213,9 @@ A runner reported that a downloaded Spotify playlist stopped playing once away f
 ## December 4 treadmill guide check
 
 The US App Store listed 1.4.6. In submission tag `v1.4.6-b70-submission`, Watch `WorkoutManager.confirmEndAndSave` offers the belt prompt when eligible. `TreadmillBeltPromptOverlay` confirms the entered distance with a checkmark. `SummaryView` offers Calibrate for a treadmill run with active steps if the belt distance was not entered at save. Its manual Health sync retry is labelled “Try again”. `TreadmillHealthCorrection.replace` checks the source of the original workout and verifies the replacement distance. These are release-source checks. No new treadmill workout or device sync was tested. [Apple’s calibration instructions](https://support.apple.com/en-us/105048) describe outdoor stride calibration.
+
+## December 5, 2026 · Half marathon watch distance
+
+The US App Store lists version 1.4.7 and a free, customizable five-field Watch screen. The matching submission tag in the app repository is `v1.4.7-b71-submission` (acd31038). The Watch's MetricValue.swift renders duration and lap pace. A race timer must keep running through stops to compare with net race splits. This was a release-source check. The 1:59:30 finish and 56:39 checkpoint are a calculated example, with no claim of a device or race test.
+
+[USA Track & Field's guidance on runners’ GPS](https://www.usatf.org/resources/course-certification/certification-procedures/position-on-gps-used-by-runners) explains course measurement and signal interference. [A half marathon finisher’s question](https://www.reddit.com/r/firstmarathon/comments/1ngsgw1/watch_says_the_half_marathon_i_just_ran_was_136/) and [an Apple Watch runner’s pacing complaint](https://www.reddit.com/r/AppleWatch/comments/1xb7rbh/apple_watch_gps_way_off_for_race_and_affected/) informed the topic.
