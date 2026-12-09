@@ -22,6 +22,7 @@ export default function HeartRateZonesGuide() {
       intro={<p>Already running? In Apple’s Workout app, turn the Digital Crown until the five colored heart rate zones appear. Already home? Open <strong>Fitness → Sessions</strong> on your iPhone, choose the run, then tap <strong>Show More</strong> beside <strong>Heart Rate</strong>.</p>}>
       <h2>I can see my pulse. Where’s Zone 2?</h2>
       <p>A reading such as <strong>142 bpm</strong> tells you how fast your heart is beating. To see which zone that falls into for you, scroll through the workout views on your watch. The Heart Rate Zones view highlights your current zone and shows how long you’ve spent in it. Apple personalizes the ranges, so two runners at 142 bpm can see different zone numbers.</p>
+      <p>If you’d rather keep your eyes on the trail, you can <Link href={guides.zoneTwoAlert.path}>set a wrist alert for when you leave Zone 2</Link>.</p>
       <h2>What if the zones screen never appears?</h2>
       <ol>
         <li>Before your next run, open <strong>Workout</strong> on the watch and find the run type you use, such as <strong>Outdoor Run</strong>.</li>

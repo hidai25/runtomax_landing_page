@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  zoneTwoAlert: {
+    path: "/guides/apple-watch-zone-2-alert/",
+    title: "How do I get my Apple Watch to alert me when I leave Zone 2?",
+    description: "Set a Zone 2 heart rate alert for an outdoor run, check why your watch stayed quiet, and choose a wrist tap or a spoken cue in RunToMax.",
+    release: "1.4.8", devices: "Apple Watch",
+    published: "2026-12-09", updated: "2026-12-09",
+  },
   halfMarathonWatchDistance: {
     path: "/guides/apple-watch-half-marathon-distance/",
     title: "Why did my Apple Watch say I ran 13.3 miles in a half marathon?",
