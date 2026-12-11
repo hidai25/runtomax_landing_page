@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  runnaAlternatives: {
+    path: "/guides/runna-alternatives-apple-watch/",
+    title: "Which Runna alternatives put a running plan on Apple Watch?",
+    description: "Keep the workout on your wrist when you leave Runna. Compare free Nike plans, Apple’s interval builder and the plans RunToMax includes before you pay.",
+    release: "1.5.0", devices: "iPhone and Apple Watch",
+    published: null as string | null, updated: "2026-12-11",
+  },
   zoneTwoAlert: {
     path: "/guides/apple-watch-zone-2-alert/",
     title: "How do I get my Apple Watch to alert me when I leave Zone 2?",
