@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  firstFiveK: {
+    path: "/guides/apple-watch-5k-training-plan/",
+    title: "How to train for your first 5K with an Apple Watch for free",
+    description: "Set up run and walk intervals for your first outing, see when to switch, or follow the free First 5K plan on Apple Watch without starting a trial.",
+    release: "1.5.0", devices: "iPhone and Apple Watch",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
   zoneTwoAlert: {
     path: "/guides/apple-watch-zone-2-alert/",
     title: "How do I get my Apple Watch to alert me when I leave Zone 2?",
@@ -141,8 +148,8 @@ export const guides = {
     path: "/guides/run-apple-watch-without-iphone/",
     title: "Can I run with my Apple Watch without my iPhone?",
     description: "Leave your iPhone at home. Record a GPS run, download Apple Music or Spotify playlists to your watch, and check your headphones before heading out.",
-    release: "1.4.6",
-    published: "2026-11-03", updated: "2026-12-04",
+    release: "1.5.0",
+    published: "2026-11-03", updated: "2026-12-12",
   },
   intervals: {
     path: "/guides/interval-workouts-apple-watch/",

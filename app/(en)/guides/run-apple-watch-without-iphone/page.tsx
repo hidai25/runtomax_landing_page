@@ -43,14 +43,14 @@ export default function RunWithoutPhoneGuide() {
           <li><strong>Check the Watch itself.</strong> Confirm the workout and battery before you put the phone away.</li>
           <li><strong>Start on your wrist.</strong> For an ordinary run, choose <strong>Outdoor</strong> in RunToMax on the Watch. For a sent session, open that workout and follow the Watch’s start flow.</li>
         </ol>
-        <p>Basic Outdoor and Treadmill recording is free. Structured guidance and additional screen layouts are Pro features; the app shows the access available to your account.</p>
+        <p>Basic Outdoor and Treadmill recording is free. If you’re just starting out, you can <Link href={guides.firstFiveK.path}>train for your first 5K on Apple Watch for free</Link>. Choose <strong>First 5K</strong> during setup and check for today’s planned run on your wrist before leaving home.</p>
         <h2>What happens when you get home?</h2>
         <p>End and save the workout on the Watch. Bring it near your iPhone and open RunToMax to review the run when syncing completes. For an outdoor run, open the same workout in Fitness on your iPhone to see the route your watch recorded. If you see a distance but no map, <Link href={guides.missingRunMap.path}>find the route map after your run</Link> and check which app has access to it.</p>
         <p>A fresh coaching decision is different from a workout already on the Watch. Refreshing Today’s call needs the iPhone to be reachable. Check the day’s guidance before leaving.</p>
         <h2>When would you still carry the phone?</h2>
         <p>Bring it if you want its camera, prefer its music setup, or rely on phone-based contact or location sharing. Runners describe <a href="https://www.reddit.com/r/AppleWatch/comments/1v98ipf/jogging_with_or_without_phone_if_you_have_gps/">both choices in this discussion</a>; that is individual preference, not evidence that one setup suits everyone.</p>
         <p>GPS recording alone does not mean you can make a call or share your location live. Check the connection and safety features available on your particular Watch before relying on them.</p>
-        <p className="text-sm text-zinc-400">RunToMax recording and workout transfer instructions checked against the 1.4.6 release source on December 3, 2026.</p>
+        <p className="text-sm text-zinc-400">RunToMax recording, workout transfer and First 5K access checked against the 1.5.0 release source on December 12, 2026.</p>
         <p><Link href="/features/apple-watch/">Explore RunToMax on Apple Watch</Link> · <Link href="/support/">Setup help</Link></p>
       </div>
       <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax</a>
