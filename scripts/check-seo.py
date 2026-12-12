@@ -87,10 +87,12 @@ for url in urls:
             version = '1.4.2'
         if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
             version = '1.4.4'
-        if path in ('/guides/run-apple-watch-without-iphone/', '/guides/apple-watch-treadmill-distance/'):
+        if path == '/guides/apple-watch-treadmill-distance/':
             version = '1.4.6'
         if path == '/guides/apple-watch-zone-2-alert/':
             version = '1.4.8'
+        if path in ('/guides/apple-watch-5k-training-plan/', '/guides/run-apple-watch-without-iphone/'):
+            version = '1.5.0'
         if path == '/guides/apple-watch-half-marathon-distance/':
             version = '1.4.7'
         if path in ('/guides/apple-watch-running-voice-cues/', '/guides/garmin-treadmill-calibrate-and-save/'):
