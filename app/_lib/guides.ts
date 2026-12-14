@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  paceCalculator: {
+    path: "/guides/running-pace-calculator/",
+    title: "Running pace calculator for 5K, 10K, half marathon and marathon",
+    description: "Enter a finish time, pace or treadmill speed. Get minutes per mile and per km, even splits and belt speeds in mph and km/h. See how to use them on Apple Watch.",
+    release: "1.5.1", devices: "iPhone and Apple Watch",
+    published: "2026-12-14", updated: "2026-12-14",
+  },
   firstFiveK: {
     path: "/guides/apple-watch-5k-training-plan/",
     title: "How to train for your first 5K with an Apple Watch for free",

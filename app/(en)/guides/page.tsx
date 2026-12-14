@@ -17,6 +17,14 @@ const waterLock = guideDefinitions.waterLock;
 const garminTreadmill = guideDefinitions.garminTreadmill;
 const guides = [
   {
+    href: guideDefinitions.paceCalculator.path,
+    category: "Calculator · Race pacing",
+    title: guideDefinitions.paceCalculator.title,
+    description: guideDefinitions.paceCalculator.description,
+    date: guideDefinitions.paceCalculator.published,
+    dateLabel: new Date(`${guideDefinitions.paceCalculator.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
+  {
     href: guideDefinitions.firstFiveK.path,
     category: "Apple Watch · First 5K",
     title: guideDefinitions.firstFiveK.title,

@@ -93,6 +93,8 @@ for url in urls:
             version = '1.4.8'
         if path in ('/guides/apple-watch-5k-training-plan/', '/guides/run-apple-watch-without-iphone/'):
             version = '1.5.0'
+        if path == '/guides/running-pace-calculator/':
+            version = '1.5.1'
         if path == '/guides/apple-watch-half-marathon-distance/':
             version = '1.4.7'
         if path in ('/guides/apple-watch-running-voice-cues/', '/guides/garmin-treadmill-calibrate-and-save/'):
