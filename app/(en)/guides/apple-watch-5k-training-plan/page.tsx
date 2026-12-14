@@ -84,6 +84,7 @@ export default function FirstFiveKGuide() {
 
           <h2>What if I run for 30 minutes and still haven’t covered 5K?</h2>
           <p>The NHS plan builds up to 30 minutes of running. At 7 minutes per kilometre, that’s about 4.3 km. At the same pace, 5K takes 35 minutes. You can finish the session as planned and count it as a full run. The distance can come later.</p>
+          <p>Wondering how long 5K would take at your usual pace? Choose <strong>Pace per km</strong> or <strong>Pace per mile</strong> in the <Link href={guides.paceCalculator.path}>running pace calculator</Link>.</p>
         </div>
         <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-5 inline-block rounded-full bg-[#1FE26C] px-6 py-3 text-center font-semibold text-black">Get the free First 5K plan</a>
         <p className="mt-3 text-sm text-zinc-400">For runners aged 18 and over. No subscription needed for First 5K.</p>
