@@ -56,7 +56,7 @@ export default function FirstTenKGuide() {
           <p>Try the <a href="https://www.cdc.gov/physical-activity-basics/measuring/index.html">CDC’s talk test</a>. If you need a breath every few words, ease off or walk for a bit. You can also <Link href={guides.firstFiveK.path}>set up timed walk breaks on your watch</Link>.</p>
 
           <h2>How do I start running farther than 5K?</h2>
-          <p>If that loop has felt comfortable several times and you’re recovering well between runs, try a small extra stretch on one easy outing. Pick a familiar landmark close to home so you can turn back early. Keep your other runs familiar and leave a <a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/">rest day between runs</a>.</p>
+          <p>If that loop has felt comfortable several times and you’re recovering well between runs, try a small extra stretch on one easy outing. Pick a familiar landmark close to home so you can turn back early. Keep your other runs familiar and leave a rest day between runs.</p>
           <p>There’s no deadline for the next increase. If you’re still tired when you’d usually head out, take more time. If running hurts, stop. Get medical advice if the pain is severe or persists. The <a href="https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/">NHS guide to running injuries</a> explains when to seek help.</p>
 
           <h2>Can I double my 5K time to predict my 10K?</h2>

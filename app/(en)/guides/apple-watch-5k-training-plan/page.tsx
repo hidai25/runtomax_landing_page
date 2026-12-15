@@ -31,7 +31,7 @@ export default function FirstFiveKGuide() {
           <p className="text-lg">If you can run for a minute and then need to walk, you can start here. Apple’s Workout app can time both parts for you. If you’d like a plan that tells you what to run each day, <a href="#first-5k">choose First 5K during RunToMax setup</a>. Every week of that plan is free.</p>
 
           <h2>What should I put on my watch for the first run?</h2>
-          <p>Here’s the first outing from the <a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/">NHS nine-week running plan</a>. You’ll be out for just under half an hour. Only eight minutes of that are running.</p>
+          <p>The first outing in the NHS nine-week plan takes just under half an hour. Only eight minutes of that are running. To find the schedule, open <a href="https://www.nhs.uk/better-health/">NHS Better Health</a> and select <strong>Get running with Couch to 5K</strong>.</p>
           <figure className="my-7 rounded-2xl border border-white/15 bg-zinc-950 p-5 sm:p-7">
             <figcaption className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-semibold text-white">Week 1 · Run 1</span>
@@ -67,7 +67,7 @@ export default function FirstFiveKGuide() {
             <li>Name it <strong>Week 1</strong> and tap <strong>Done</strong>. On the watch, start that saved workout from <strong>Outdoor Run → Goals → Custom</strong>.</li>
           </ol>
           <p><strong>Missed the switch?</strong> Turn the Digital Crown to <strong>Up Next</strong>. You’ll see how much time is left and what follows. When Recovery starts, keep the workout running while you walk. Pausing freezes the countdown too.</p>
-          <p>The NHS plan uses that same workout three times in week one, with a rest day between runs. Save it once and use it again. In week two, the running stretches grow to 90 seconds and the walks to two minutes. The linked schedule gives you the new repeat count each week.</p>
+          <p>The NHS plan uses that same workout three times in week one, with a rest day between runs. Save it once and use it again. In week two, the running stretches grow to 90 seconds and the walks to two minutes. The NHS schedule gives you the new repeat count each week.</p>
 
           <h2 id="first-5k" className="scroll-mt-6">Can I get a free 5K training plan without building each workout?</h2>
           <p>Yes. RunToMax has its own beginner plan for adults. Your first session might be an easy run measured in kilometres or miles. The timed workout above is a separate option.</p>
