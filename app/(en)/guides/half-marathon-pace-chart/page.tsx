@@ -30,14 +30,15 @@ export default function HalfMarathonPaceGuide() {
       </div>
       <PaceChart />
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
+        <p>Have a specific time in mind, down to the second? Choose <strong>Half</strong> in the <Link href={guides.paceCalculator.path}>running pace calculator</Link> and enter your own finish goal.</p>
         <h2>What if I’m ahead or behind at 5 km?</h2>
         <p>A runner who had twice finished around 2:06 asked whether to bank time early for a sub-two finish. They had been losing pace in the last quarter. For that runner, the first checkpoint is a useful way to spot another fast start. At 27:30 for 5 km, you’re already 49 seconds ahead of the 1:59:30 schedule. There’s room to ease back towards goal pace. <a href="https://www.reddit.com/r/UKRunners/comments/1ry8zpt/sub_2hr_hm_pacing_advice/">Read the runner’s pacing question.</a></p>
         <p>If you reach 5 km in 28:49, you’re 30 seconds behind that schedule. You have just over 16 km left. Spread across that distance, the gap is about two seconds per kilometre. On a hilly course, use the next comparable stretch to reassess your effort.</p>
         <h2>Which time should I read on my watch?</h2>
         <p>Start your timer as you cross the start line. At an official marker, compare your total elapsed time with that row in the chart. If your watch beeps for mile 10 before the sign, read your time again as you pass the sign. Here’s <Link href="/guides/apple-watch-half-marathon-distance/">why your watch can reach 13.1 miles before the finish</Link>. Include stops at aid stations. Between markers, lap pace can help you see how the current mile or kilometre is going. <Link href="/guides/apple-watch-running-pace/">Choose a pace field in RunToMax.</Link></p>
         <h2>Why aim for 1:59:30?</h2>
-        <p>It gives you 30 seconds inside two hours. The chart calculates each checkpoint from the full 21.0975 km course and rounds only the displayed time. The distance left after mile 13 or kilometre 21 still counts. Choose 2:00:00 in the chart to see the exact two-hour schedule. <a href="https://worldathletics.org/disciplines/road-races/half-marathon">World Athletics half marathon distance.</a></p>
-        <p>Still building up to race distance? Our <Link href="/plans/beginner-half-marathon-12-weeks/">12-week beginner half marathon plan</Link> shows an example week by week for a runner focused on finishing.</p>
+        <p>It gives you 30 seconds inside two hours. The chart calculates each checkpoint from the full 21.0975 km course and rounds only the displayed time. The distance left after mile 13 or kilometre 21 still counts. Choose 2:00:00 in the chart to see the exact two-hour schedule. <a href="https://www.worldathletics.org/en/disciplines/road-running/half-marathon">World Athletics half marathon distance.</a></p>
+        <p>Choosing a first race? <Link href="/plans/beginner-half-marathon-12-weeks/">Compare a 12 week half marathon plan with your recent running</Link> before you commit.</p>
       </div>
       <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax for race training</a>
     </article>

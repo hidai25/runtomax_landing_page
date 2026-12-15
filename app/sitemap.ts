@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 // Dates reflect substantive page revisions, not the time of deployment.
 const CONTENT_DATES: Record<string, string> = {
   "/": "2026-11-19", "/fr/": "2026-11-21",
-  "/features/apple-watch/": "2026-11-19", "/fr/fonctionnalites/apple-watch/": "2026-11-19",
+  "/features/apple-watch/": "2026-12-12", "/fr/fonctionnalites/apple-watch/": "2026-12-12",
   "/features/garmin/": "2026-11-21", "/fr/fonctionnalites/garmin/": "2026-11-21",
   "/features/coaching-from-apple-health/": "2026-11-02", "/fr/fonctionnalites/coaching-apple-sante/": "2026-11-02",
   "/features/race-plans/": "2026-09-22", "/fr/fonctionnalites/plans-de-course/": "2026-09-22",
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   // Training plans: English only for now.
   const plans: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/plans/beginner-half-marathon-12-weeks/`, lastModified: new Date("2026-11-23"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/plans/beginner-half-marathon-12-weeks/`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.7 },
   ];
   // Drafts gain a sitemap entry automatically once their release date is set.
   const articles: MetadataRoute.Sitemap = publishedGuides.map(guide => {

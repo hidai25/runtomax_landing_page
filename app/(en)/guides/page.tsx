@@ -16,14 +16,30 @@ const waterLock = guideDefinitions.waterLock;
 
 const garminTreadmill = guideDefinitions.garminTreadmill;
 const guides = [
-  ...(guideDefinitions.runnaAlternatives.published ? [{
-    href: guideDefinitions.runnaAlternatives.path,
+  ...(guideDefinitions.watchPlanOptions.published ? [{
+    href: guideDefinitions.watchPlanOptions.path,
     category: "Apple Watch · Training plans",
-    title: guideDefinitions.runnaAlternatives.title,
-    description: guideDefinitions.runnaAlternatives.description,
-    date: guideDefinitions.runnaAlternatives.published,
-    dateLabel: new Date(`${guideDefinitions.runnaAlternatives.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+    title: guideDefinitions.watchPlanOptions.title,
+    description: guideDefinitions.watchPlanOptions.description,
+    date: guideDefinitions.watchPlanOptions.published,
+    dateLabel: new Date(`${guideDefinitions.watchPlanOptions.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
   }] : []),
+  {
+    href: guideDefinitions.paceCalculator.path,
+    category: "Calculator · Race pacing",
+    title: guideDefinitions.paceCalculator.title,
+    description: guideDefinitions.paceCalculator.description,
+    date: guideDefinitions.paceCalculator.published,
+    dateLabel: new Date(`${guideDefinitions.paceCalculator.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
+  {
+    href: guideDefinitions.firstFiveK.path,
+    category: "Apple Watch · First 5K",
+    title: guideDefinitions.firstFiveK.title,
+    description: guideDefinitions.firstFiveK.description,
+    date: guideDefinitions.firstFiveK.published,
+    dateLabel: new Date(`${guideDefinitions.firstFiveK.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
   {
     href: guideDefinitions.zoneTwoAlert.path,
     category: "Apple Watch · Heart rate alerts",
