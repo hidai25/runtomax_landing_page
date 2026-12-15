@@ -33,7 +33,7 @@ export default function RunningCadenceGuide() {
         <h2>How do I put cadence on my RunToMax screen?</h2>
         <p>If you’ve changed the default layout or want cadence in a different spot, use your iPhone to choose where it appears.</p>
         <ol className="list-decimal space-y-3 pl-5">
-          <li>In RunToMax 1.4, open <strong>You → Apple Watch → Watch screens</strong>.</li>
+          <li>In RunToMax 1.5.1, open <strong>You → Apple Watch → Edit run screens</strong>.</li>
           <li>Choose the run type you’ll start on your Watch, such as <strong>Outdoor</strong> or <strong>Treadmill</strong>. Each has its own field choices.</li>
           <li>Tap a field in the watch preview and choose <strong>Running Form → Cadence</strong>.</li>
           <li>Changes save on your iPhone. Open RunToMax on your paired Watch and check the field on your next run of that type. If you still see the previous layout, tap <strong>Sync</strong> in the iPhone editor to request another transfer.</li>

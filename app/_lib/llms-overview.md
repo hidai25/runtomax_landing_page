@@ -22,7 +22,7 @@
 - [Apple Watch run tracking](https://runtomax.com/features/apple-watch/) — custom screens, structured intervals with haptics, phone-free recording, requirements. FR: https://runtomax.com/fr/fonctionnalites/apple-watch/
 - [Coaching from Apple Health](https://runtomax.com/features/coaching-from-apple-health/) — starting profile from existing runs, threshold pace, post-run verdict, readiness. FR: https://runtomax.com/fr/fonctionnalites/coaching-apple-sante/
 - [Race plans](https://runtomax.com/features/race-plans/) — race-date plans, adaptation with approval, paste a workout. FR: https://runtomax.com/fr/fonctionnalites/plans-de-course/
-- [Beginner half marathon training plan, 12 weeks](https://runtomax.com/plans/beginner-half-marathon-12-weeks/) — sample four-day schedule generated with a development version. Distances and race week can differ in the App Store version.
+- [Choosing a 12 week half marathon plan](https://runtomax.com/plans/beginner-half-marathon-12-weeks/) — how to compare the first week, long runs and race week with your own running history and available time.
 - [FAQ](https://runtomax.com/faq/) — Apple Watch, iPhone and Garmin, phone-free running, what is free, Pro, Strava, languages, age, data, accuracy. FR: https://runtomax.com/fr/faq/
 - [Accuracy](https://runtomax.com/accuracy/) — how distance, splits, cadence and elevation are tested against a Garmin on the other wrist; results and limitations. FR: https://runtomax.com/fr/precision/
 - [Support](https://runtomax.com/support/), [Privacy Policy](https://runtomax.com/privacy/), [Terms of Service](https://runtomax.com/terms/)
