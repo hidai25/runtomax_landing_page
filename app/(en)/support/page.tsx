@@ -53,23 +53,26 @@ export default function SupportPage() {
         (Settings → About), and what you were doing when it happened.
       </p>
 
-      {/* Strava section PARKED until the Strava API app is approved and the
-          feature flag ships ON in production (see the app repo's Strava
-          unlock checklist). Documenting a disconnect flow for a feature the
-          store build doesn't have reads as inaccurate metadata to App Review
-          — restore this block the day Strava goes live.
+      {/* Strava: the connection is in the App Store build from 1.4.5, in
+          early access (opened by a code). Published with the 1.4.5
+          submission (owner, 2026-11-30), so the wording is scoped to that
+          version. */}
       <h2>Disconnecting Strava</h2>
       <p>
-        In the app: <strong>Settings → Strava → Disconnect</strong>. This
-        deletes the stored authorization tokens from your device and stops any
-        further uploads.
+        The Strava connection is in early access from version 1.4.5. In the
+        app: <strong>Settings → Connections → Strava → Disconnect</strong>.
+        This withdraws RunToMax&apos;s access on Strava, deletes the
+        authorization and the Strava data on your iPhone, and stops any
+        further uploads. The app tells you when it is done.
       </p>
       <p>
-        You can also revoke RunToMax&apos;s access directly from Strava at
-        strava.com/settings/apps. Activities already uploaded to Strava stay
-        there until you delete them on Strava.
+        You can also remove RunToMax directly on Strava at{" "}
+        <a href="https://www.strava.com/settings/apps" target="_blank" rel="noreferrer">
+          strava.com/settings/apps
+        </a>
+        . Runs already sent to Strava stay there until you delete them on
+        Strava.
       </p>
-      */}
 
       <h2>Free use and the Pro trial</h2>
       <p>
@@ -78,8 +81,7 @@ export default function SupportPage() {
         features require a subscription. An Apple free trial may be available
         if you are eligible. Apple shows the offer, price and renewal terms
         before you confirm; subscriptions renew automatically unless cancelled.
-        Version 1.3.5 also offers three included coached runs to eligible runners,
-        separately from the Apple trial and without starting a subscription. If your Watch asks you to update RunToMax,
+        If your Watch asks you to update RunToMax,
         install the latest Watch app.
       </p>
 
@@ -106,10 +108,11 @@ export default function SupportPage() {
       <h2>Your data</h2>
       <p>
         No account is required for basic use. Your workouts, routes and heart rate
-        are stored in Apple Health and local app storage. In version 1.3.5,
-        optional Sign in with Apple account sync stores an encrypted selected
-        training archive with Cloudflare, including workout heart rate but
-        excluding raw GPS routes. You can turn sync off or delete the sync
+        are stored in Apple Health and local app storage. Optional
+        Sign in with Apple account sync stores an encrypted selected
+        training archive with Cloudflare, including workout heart rate and
+        the routes of runs imported from Garmin Connect, but excluding other
+        raw GPS routes. You can turn sync off or delete the sync
         account in Settings → Account &amp; sync. Uninstalling the app alone
         does not delete that archive.
         Optional cloud coaching sends a minimized, consented summary through a
