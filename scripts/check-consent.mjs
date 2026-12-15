@@ -75,7 +75,55 @@ try {
   await blockedPage.getByText("Your browser could not save your choice.", { exact: false }).waitFor();
   assert.equal(await blockedPage.locator('#rtm-ga-script').count(), 0, 'cannot enable analytics if consent cannot be saved');
   await blocked.close();
-  console.log('Consent browser checks passed');
+  const guides = await browser.newContext();
+  try {
+    // Observe the website's gtag calls without sending test taps to GA4 or Apple.
+    await guides.route('https://www.googletagmanager.com/**', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
+    const guide = await guides.newPage();
+    async function tap(id, type = 'click', button = 0) {
+      return guide.locator('#' + id).evaluate((link, { type, button }) => {
+        link.addEventListener(type, e => e.preventDefault(), { once: true });
+        link.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, button }));
+        return Array.from(window.dataLayer || [])
+          .filter(args => args[0] === 'event' && args[1] === 'guide_app_store_click')
+          .map(args => args[2]);
+      }, { type, button });
+    }
+    const path = '/guides/apple-watch-run-map-missing/';
+    await guide.goto(origin + path + '?utm_source=test#example');
+    await guide.getByRole('button', { name: 'Accept analytics' }).waitFor();
+    assert.deepEqual(await tap('app-store-nav'), []);
+    await guide.getByRole('button', { name: 'Reject analytics' }).click();
+    assert.deepEqual(await tap('app-store-bottom'), []);
+    await guide.getByRole('button', { name: 'Analytics settings' }).click();
+    await guide.getByRole('button', { name: 'Accept analytics' }).click();
+    await guide.waitForFunction(() => typeof window.gtag === 'function');
+    for (const [index, id] of ['app-store-nav', 'app-store-bottom'].entries()) {
+      const events = await tap(id);
+      assert.equal(events.length, index + 1);
+      assert.equal(events[index].page_location, origin + path);
+      assert.equal(events[index].link_id, id);
+      assert.equal(new URL(events[index].link_url).searchParams.get('ct'), 'website-guides');
+    }
+    assert.equal((await tap('app-store-nav', 'auxclick', 2)).length, 2);
+    assert.equal((await tap('app-store-nav', 'auxclick', 1)).length, 3);
+    await guide.goto(origin + '/fr/guides/');
+    await guide.waitForFunction(() => typeof window.gtag === 'function');
+    assert.deepEqual(await tap('app-store-nav'), []);
+    const frPath = '/fr/guides/distance-tapis-apple-watch/';
+    await guide.goto(origin + frPath);
+    await guide.waitForFunction(() => typeof window.gtag === 'function');
+    const [inArticle] = await tap('app-store-treadmill-health');
+    assert.equal(inArticle.page_location, origin + frPath);
+    assert.equal(inArticle.link_id, 'app-store-treadmill-health');
+    await guide.getByRole('button', { name: 'Paramètres d’analyse' }).click();
+    await Promise.all([guide.waitForEvent('load'), guide.getByRole('button', { name: 'Refuser l’analyse' }).click()]);
+    await guide.getByRole('button', { name: 'Paramètres d’analyse' }).waitFor();
+    assert.deepEqual(await tap('app-store-nav'), []);
+  } finally {
+    await guides.close();
+  }
+  console.log('Consent and guide tap browser checks passed');
 } finally {
   await browser.close();
   await new Promise(resolveClose => server.close(resolveClose));

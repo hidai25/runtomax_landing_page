@@ -1,11 +1,10 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import { guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 const guide = guides.heartRateStrap;
-const download = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export const metadata: Metadata = pageMetadata(guide.path, {
   title: guide.title,
@@ -18,7 +17,7 @@ export const metadata: Metadata = pageMetadata(guide.path, {
 
 export default function HeartRateStrapGuide() {
   return <main className="min-h-screen bg-black text-white">
-    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a href={download} className="shrink-0 text-sm">Get the app</a></div></nav>
+    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a id="app-store-nav" href={GUIDE_STORE_URL} className="shrink-0 text-sm">Get the app</a></div></nav>
     <article className="mx-auto max-w-3xl px-6 py-16">
       <Link href="/guides/" className="mb-8 inline-block text-sm font-medium text-zinc-400 hover:text-white">← All guides</Link>
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-[#1FE26C]">RunToMax guide · Sensors</p>
@@ -41,20 +40,21 @@ export default function HeartRateStrapGuide() {
         <p>Chest-strap support is included with free Outdoor and Treadmill recording. You do not need Pro just to pair one.</p>
         <h2>Live heart rate and the saved record</h2>
         <p>In RunToMax 1.3.5, a fresh strap reading takes priority for the live heart-rate display. If the strap stops sending fresh readings, the app can use incoming Watch heart-rate data again.</p>
-        <p><strong>The saved Apple Health record is separate.</strong> RunToMax’s in-app pairing does not write the strap’s samples into that record; the Watch’s workout recording still supplies them. Do not assume the live number proves which sensor supplied a later Health chart. System-level Bluetooth pairing is a separate setup, and this guide does not verify its saved-data behavior with RunToMax.</p>
+        <p><strong>Which sensor supplied the saved run?</strong> The number on your wrist only tells you what was displayed at that moment. Check the saved workout and its data sources separately. Pairing a strap inside the app alone does not establish which samples appear in Apple Health.</p>
+        <p>Use these steps to check the connection. A heart rate reading cannot tell you whether it’s safe to keep running. If you feel unwell, stop and get medical help as needed.</p>
         <h2>If no reading appears</h2>
         <ul className="list-disc space-y-3 pl-5">
           <li>Check the strap’s battery, fit and activation instructions, and that Bluetooth is on.</li>
-          <li>Check whether another app or device is using its available connection. For example, Polar documents a <a href="https://support.polar.com/en/support/can_i_pair_h10_with_several_devices">two-device Bluetooth setting for the H10</a>; other models differ.</li>
+          <li>Check whether another app or device is using the strap’s Bluetooth connection. The number of available connections depends on the model.</li>
           <li>If pairing remains stuck, use <strong>Forget Strap</strong> in RunToMax and scan again. Wait for live BPM before relying on it.</li>
         </ul>
-        <h2>Do you need a strap—or RunToMax?</h2>
-        <p>Neither is a requirement for recording heart rate on Apple Watch. Apple also supports <a href="https://support.apple.com/en-us/105002">external Bluetooth heart-rate monitors</a>. If you use Apple’s Workout app, start with Apple’s guidance; use the setup supported by the app you record with.</p>
+        <h2>Can I record heart rate without a strap?</h2>
+        <p>Yes. Apple Watch can measure heart rate with its built in sensor. Apple also supports <a href="https://support.apple.com/en-us/105002">external Bluetooth heart-rate monitors</a>. If you use Apple’s Workout app, start with Apple’s guidance; use the setup supported by the app you record with.</p>
         <p>In <a href="https://www.reddit.com/r/AppleWatchFitness/comments/1vpuef8/can_i_calibrate_my_apple_watch_to_my_chest_strap/">this runner discussion</a>, some people prefer a strap for quicker changes while others report little difference during steady running. These are individual experiences, not a guarantee of better readings or a reason everyone needs another sensor.</p>
         <p className="text-sm text-zinc-400">Instructions checked against the public App Store 1.3.5 release source on November 5, 2026. Physical strap pairing and saved-data checks are still pending; this draft is not a device test.</p>
         <p>Next: <Link href="/guides/apple-watch-running-pace/">choose your running pace fields</Link> · <Link href="/features/apple-watch/">RunToMax on Apple Watch</Link> · <Link href="/support/">Setup help</Link></p>
       </div>
-      <a href={download} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax for Apple Watch</a>
+      <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax for Apple Watch</a>
     </article>
     <footer className="border-t border-zinc-900 px-6 py-8 text-center text-sm text-zinc-400"><Link href="/privacy/">Privacy</Link><span className="mx-4">·</span><Link href="/support/">Support</Link></footer>
   </main>;

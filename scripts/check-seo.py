@@ -3,10 +3,12 @@
 Usage: python3 scripts/check-seo.py [out-directory]. Standard library only.
 """
 import json
+import os
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse, unquote
+from urllib.parse import parse_qs, urlparse, unquote
 from xml.etree import ElementTree as ET
 
 class Page(HTMLParser):
@@ -29,6 +31,8 @@ class Page(HTMLParser):
         if tag=='script' and self.current is not None:
             self.schemas.append(json.loads(self.current)); self.current=None
 
+# The guide indexes, English and French: lists of guides, not guides.
+GUIDE_HUBS = {'/guides/', '/fr/guides/'}
 root=Path(sys.argv[1] if len(sys.argv)>1 else 'out')
 site='https://runtomax.com'
 urls=[e.text for e in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
@@ -36,6 +40,13 @@ errors=[]; pages={}; image_count=0; schema_count=0
 
 def check(ok,message):
     if not ok: errors.append(message)
+llms=(root/'llms.txt').read_text()
+release_headings = re.findall(r'^## Current version: RunToMax ([0-9]+(?:\.[0-9]+){0,2}) \(App Store\)$', llms, re.M)
+check(len(release_headings) == 1, 'llms.txt must identify exactly one numeric App Store release')
+public_version = release_headings[0] if release_headings else ''
+if 'RUNTOMAX_APP_STORE_VERSION' in os.environ:
+    check(public_version == os.environ['RUNTOMAX_APP_STORE_VERSION'], 'llms.txt differs from App Store lookup')
+
 for url in urls:
     path=urlparse(url).path
     file=root/path.lstrip('/')/'index.html'
@@ -57,20 +68,44 @@ for url in urls:
     for schema in p.schemas: nodes.extend(schema.get('@graph',[schema])); schema_count+=1
     app=next((n for n in nodes if n.get('@type')=='SoftwareApplication'),{})
     check(any(o.get('price')=='0' for o in app.get('offers',[])),f'{path}: free download offer missing')
-    check(app.get('softwareVersion')=='1.3.5',f'{path}: public version missing')
-    if path.startswith('/guides/') and path!='/guides/':
+    check(app.get('softwareVersion')==public_version,f'{path}: public version missing')
+    if path.startswith(('/guides/', '/fr/guides/')) and path not in GUIDE_HUBS:
         article=next((n for n in nodes if n.get('@type')=='BlogPosting'),{})
         check(article.get('url')==url,f'{path}: missing article URL')
         check(article.get('datePublished') and article.get('dateModified'),f'{path}: missing dates')
         check(p.meta.get('og:type')=='article',f'{path}: wrong social type')
         check(any(n.get('@type')=='BreadcrumbList' for n in nodes),f'{path}: missing breadcrumbs')
         text=' '.join(p.text)
-        check('1.3.5' in text and 'By ' in text,f'{path}: missing visible attribution/version')
+        version, byline = ('1.4', 'Par ') if path.startswith('/fr/') else ('1.3.5', 'By ')
+        if path in ('/guides/apple-watch-running-cadence/', '/guides/apple-watch-run-map-missing/',
+                    '/guides/send-interval-workout-garmin-connect/',
+                    '/guides/interval-workouts-apple-watch/'):
+            version = '1.4'
+        if path in ('/guides/apple-watch-vo2-max-accuracy/', '/fr/guides/fiabilite-vo2-max-apple-watch/'):
+            version = '1.4.1'
+        if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
+            version = '1.4.4'
+        if path == '/guides/apple-watch-treadmill-distance/':
+            version = '1.4.6'
+        if path == '/guides/apple-watch-zone-2-alert/':
+            version = '1.4.8'
+        if path == '/guides/run-apple-watch-without-iphone/':
+            version = '1.5.0'
+        if path in ('/guides/running-pace-calculator/', '/guides/apple-watch-5k-training-plan/',
+                    '/guides/apple-watch-heart-rate-zones/'):
+            version = '1.5.1'
+        if path == '/guides/apple-watch-half-marathon-distance/':
+            version = '1.4.7'
+        if path in ('/guides/apple-watch-running-voice-cues/', '/guides/garmin-treadmill-calibrate-and-save/'):
+            version = '1.4.3'
+        check(f"RunToMax {version} ·" in text and byline in text,f'{path}: missing visible attribution/version')
     for a in p.links:
         href=urlparse(a.get('href',''))
         if href.scheme and (href.scheme not in ('http','https') or href.netloc!='runtomax.com'):continue
         target=unquote(href.path) or path
         if not target.startswith('/'): continue
+        if target in ('/privacy', '/terms', '/support'):
+            check(False, f'{path}: link directly to {target}/')
         dest=root/target.lstrip('/')
         check(dest.is_file() or (dest/'index.html').is_file(),f'{path}: broken local link {target}')
 for path,p in pages.items():
@@ -80,9 +115,58 @@ for path,p in pages.items():
         if other in pages:
             check(any(urlparse(b.get('href','')).path==path for b in pages[other].links if b.get('hreflang')),f'{path}: non-reciprocal hreflang')
 check(len(urls)==len(set(urls)), 'Duplicate sitemap URLs')
-llms=(root/'llms.txt').read_text()
-check('No free tier' not in llms and '1.3.5' in llms,'Stale llms facts')
-check('Watch → Workouts' in (root/'guides/interval-workouts-apple-watch/index.html').read_text(),'Wrong public interval navigation')
+guide_paths = {path for path in pages if path.startswith(('/guides/', '/fr/guides/')) and path not in GUIDE_HUBS}
+for path in guide_paths:
+    store_links = [link for link in pages[path].links
+                   if urlparse(link.get('href', '')).hostname == 'apps.apple.com'
+                   and urlparse(link['href']).path.rstrip('/').endswith('/id6767669260')]
+    check(store_links, f'{path}: no RunToMax App Store link')
+    ids = [link.get('id', '') for link in store_links]
+    check(all(i.startswith('app-store-') for i in ids) and len(ids) == len(set(ids)),
+          f'{path}: each App Store link needs a distinct placement ID')
+    for link in store_links:
+        target = urlparse(link['href'])
+        check(target.scheme == 'https' and parse_qs(target.query) ==
+              {'pt': ['126426469'], 'ct': ['website-guides'], 'mt': ['8']},
+              f'{path}: unexpected guide campaign link {link["href"]}')
+# Each hub lists only its own language; together they list every guide.
+hub = pages['/guides/']
+cards = [a['href'] for a in hub.links if a.get('href', '').startswith('/guides/') and a['href'] not in GUIDE_HUBS]
+check(not any(a.get('href', '').startswith('/fr/guides/') and a['href'] not in GUIDE_HUBS for a in hub.links), 'English guide hub lists French guides')
+fr_hub = pages['/fr/guides/']
+fr_cards = [a['href'] for a in fr_hub.links if a.get('href', '').startswith('/fr/guides/') and a['href'] not in GUIDE_HUBS]
+check(not any(a.get('href', '').startswith('/guides/') and a['href'] not in GUIDE_HUBS for a in fr_hub.links), 'French guide hub lists English guides')
+check(set(cards) | set(fr_cards) == guide_paths, 'Guide hubs and sitemap disagree')
+collection = next((s for s in hub.schemas if s.get('@type') == 'CollectionPage'), {})
+items = collection.get('mainEntity', {}).get('itemListElement', [])
+check([i.get('url') for i in items] == [site + path for path in cards], 'Guide schema differs from visible list')
+llms_guides = set(re.findall(r'\]\(https://runtomax\.com(/(?:fr/)?guides/[^/)]+/)\)', llms))
+check(llms_guides == guide_paths, 'Guide links in llms.txt and sitemap disagree')
+for path in guide_paths | GUIDE_HUBS:
+    for agent in ('robots', 'googlebot'):
+        check('noindex' not in pages[path].meta.get(agent, '').lower(), f'{path}: noindex for {agent}')
+check('No free tier' not in llms,'Stale llms facts')
+# Guard against an older draft reintroducing the retired schedule or obsolete links.
+for path in guide_paths:
+    for link in pages[path].links:
+        href = link.get('href', '')
+        target = urlparse(href)
+        if target.hostname in {'www.nhs.uk', 'nhs.uk'} and target.path.startswith('/better-health/'):
+            check(target.path == '/better-health/', f'{path}: review Better Health linking terms')
+        check(href not in {
+            'https://discussions.apple.com/thread/256150386',
+            'https://worldathletics.org/disciplines/road-races/half-marathon',
+        }, f'{path}: obsolete source {href}')
+    copy = ' '.join(pages[path].text)
+    check('Watch → Watch Screens' not in copy and 'Vous → Apple Watch → Écrans de la montre' not in copy,
+          f'{path}: obsolete watch editor path')
+five_k = ' '.join(pages['/guides/apple-watch-5k-training-plan/'].text)
+check('28:30 total' not in five_k and '27:30' not in five_k, 'Retired 5K workout found')
+half = ' '.join(pages['/plans/beginner-half-marathon-12-weeks/'].text)
+check('Week 1 in full' not in half and 'A missed week is fine' not in half, 'Retired half marathon schedule found')
+check('sample four-day schedule' not in llms, 'llms.txt still advertises the retired plan')
+# The interval guide documents the Workouts row on the You tab.
+check('You → Workouts' in (root/'guides/interval-workouts-apple-watch/index.html').read_text(),'Wrong public interval navigation')
 if errors:
     print('\n'.join(errors));sys.exit(1)
 print(f'PASS: {len(pages)} pages; canonical/social metadata, internal links, hreflang, {image_count} image dimensions, {schema_count} JSON-LD blocks, guide metadata and release facts.')

@@ -1,3 +1,4 @@
+import ProductCredits from "@/app/_components/ProductCredits";
 import AnalyticsSettingsLink from "@/app/_components/AnalyticsSettingsLink";
 import AnalyticsConsent from "@/app/_components/AnalyticsConsent";
 import type { Metadata } from "next";
@@ -16,14 +17,15 @@ const bebas = Bebas_Neue({
 const SITE_URL = "https://runtomax.com";
 const OG_IMAGE = `${SITE_URL}/og-runtomax.png`;
 
+const description = "Your running plan on the watch you already have: Apple Watch, iPhone or Garmin. Free recording and Garmin run import; the first week of every plan is free.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "RunToMax — Know when to push and when to recover",
     template: "%s | RunToMax",
   },
-  description:
-    "RunToMax turns Apple Watch data into clear daily coaching, reliable workout execution and evidence-backed guidance that helps runners train consistently. Now on the App Store.",
+  description,
   applicationName: "RunToMax",
   authors: [{ name: "Hidai Bar-Mor" }],
   creator: "Hidai Bar-Mor",
@@ -49,8 +51,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "RunToMax",
     title: "RunToMax — Know when to push and when to recover",
-    description:
-      "Clear daily coaching, reliable Apple Watch workouts and evidence-backed guidance that helps you run stronger and stay consistent.",
+    description,
     locale: "en_US",
     images: [
       {
@@ -64,8 +65,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "RunToMax — Know when to push and when to recover",
-    description:
-      "Clear daily coaching, reliable Apple Watch workouts and evidence-backed guidance that helps you run stronger and stay consistent.",
+    description,
     images: [OG_IMAGE],
   },
   robots: {
@@ -96,6 +96,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <ProductCredits lang="en" />
         <AnalyticsSettingsLink lang="en" />
         <AnalyticsConsent lang="en" />
       </body>
