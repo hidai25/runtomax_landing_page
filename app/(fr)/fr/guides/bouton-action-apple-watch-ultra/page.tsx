@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frActionButton;
-const store = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-bouton-action&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,7 +13,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function BoutonActionGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Apple Watch Ultra" title={guide.title} updated={guide.updated}
-      alternate="/guides/apple-watch-ultra-action-button/" storeUrl={store}
+      alternate="/guides/apple-watch-ultra-action-button/" storeUrl={FR_GUIDE_STORE_URL}
       intro={<p><strong>Doigts en sueur, écran qui ne répond plus ?</strong> Réglez RunToMax pour qu’un appui sur le bouton Action de l’Ultra mette votre sortie en pause, et qu’un second la reprenne. Les boutons permettent aussi de marquer des tours.</p>}>
       <p>Faites ces réglages avant de partir. Ils concernent l’<strong>Apple Watch Ultra sous watchOS 11 ou plus récent</strong>, avec RunToMax installé sur la montre. Ces commandes fonctionnent avec l’enregistrement gratuit en extérieur.</p>
       <h2>Pause et reprise en un appui</h2>

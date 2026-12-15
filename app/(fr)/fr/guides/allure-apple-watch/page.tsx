@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frPace;
-const store = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-allure&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,7 +13,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function AllureGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Allure" title={guide.title} updated={guide.updated}
-      alternate="/guides/apple-watch-running-pace/" storeUrl={store}
+      alternate="/guides/apple-watch-running-pace/" storeUrl={FR_GUIDE_STORE_URL}
       intro={<p><strong>Vérifiez d’abord quelle allure vous lisez.</strong> L’allure instantanée, celle du tour et la moyenne de la sortie ne répondent pas à la même question. Sur une portion régulière, essayez l’allure tour ou l’allure lissée dans RunToMax. Aucune des deux ne corrige une distance mal mesurée.</p>}>
       <h2>Pourquoi les chiffres ne concordent pas</h2>
       <p>Une mesure sur quelques secondes réagit vite, une moyenne sur la durée bouge lentement. Vos changements de rythme entrent en jeu, la distance enregistrée aussi. Une moyenne plausible à l’arrivée ne prouve pas que chaque valeur affichée en direct était juste.</p>
@@ -28,7 +27,7 @@ export default function AllureGuide() {
       </ul>
       <h2>Le réglage dans RunToMax</h2>
       <ol>
-        <li>Sur l’iPhone, ouvrez <strong>Vous → Apple Watch → Écrans de la montre</strong>.</li>
+        <li>Dans RunToMax 1.5.1 sur l’iPhone, ouvrez <strong>Vous → Apple Watch → Modifier les écrans de course</strong>.</li>
         <li>Choisissez le type de sortie à modifier, par exemple <strong>Extérieur</strong>. Chaque type a ses propres écrans.</li>
         <li>Touchez un champ dans l’aperçu de la montre, puis choisissez <strong>Allure tour</strong> ou <strong>Allure lissée</strong>. Gardez la distance et le temps à côté pour vous repérer.</li>
         <li>Les changements s’enregistrent tout seuls. Ouvrez RunToMax sur la montre pour synchroniser, et vérifiez l’écran avant de partir.</li>

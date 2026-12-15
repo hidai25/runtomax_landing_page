@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frWaterLock;
-const store = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-mode-eau&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,7 +13,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function ModeEauGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Apple Watch" title={guide.title} updated={guide.updated}
-      alternate="/guides/apple-watch-water-lock-running/" storeUrl={store}
+      alternate="/guides/apple-watch-water-lock-running/" storeUrl={FR_GUIDE_STORE_URL}
       intro={<p>Si votre manche mouillée frôle sans cesse la montre, lancez votre sortie puis activez le <strong>mode Eau</strong>. L’écran ne réagit alors plus au toucher, et la sortie continue de s’enregistrer. L’écran reste lisible : choisissez la vue qui vous intéresse avant de verrouiller.</p>}>
       <h2>Garder votre écran d’allure sous les yeux</h2>
       <ol>

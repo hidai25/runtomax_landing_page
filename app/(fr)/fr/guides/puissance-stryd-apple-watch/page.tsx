@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frStryd;
-const store = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-stryd&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,14 +13,14 @@ export const metadata = pageMetadata(guide.path, {
 export default function PuissanceStrydGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Stryd" title={guide.title} updated={guide.updated}
-      alternate="/guides/stryd-power-apple-watch/" storeUrl={store}
+      alternate="/guides/stryd-power-apple-watch/" storeUrl={FR_GUIDE_STORE_URL}
       intro={<p><strong>Votre séance est programmée en watts ?</strong> Avec RunToMax Pro, la puissance de votre capteur Stryd guide une sortie ou une séance de fractionné sur Apple Watch. Réglez votre fourchette, affichez la puissance à l’écran et gardez l’allure à côté.</p>}>
       <p>Il vous faut un capteur Stryd, une Apple Watch avec RunToMax, l’iPhone jumelé et <strong>RunToMax Pro</strong>. Le capteur est vendu à part. Ces instructions concernent RunToMax, pas l’app de Stryd.</p>
       <h2>1. Connecter le capteur sur la montre</h2>
       <p>Dans RunToMax sur l’Apple Watch, ouvrez <strong>Réglages → Capteurs → Capteur Stryd</strong>. Touchez <strong>Rechercher un Stryd</strong> si la recherche n’a pas démarré, puis choisissez votre capteur. Bougez le pied pour le réveiller et vérifiez que des watts s’affichent avant de vous fier au guidage.</p>
       <p>L’interrupteur <strong>Enregistrer avec Stryd</strong>, lui, sert à utiliser le capteur pour la distance enregistrée. Inutile de l’activer pour courir à la puissance.</p>
       <h2>2. Saisir votre fourchette cible</h2>
-      <p>Sur l’iPhone, ouvrez <strong>Vous → Apple Watch → Écrans de la montre</strong>. Choisissez le type de sortie, par exemple Extérieur, puis descendez jusqu’à <strong>Puissance cible</strong>. Activez-la, choisissez <strong>W</strong> et réglez <strong>De</strong> et <strong>À</strong> sur la fourchette de votre séance. Remplacez les valeurs proposées au départ : ce ne sont pas des recommandations personnalisées.</p>
+      <p>Dans RunToMax 1.5.1 sur l’iPhone, ouvrez <strong>Vous → Apple Watch → Modifier les écrans de course</strong>. Choisissez le type de sortie, par exemple Extérieur, puis descendez jusqu’à <strong>Puissance cible</strong>. Activez-la, choisissez <strong>W</strong> et réglez <strong>De</strong> et <strong>À</strong> sur la fourchette de votre séance. Remplacez les valeurs proposées au départ : ce ne sont pas des recommandations personnalisées.</p>
       <p>Vous pouvez aussi modifier la cible sur la montre, dans <strong>Réglages → Entraînement → Puissance cible</strong>. Vérifiez le type de sortie et la cible avant de partir.</p>
       <h2>3. Afficher les watts</h2>
       <p>Dans l’aperçu des écrans sur l’iPhone, touchez un champ et choisissez <strong>Puissance Stryd</strong> pour la mesure du capteur, ou <strong>Écart à la puissance cible</strong> pour l’écart avec votre cible. Ouvrez RunToMax sur la montre pour synchroniser et vérifier l’écran.</p>

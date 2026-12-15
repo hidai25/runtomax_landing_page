@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frMissingMap;
-const store = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-carte&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,7 +13,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function CarteParcoursAbsenteGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Carte du parcours" title={guide.title} updated={guide.updated}
-      alternate="/guides/apple-watch-run-map-missing/" storeUrl={store}
+      alternate="/guides/apple-watch-run-map-missing/" storeUrl={FR_GUIDE_STORE_URL}
       intro={<p><strong>Commencez par ouvrir la même séance dans l’app Forme de l’iPhone.</strong> Si la carte y apparaît, le parcours a bien été enregistré : reste à vérifier que RunToMax a le droit de le lire. Si elle n’y est pas non plus, c’est du côté de l’app qui a enregistré la sortie qu’il faut chercher.</p>}>
       <p>Un <a href="https://www.reddit.com/r/AppleWatchFitness/comments/1u7br2j/why_no_apple_watch_maproute_data/">coureur équipé d’une Series 7</a> (en anglais) retrouvait sa carte quand il courait avec son iPhone. Sur une sortie sans téléphone, elle manquait encore des heures plus tard, alors que le service de localisation semblait activé. Pourtant, une Apple Watch sans forfait cellulaire utilise bien son propre GPS en extérieur. Voir <a href="https://support.apple.com/fr-fr/guide/watch/apd0443fb403/watchos">l’aide Apple sur l’utilisation de la montre sans l’iPhone</a>.</p>
       <h2>La carte est dans Forme, mais pas dans RunToMax</h2>

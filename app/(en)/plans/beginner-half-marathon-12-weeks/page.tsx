@@ -1,117 +1,73 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import PageShell from "@/app/_components/PageShell";
 import { pageMetadata } from "@/app/_lib/site";
 
-// Every week below is what RunToMax's own plan builder produced on
-// 2026-11-22, with app PR #599 (race on the last day, half long run to
-// 16 km), for one sample runner (beginner, about 15 km a week, longest
-// recent run 8 km, four days: Tue, Thu, Sat, Sun, half marathon in 12 weeks).
-// Rebuild it from the app's composer before changing any number.
 const path = "/plans/beginner-half-marathon-12-weeks/";
 const store = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=plan-beginner-half&mt=8";
 
 export const metadata: Metadata = pageMetadata(path, {
-  title: "Beginner half marathon training plan: 12 weeks, 4 runs a week",
-  description:
-    "A 12-week beginner half marathon plan, four runs a week: every week's distance and long run, two example weeks in full, and how the plan grows from about 15 km a week.",
+  title: "Is a 12 week half marathon plan right for your first race?",
+  description: "Compare week one with your recent running, check the long runs and race week, and decide whether a 12 week half marathon plan fits your life.",
   alternates: { canonical: path },
 });
-
-// [week, phase, km before the weekend, weekend run]
-const weeks: [number, string, number, string][] = [
-  [1, "Base", 14, "8 km"], [2, "Base", 13, "9 km"], [3, "Base", 13, "10 km"],
-  [4, "Build", 13, "7 km"], [5, "Build", 13, "11 km"], [6, "Build", 12, "12 km"], [7, "Build", 15, "13 km"],
-  [8, "Sharpen", 13, "9 km"], [9, "Sharpen", 14, "15 km"], [10, "Sharpen", 14, "16 km"],
-  [11, "Taper", 12, "11 km"], [12, "Taper", 12, "Race: 21.1 km"],
-];
 
 export default function BeginnerHalfPlan() {
   return (
     <PageShell
       lang="en"
-      eyebrow="Training plan · Half marathon"
-      title="Beginner half marathon training plan: 12 weeks"
-      updated="2026-11-23"
+      eyebrow="Choosing a plan · Half marathon"
+      title="Is a 12 week half marathon plan right for your first race?"
+      updated="2026-12-15"
       storeUrl={store}
       intro={
         <p>
-          This example covers twelve weeks for a runner who runs about 15 km a week and has four days to train. One easy run, one easy run with
-          short strides, one session with a little faster running, and a long run at the weekend. Below is every
-          week at a glance, then two weeks in full.
+          Open your running log before you open the plan. Look at a few ordinary weeks, including the ones
+          when work got busy. How many days did you run, how far did you go, and how did you feel afterwards?
+          That tells you more about the fit of week one than the word “beginner” on the cover.
         </p>
       }
     >
-      <h2>Who this plan is for</h2>
-      <ul>
-        <li>You already run two or three times a week, about 15 km in total, and your longest recent run is around 8 km.</li>
-        <li>You can give four days a week to running, with one longer slot at the weekend (up to about two and a half hours by the end).</li>
-        <li>You want to finish a half marathon comfortably, not chase a time. If you are starting from zero, build to 15 km a week first.</li>
-      </ul>
-
-      <h2>The 12 weeks at a glance</h2>
-      <div className="not-prose overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="text-zinc-400">
-            <tr><th className="py-2 pr-4 font-semibold">Week</th><th className="py-2 pr-4 font-semibold">Phase</th><th className="py-2 pr-4 font-semibold">Tue to Sat</th><th className="py-2 font-semibold">Sunday</th></tr>
-          </thead>
-          <tbody className="text-zinc-200">
-            {weeks.map(([week, phase, midweek, sunday]) => (
-              <tr key={week} className="border-t border-white/10">
-                <td className="py-2 pr-4">{week}</td><td className="py-2 pr-4">{phase}</td>
-                <td className="py-2 pr-4">about {midweek} km</td><td className="py-2">{sunday}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h2>Add up the first week</h2>
       <p>
-        The long run grows by about a kilometre a week, from 8 km to 16 km, with a lighter week 4 and week 8 so
-        the body can absorb the work. The two weeks before the race come down, so you start it rested.
+        Imagine you usually run 15 km over three days. Your longest run is 8 km. You find a plan that starts
+        with an 8 km Sunday run. Familiar enough. But the other three outings add up to 14 km. That makes
+        <strong> 22 km in four outings</strong>, an extra day and 7 km more than you usually run.
       </p>
-
-      <h2>Week 1 in full</h2>
-      <ul>
-        <li><strong>Tuesday:</strong> 25 minutes easy, then 10 minutes at a steady, comfortable-hard effort and 5 more minutes at that effort.</li>
-        <li><strong>Thursday:</strong> easy 4 km, finishing with 4 relaxed strides of about 100 m.</li>
-        <li><strong>Saturday:</strong> easy 3 km.</li>
-        <li><strong>Sunday:</strong> long run, 8 km, at a pace you could talk at.</li>
-      </ul>
-
-      <h2>Week 10 in full, the biggest week</h2>
-      <ul>
-        <li><strong>Tuesday:</strong> 10 minutes warm-up, 10 × 1 minute at about your 5K effort with 1 minute jogging between, 10 minutes cool-down.</li>
-        <li><strong>Thursday:</strong> easy 4 km with 6 strides.</li>
-        <li><strong>Saturday:</strong> easy 3 km.</li>
-        <li><strong>Sunday:</strong> long run, 16 km, easy. The longest run of the plan.</li>
-      </ul>
-
-      <h2>Race week</h2>
-      <ul>
-        <li><strong>Tuesday:</strong> 20 minutes easy, then 4 short, relaxed accelerations of about 15 seconds.</li>
-        <li><strong>Thursday:</strong> easy 4 km with 4 strides.</li>
-        <li><strong>Saturday:</strong> easy 3 km to loosen up.</li>
-        <li><strong>Sunday:</strong> race day, 21.1 km. Start slower than feels right for the first few kilometres.</li>
-      </ul>
-
-      <h2>How to run it</h2>
-      <ul>
-        <li><strong>Most of it is easy.</strong> Easy means you could hold a conversation. If you are breathing hard on an easy day, slow down.</li>
-        <li><strong>The Tuesday session is the only hard one.</strong> It starts as short pieces at a comfortable-hard effort and moves to faster minutes near the end.</li>
-        <li><strong>Move days, not runs.</strong> If Tuesday does not work, run the session another day, with an easy day or a rest day around it.</li>
-        <li><strong>A missed week is fine.</strong> Repeat the previous week rather than jumping ahead.</li>
-      </ul>
-
-      <h2>A plan that starts from your own running</h2>
       <p>
-        The table is a sample schedule you can follow here. It was generated with a development version of
-        RunToMax. The App Store version can give you different long-run distances and a different final week.
-        To build your own plan, choose your running days and the time you have. With your permission,
-        RunToMax can use runs already saved in Apple Health. Connecting Garmin imports new runs as they sync.
-        Sessions go to your Apple Watch or your Garmin. The first week of every plan is free, with no subscription.
+        Use that example to spot a jump in the workload. Check whether you’d also be adding faster
+        running or hills. If several things change at once, look for a gentler starting point or a later race.
+        A coach can help you weigh those changes against your running history.
       </p>
-      <p className="text-sm text-zinc-500">
-        This is general training guidance, not medical advice. If you have pain, an injury or a health condition,
-        talk to a doctor before you start.
+      <h2>Can you fit the longest outing into a normal weekend?</h2>
+      <p>
+        Find the longest training run in the plan. Use your usual easy pace in the <Link href="/guides/running-pace-calculator/">running pace calculator</Link>,
+        then allow time for any walk breaks, stops and getting home. Check what’s on the calendar the next day too.
+        If the only way to make it fit is to run faster, the plan may be asking for more time than you have.
+      </p>
+      <h2>Check what the race week total includes</h2>
+      <p>
+        A small number beside the final week can mean the race is missing from the total. Look for the
+        <a href="https://www.worldathletics.org/en/disciplines/road-running/half-marathon"> 21.0975 km race</a>
+        before comparing it with earlier weeks. Separate the training you’ll do before the start from the race itself.
+        The <Link href="/guides/half-marathon-pace-chart/">half marathon pace chart</Link> shows elapsed times for different finish goals.
+      </p>
+      <h2>What if I miss a week?</h2>
+      <p>
+        Leave the missed runs off the calendar while you review what comes next. If a busy week is likely to
+        happen again, would a plan with fewer running days fit better? If pain stopped you, stop running until
+        you’ve recovered. Seek prompt medical advice for severe pain and get persistent pain checked.
+        The <a href="https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/">NHS guide to running injuries</a> explains when to seek help.
+      </p>
+      <h2>How can I compare a plan in RunToMax?</h2>
+      <p>
+        Choose your race distance, available days and time for the long run. Check the first week against your log.
+        For a half marathon, the first week is free and later weeks require Pro. Sending sessions to a compatible
+        Garmin watch also requires Pro. See <Link href="/guides/send-interval-workout-garmin-connect/">how to check a session on your watch</Link>.
+      </p>
+      <p className="text-sm text-zinc-400">
+        For adults aged 18 and over. A calendar can help you compare training demands. It cannot tell you whether
+        you’re medically ready to race. If you have an injury or health concerns, ask a healthcare professional before starting.
       </p>
     </PageShell>
   );

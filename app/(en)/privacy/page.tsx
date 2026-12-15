@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      effectiveDate="November 19, 2026"
+      effectiveDate="December 4, 2026"
       intro={
         <p>
           RunToMax is a running app for iPhone and Apple Watch. It does not
@@ -42,7 +42,8 @@ export default function PrivacyPage() {
           Workouts, GPS routes, heart rate, and health history are stored in
           Apple Health and local app storage. When optional account sync is
           offered and enabled, a selected training archive is also stored by
-          RunToMax using Cloudflare, without raw GPS routes.
+          RunToMax using Cloudflare. It keeps the GPS route of runs imported from
+          Garmin Connect, but no other raw GPS routes.
         </li>
         <li>
           Basic recording is free and needs no purchase. Pro is one Apple
@@ -69,8 +70,14 @@ export default function PrivacyPage() {
           all-day health data is not imported. See the <a href="#garmin">Garmin disclosure</a> below.
         </li>
         <li>
-          App Store version 1.4 has no public Strava integration, RevenueCat,
-          Lifetime purchase, advertising, or IDFA. Website analytics is optional.
+          From App Store version 1.4.5, an optional Strava connection is in
+          early access for a limited number of runners. It sends the runs you
+          record to Strava and does not import your Strava activities. See the{" "}
+          <a href="#strava">Strava disclosure</a> below.
+        </li>
+        <li>
+          App Store version 1.4 has no RevenueCat, Lifetime purchase,
+          advertising, or IDFA. Website analytics is optional.
         </li>
       </ul>
 
@@ -155,7 +162,11 @@ export default function PrivacyPage() {
         Watch preferences, shoes, and workout or plan labels are also included.
       </p>
       <p>
-        Sync excludes raw GPS coordinates and routes, the profile first name,
+        Sync includes the GPS route of runs imported from Garmin Connect, so
+        restoring the archive brings their maps back. Sync excludes all other
+        raw GPS coordinates and routes (Apple Health routes stay on your
+        devices), anything read from Strava (RunToMax does not import Strava
+        activities), the profile first name,
         avatar and Contacts data, sensor diagnostic logs, Apple Weather readings,
         separate archives of daily HRV, resting-heart-rate and sleep readings,
         and detailed reasons behind historical coaching decisions. Saved
@@ -256,8 +267,9 @@ export default function PrivacyPage() {
         When workout delivery is enabled and you approve a send, the data sent
         to Garmin consists of the workout name and description, running steps
         such as warm-up, intervals and recovery, prescribed duration or distance,
-        selected pace or heart-rate targets, and scheduled calendar dates. These
-        targets can reflect your training settings. Delivery also requires
+        selected pace, heart-rate, or prescribed power targets (in watts), and
+        scheduled calendar dates. These targets can reflect your training
+        settings. Delivery also requires
         records of the corresponding RunToMax session, Garmin workout and
         calendar identifiers, and send or update status. It does not require
         sending your raw workout history, GPS routes, sleep, HRV or other raw
@@ -397,6 +409,81 @@ export default function PrivacyPage() {
         and request the necessary permissions before adding materially different processing.
       </p>
 
+      <h3 id="strava">Strava (optional, early access)</h3>
+      <p>
+        From App Store version 1.4.5, an optional Strava connection is in early
+        access for a limited number of runners. Earlier App Store versions do
+        not include it. Connecting and sending runs to Strava is free and is
+        not part of Pro.
+      </p>
+      <p>
+        <strong>What RunToMax sends to Strava.</strong> The runs you record
+        with RunToMax, as a run file: route, elevation, time, distance, pace,
+        laps, heart rate, calories and, when they were recorded, cadence, power
+        and running form. A treadmill run is sent as a summary: name, duration
+        and distance. A run is sent when you ask for it, or automatically after
+        each run while{" "}
+        <strong>Auto-Sync after run</strong> is on. If you turn on shoe
+        matching, RunToMax also sets the pair on the activities it sent.
+      </p>
+      <p>
+        <strong>What RunToMax reads from Strava.</strong> Your name, to show
+        which account is connected, and your shoe list only if you turn on
+        shoe matching, which asks Strava for one more permission. RunToMax does
+        not import your Strava activities.
+      </p>
+      <p>
+        <strong>How it is kept.</strong> Strava handles your sign-in and
+        permissions; RunToMax never requests or receives your Strava password.
+        The authorization is stored in your iPhone&apos;s Keychain. Your Strava
+        name is kept on your iPhone for at most seven days between reads, and
+        your shoe list for at most 48 hours. Nothing the app reads from Strava
+        is stored on RunToMax servers, included in account sync, sent to Google
+        Gemini or any other AI service, used for analytics, or combined with
+        other data.
+      </p>
+      <p>
+        To sign in and to renew the authorization, the app goes through a
+        RunToMax service hosted on Cloudflare, so that the app does not carry
+        the connection&apos;s secret key. The service passes the result back to
+        your iPhone and does not store it. Strava may also notify the service
+        of events on your account, such as a new activity or a withdrawn
+        authorization. The service acknowledges each notice and keeps only
+        its kind and time in an operational log: no athlete or activity
+        identifier, and none of the notice&apos;s content.
+      </p>
+      <p>
+        <strong>Stopping and deleting.</strong> In the app, open{" "}
+        <strong>Settings → Connections → Strava</strong> and tap{" "}
+        <strong>Disconnect</strong>, or remove RunToMax in your{" "}
+        <a href="https://www.strava.com/settings/apps" target="_blank" rel="noreferrer">
+          Strava settings
+        </a>
+        . Disconnecting withdraws RunToMax&apos;s access on Strava and deletes
+        the authorization and the Strava data on your iPhone, and the app tells
+        you when it is done. <strong>Delete my data</strong> in Settings does
+        the same. Runs already sent stay in your Strava account until you
+        delete them there. For access, a copy, deletion or help, contact{" "}
+        <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+      </p>
+      <p>
+        Earlier test versions could import runs from Strava. Version 1.4.5
+        removes those imported runs from your iPhone and tells you once that it
+        has.
+      </p>
+      <p>
+        Strava may monitor and collect usage data about RunToMax&apos;s use of
+        the Strava API, and may use that data for any business purpose,
+        internal or external, including improving the Strava API and the Strava
+        platform, providing developer or user support, and ensuring compliance
+        with its API Agreement. Strava handles the data in your Strava account
+        under its own{" "}
+        <a href="https://www.strava.com/legal/privacy" target="_blank" rel="noreferrer">
+          privacy policy
+        </a>
+        .
+      </p>
+
       <h3>Cloud coaching (optional, included with Pro)</h3>
       <p>
         Cockpit and cloud coaching are included in the same Pro subscription;
@@ -490,6 +577,25 @@ export default function PrivacyPage() {
         above. In versions before 1.3.2 the satellite ground mode requested
         imagery tiles from Esri World Imagery instead, with the same
         tile-coordinate request going to Esri.
+      </p>
+
+      <h3>Elevation for routes (AWS)</h3>
+      <p>
+        A route you draw in the app, or pick from its suggestions, comes
+        without heights. <strong>Elevation for routes</strong> is off until
+        you turn it on: the app offers it where a route&apos;s profile will
+        show, nothing is downloaded until you say yes there, and you can
+        change your answer in Settings, under Privacy and data. When
+        it is on, and when you tap Add elevation on a race course, the app
+        downloads elevation tiles covering the route&apos;s area from the
+        same public Terrain Tiles dataset hosted by Amazon Web Services
+        (United States), to show the route&apos;s climb and profile on your
+        iPhone and Apple Watch. AWS receives the tile coordinates covering
+        that area and, as with any download, your IP address. It does not
+        receive the route itself, your account, or any health or training
+        data. The tiles are held in memory while the app is open and are not
+        stored; the heights are saved with the route on your device. Turning
+        it off stops these requests.
       </p>
 
       <h3>Subscriptions and the coached-run offer</h3>
@@ -600,14 +706,17 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Website</h2>
-      <p>With your consent, this website uses Google Analytics to understand website visits and usage. Google receives information such as pages viewed, browser and device information, approximate location, and referral source. Google Analytics uses cookies to distinguish visits. We do not send your workout or health data to website analytics.</p>
+      <p>With your consent, this website uses Google Analytics to understand website visits and usage. Google receives information such as pages viewed, browser and device information, approximate location, and referral source. On guides, we also measure the page and the link you use to open RunToMax in the App Store. Google Analytics uses cookies to distinguish visits. We do not send your workout or health data to website analytics.</p>
       <p>You can accept or reject analytics using the website banner, or change your choice using Analytics settings. If you reject analytics, the Google Analytics tag is not loaded. Withdrawing consent stops future collection and removes first-party Google Analytics cookies. Your choice is stored in your browser. Google may process information outside your country; see <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. Contact <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a> about website privacy.</p>
       <p>Links to the App Store are handled by Apple under Apple&apos;s privacy policy.</p>
 
       <h2>What App Store version 1.4 does not use</h2>
       <ul>
         <li>No advertising, IDFA, or third-party advertising trackers.</li>
-        <li>No public Strava integration in App Store version 1.4; supported TestFlight builds may offer it.</li>
+        <li>
+          No import of Strava activities. The optional{" "}
+          <a href="#strava">Strava connection</a> only sends your runs to Strava.
+        </li>
         <li>No RevenueCat subscription processing.</li>
         <li>No Lifetime purchase or separate AI Coaching subscription.</li>
         <li>
@@ -648,7 +757,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Amazon Web Services</strong> — the public Terrain Tiles
-          dataset behind the flyover&apos;s Terrain mode, only after you choose
+          dataset behind the flyover&apos;s Terrain mode and Elevation for
+          routes, each only after you choose
           it ({" "}
           <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noreferrer">
             privacy
@@ -679,7 +789,11 @@ export default function PrivacyPage() {
         processing as explained in the <a href="#training-sync">sync disclosure</a>.
         {" "}The optional Garmin Connect service also uses Cloudflare hosting
         and storage; Garmin receives the workouts you choose to send, as
-        described in the <a href="#garmin">Garmin disclosure</a>.
+        described in the <a href="#garmin">Garmin disclosure</a>. The optional
+        Strava connection uses a Cloudflare-hosted service for the
+        authorization only, which stores no Strava data;{" "}
+        <strong>Strava</strong> receives the runs you send, as described in
+        the <a href="#strava">Strava disclosure</a>.
       </p>
 
       <h2>Retention and deletion</h2>
@@ -695,6 +809,11 @@ export default function PrivacyPage() {
           The coaching proxy does not maintain a RunToMax training-history
           account or intentionally persist prompt and response content. Google
           may keep limited paid-service logs as described above.
+        </li>
+        <li>
+          Disconnecting Strava deletes the Strava authorization, your Strava
+          name and your Strava shoe list from your iPhone at once. Runs you
+          sent stay in your Strava account until you delete them there.
         </li>
         <li>
           Turning analytics off stops future PostHog events. To request deletion
@@ -797,7 +916,11 @@ export default function PrivacyPage() {
           les chaussures et les noms de séances ou de plans sont aussi inclus.
         </p>
         <p>
-          Sont exclus les coordonnées et tracés GPS bruts, le prénom du profil,
+          Le tracé GPS des sorties importées depuis Garmin Connect est inclus,
+          pour retrouver leurs cartes après une restauration. Sont exclus les
+          autres coordonnées et tracés GPS bruts (les tracés Apple Santé
+          restent sur vos appareils), tout ce qui est lu sur Strava (RunToMax
+          n’importe pas d’activités Strava), le prénom du profil,
           l’avatar et les données Contacts, les journaux de diagnostic des
           capteurs, les données Apple Weather, les archives distinctes des
           mesures quotidiennes de VFC, de fréquence cardiaque au repos et de
@@ -874,6 +997,135 @@ export default function PrivacyPage() {
           copies de stockage gérées par l’hébergeur. Pour accéder à vos données,
           les corriger, en obtenir une copie ou demander de l’aide pour les
           supprimer, contactez <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+        </p>
+      </section>
+
+      <section lang="fr" aria-labelledby="statistiques">
+        <h2 id="statistiques">Statistiques facultatives — français</h2>
+        <p>
+          Les statistiques d’utilisation sont désactivées par défaut. RunToMax
+          n’utilise{" "}
+          <a href="https://posthog.com" target="_blank" rel="noreferrer">
+            PostHog
+          </a>{" "}
+          (US Cloud, hébergé aux États-Unis) qu’après votre accord explicite.
+          Les statistiques peuvent comprendre un identifiant d’installation
+          aléatoire, des informations sur l’app, sa version et l’appareil, des
+          événements d’utilisation des fonctions par catégorie, ainsi que des
+          événements de forme et de coaching par catégorie ou par grande
+          tranche. Par exemple : le type de séance, de grandes tranches de
+          réalisation, vos retours sur le plan d’entraînement, et le fait que
+          vous ayez confirmé ou corrigé une interprétation. Ces événements
+          peuvent être reliés à la même installation dans le temps. RunToMax
+          configure PostHog pour ne pas utiliser l’adresse IP de la requête à
+          des fins de géolocalisation. La capture automatique est désactivée,
+          et l’enregistrement de session est désactivé dans la version publiée.
+        </p>
+        <p>
+          Nous n’envoyons à PostHog ni votre nom, ni votre adresse e-mail, ni
+          vos valeurs exactes d’allure, de distance, de fréquence cardiaque ou
+          de sommeil, ni votre position, ni vos tracés, ni l’identifiant ou
+          l’heure d’une séance, ni le texte des conseils. Vous pouvez désactiver
+          les statistiques à tout moment dans Réglages → Confidentialité →
+          Statistiques facultatives. La désactivation arrête l’envoi de
+          nouveaux événements à PostHog. Pour demander la suppression des
+          statistiques associées à votre identifiant d’installation aléatoire,
+          contactez <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+        </p>
+        <p>
+          PostHog peut traiter ces données en dehors de votre pays, notamment
+          aux États-Unis. Ses garanties et ses pratiques de transfert sont
+          décrites dans sa{" "}
+          <a href="https://posthog.com/privacy" target="_blank" rel="noreferrer">
+            politique de confidentialité
+          </a>
+          . Les autorisations de statistiques, de coaching par IA et de
+          synchronisation du compte sont distinctes : accepter l’une n’active
+          pas les autres.
+        </p>
+      </section>
+
+      <section lang="fr" aria-labelledby="strava-fr">
+        <h2 id="strava-fr">Connexion Strava — français</h2>
+        <p>
+          À partir de la version 1.4.5 de l’App Store, une connexion Strava
+          facultative est proposée en accès anticipé à un nombre limité de
+          coureurs. Les versions précédentes de l’App Store ne la proposent
+          pas. Se connecter et envoyer ses sorties vers Strava est gratuit et
+          ne fait pas partie de Pro.
+        </p>
+        <p>
+          <strong>Ce que RunToMax envoie à Strava.</strong> Les sorties que
+          vous enregistrez avec RunToMax, sous forme de fichier : parcours,
+          altitude, durée, distance, allure, tours, fréquence cardiaque,
+          calories et, lorsqu’elles ont été enregistrées, cadence, puissance
+          et technique de course. Une sortie sur tapis est envoyée sous forme
+          de résumé : nom, durée et distance. Une sortie est envoyée quand
+          vous le demandez, ou automatiquement après chaque
+          sortie tant que l’envoi automatique est activé. Si vous activez
+          l’association des chaussures, RunToMax indique aussi la paire sur
+          les activités qu’il a envoyées.
+        </p>
+        <p>
+          <strong>Ce que RunToMax lit sur Strava.</strong> Votre nom, pour
+          afficher le compte connecté, et votre liste de chaussures seulement
+          si vous activez l’association des chaussures, qui demande une
+          autorisation de plus à Strava. RunToMax n’importe pas vos activités
+          Strava.
+        </p>
+        <p>
+          <strong>Conservation.</strong> Strava gère votre connexion et vos
+          autorisations ; RunToMax ne demande ni ne reçoit jamais votre mot de
+          passe Strava. L’autorisation est conservée dans le trousseau de
+          votre iPhone. Votre nom Strava est gardé sur votre iPhone sept jours
+          au plus entre deux lectures, et votre liste de chaussures 48 heures
+          au plus. Rien de ce que l’app lit sur Strava n’est conservé sur les
+          serveurs de RunToMax, inclus dans la synchronisation du compte,
+          envoyé à Google Gemini ou à un autre service d’IA, utilisé à des fins
+          statistiques, ni combiné à d’autres données.
+        </p>
+        <p>
+          Pour la connexion et le renouvellement de l’autorisation, l’app
+          passe par un service RunToMax hébergé chez Cloudflare, afin de ne
+          pas contenir la clé secrète de la connexion. Ce service renvoie le
+          résultat à votre iPhone sans le conserver. Strava peut aussi lui
+          signaler des événements de votre compte, par exemple une nouvelle
+          activité ou une autorisation retirée. Le service accuse réception
+          de chaque signalement et n’en garde que la nature et l’heure dans
+          un journal technique : aucun identifiant d’athlète ou d’activité,
+          et rien du contenu du signalement.
+        </p>
+        <p>
+          <strong>Arrêter et supprimer.</strong> Dans l’app, ouvrez{" "}
+          <strong>Réglages → Connexions → Strava</strong> et touchez{" "}
+          <strong>Déconnecter</strong>, ou retirez RunToMax dans vos{" "}
+          <a href="https://www.strava.com/settings/apps" target="_blank" rel="noreferrer">
+            réglages Strava
+          </a>
+          . La déconnexion retire l’accès de RunToMax sur Strava et supprime
+          l’autorisation et les données Strava de votre iPhone, et l’app vous
+          le confirme. <strong>Supprimer mes données</strong>, dans Réglages,
+          fait de même. Les sorties déjà envoyées restent dans votre compte
+          Strava jusqu’à ce que vous les y supprimiez. Pour accéder à vos
+          données, en obtenir une copie, les supprimer ou demander de l’aide,
+          contactez <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a>.
+        </p>
+        <p>
+          Des versions de test antérieures pouvaient importer des sorties
+          depuis Strava. La version 1.4.5 retire ces sorties importées de
+          votre iPhone et vous en informe une fois.
+        </p>
+        <p>
+          Strava peut surveiller et collecter des données d’utilisation sur
+          l’usage que RunToMax fait de l’API Strava, et les utiliser à toute
+          fin commerciale, interne ou externe, notamment pour améliorer l’API
+          et la plateforme Strava, assurer l’assistance aux développeurs ou
+          aux utilisateurs, et veiller au respect de son contrat d’API. Strava
+          traite les données de votre compte Strava selon sa propre{" "}
+          <a href="https://www.strava.com/legal/privacy" target="_blank" rel="noreferrer">
+            politique de confidentialité
+          </a>
+          .
         </p>
       </section>
 

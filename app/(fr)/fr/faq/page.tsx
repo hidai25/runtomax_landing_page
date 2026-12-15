@@ -51,7 +51,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Est-ce synchronisé avec Strava ?",
-    a: "La synchronisation directe avec Strava ne fait pas partie de la version publique 1.4. La synchronisation Strava est réservée aux testeurs des versions TestFlight compatibles. Chaque course est écrite dans Apple Santé, et les courses peuvent être exportées en fichiers FIT en attendant.",
+    a: "À partir de la version 1.4.5, RunToMax peut envoyer vers Strava chaque sortie que vous enregistrez. Cette connexion est en accès anticipé : elle n’est ouverte qu’à un petit nombre de coureurs pour l’instant, et elle est gratuite. RunToMax n’importe pas de sorties depuis Strava. Chaque sortie est aussi écrite dans Apple Santé.",
   },
   {
     q: "Quelles langues sont prises en charge ?",
@@ -63,7 +63,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Où sont stockées mes données ?",
-    a: "Les courses, tracés et mesures de fréquence cardiaque sont stockés dans Apple Santé et sur l’appareil ; aucun compte n’est requis pour l’enregistrement local. La connexion Garmin demande « Se connecter avec Apple ». La sauvegarde dans le cloud reste facultative. Si vous l’activez, Cloudflare stocke une archive chiffrée de l’entraînement, avec la fréquence cardiaque des séances mais sans tracés GPS bruts, pour la restauration. Le coaching cloud et l’analyse d’utilisation ont des consentements distincts. La politique de confidentialité détaille les données, les contrôles et la conservation, avec une explication de la synchronisation en français. Pas de publicité, pas de vente de données.",
+    a: "Les courses, tracés et mesures de fréquence cardiaque sont stockés dans Apple Santé et sur l’appareil ; aucun compte n’est requis pour l’enregistrement local. La connexion Garmin demande « Se connecter avec Apple ». La sauvegarde dans le cloud reste facultative. Si vous l’activez, Cloudflare stocke une archive chiffrée de l’entraînement, avec la fréquence cardiaque des séances et les tracés des sorties importées depuis Garmin Connect, mais sans autres tracés GPS bruts, pour la restauration. Le coaching cloud et l’analyse d’utilisation ont des consentements distincts. La politique de confidentialité détaille les données, les contrôles et la conservation, avec une explication de la synchronisation en français. Pas de publicité, pas de vente de données.",
   },
   {
     q: "Quelle est la précision de la distance ?",

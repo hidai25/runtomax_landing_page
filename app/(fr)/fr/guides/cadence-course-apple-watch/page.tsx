@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frCadence;
-const store = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-cadence&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,7 +13,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function CadenceGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Cadence" title={guide.title} updated={guide.updated}
-      alternate="/guides/apple-watch-running-cadence/" storeUrl={store}
+      alternate="/guides/apple-watch-running-cadence/" storeUrl={FR_GUIDE_STORE_URL}
       intro={<p><strong>La cadence se lit en pas par minute (ppm).</strong> Dans l’app Exercice d’Apple, elle figure dans la vue Mesures 2 d’une course en plein air. Dans RunToMax, elle fait déjà partie des cinq champs de l’écran de course gratuit.</p>}>
       <p>Un <a href="https://www.reddit.com/r/AppleWatchFitness/comments/1r3p9oy/cadence_on_apple_watch/">coureur équipé d’une Apple Watch Ultra</a> (en anglais) se demandait s’il lui fallait une autre app pour voir sa cadence en direct. Il l’a finalement trouvée dans l’app Exercice.</p>
       <h2>Où trouver la cadence dans l’app Exercice ?</h2>
@@ -22,7 +21,7 @@ export default function CadenceGuide() {
       <h2>Afficher la cadence sur l’écran RunToMax</h2>
       <p>Si vous avez modifié l’écran par défaut ou si vous voulez placer la cadence ailleurs, choisissez son emplacement depuis l’iPhone.</p>
       <ol>
-        <li>Dans RunToMax 1.4, ouvrez <strong>Vous → Apple Watch → Écrans de la montre</strong>.</li>
+        <li>Dans RunToMax 1.5.1, ouvrez <strong>Vous → Apple Watch → Modifier les écrans de course</strong>.</li>
         <li>Choisissez le type de sortie que vous lancerez sur la montre, par exemple <strong>Extérieur</strong> ou <strong>Tapis</strong>. Chacun a ses propres champs.</li>
         <li>Touchez un champ dans l’aperçu de la montre, puis choisissez <strong>Technique de course → Cadence</strong>.</li>
         <li>Les changements sont enregistrés sur l’iPhone. Ouvrez RunToMax sur la montre jumelée et vérifiez le champ à votre prochaine sortie de ce type. Si l’ancien écran s’affiche encore, touchez <strong>Synchroniser</strong> dans l’éditeur de l’iPhone.</li>

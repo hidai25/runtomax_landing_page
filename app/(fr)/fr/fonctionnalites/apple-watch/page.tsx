@@ -4,10 +4,11 @@ import PageShell from "@/app/_components/PageShell";
 import Shot from "@/app/_components/Shot";
 import { alternatesFor } from "@/app/_lib/site";
 
+const intro = "Courez avec votre Apple Watch et laissez l’iPhone à la maison. Pas de montre ? Enregistrez gratuitement vos sorties sur votre iPhone sous iOS 26 ou version ultérieure.";
+
 export const metadata: Metadata = pageMetadata("/fr/fonctionnalites/apple-watch/", {
   title: "Suivi de course sur Apple Watch",
-  description:
-    "Comment RunToMax enregistre vos sorties sur Apple Watch : écrans personnalisés, fractionné structuré avec vibrations, enregistrement sans téléphone, et la configuration requise (iOS 17, watchOS 10).",
+  description: intro,
   alternates: alternatesFor("/features/apple-watch/", "fr"),
 });
 
@@ -18,13 +19,8 @@ export default function AppleWatchFeaturePageFr() {
       eyebrow="Fonctionnalité · Apple Watch"
       title="Le suivi de course sur Apple Watch"
       alternate="/features/apple-watch/"
-      updated="2026-11-19"
-      intro={
-        <p>
-          RunToMax enregistre sur la montre, pas sur le téléphone. Les écrans sont à vous, les séances structurées se déroulent au poignet avec
-          une vibration à chaque transition, et l’iPhone peut rester à la maison.
-        </p>
-      }
+      updated="2026-12-12"
+      intro={<p>{intro}</p>}
     >
       <h2>Ce qu’il faut</h2>
       <ul>
