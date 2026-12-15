@@ -93,7 +93,7 @@ for url in urls:
             version = '1.4.8'
         if path in ('/guides/apple-watch-5k-training-plan/', '/guides/run-apple-watch-without-iphone/'):
             version = '1.5.0'
-        if path == '/guides/running-pace-calculator/':
+        if path in ('/guides/running-pace-calculator/', '/guides/5k-to-10k/'):
             version = '1.5.1'
         if path == '/guides/apple-watch-half-marathon-distance/':
             version = '1.4.7'

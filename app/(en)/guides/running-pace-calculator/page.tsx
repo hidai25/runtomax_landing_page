@@ -39,6 +39,7 @@ export default function RunningPaceGuide() {
           <p><strong>Run each kilometre in 6:00, or each mile in about 9:39.</strong> At the 3 km sign, look for 18:00 on your watch. If it reads 18:20, you have 11:40 left for the last two kilometres. That works out to 5:50 each.</p>
           <p>If you’re using miles, there’s a little trap. You’ll pass the third mile marker at 28:58. You still have about 172 metres to run. That’s why the last row of the mile table is so short.</p>
           <p>Still working up to the distance? Here’s <Link href={guides.firstFiveK.path}>how to train for your first 5K with walk breaks</Link>.</p>
+          <p>Already running 5K? Before you double your finish time, see <Link href={guides.firstTenK.path}>what your 5K splits can tell you about moving up to 10K</Link>.</p>
 
           <h2>What speed should I set on the treadmill?</h2>
           <p>For the same 5K, <strong>10 km/h</strong> gets you there in exactly 30 minutes at a constant speed. If your treadmill goes up in tenths of a mile per hour, 6.2 mph gets you there in about 30:04. Those four seconds come from rounding the speed.</p>

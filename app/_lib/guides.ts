@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  firstTenK: {
+    path: "/guides/5k-to-10k/",
+    title: "Should I run a faster 5K or train for my first 10K?",
+    description: "Going from 5K to 10K? Compare two runs with the same finish time, check your effort and learn how to choose a 10K goal without a race date.",
+    release: "1.5.1", devices: "iPhone and Apple Watch",
+    published: "2026-12-15", updated: "2026-12-15",
+  },
   paceCalculator: {
     path: "/guides/running-pace-calculator/",
     title: "Running pace calculator for 5K, 10K, half marathon and marathon",
