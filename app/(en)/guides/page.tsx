@@ -16,13 +16,53 @@ const waterLock = guideDefinitions.waterLock;
 
 const garminTreadmill = guideDefinitions.garminTreadmill;
 const guides = [
-  {
+  ...(guideDefinitions.exportRun.published ? [{
     href: guideDefinitions.exportRun.path,
     category: "Apple Watch · Workout export",
     title: guideDefinitions.exportRun.title,
     description: guideDefinitions.exportRun.description,
     date: guideDefinitions.exportRun.published,
     dateLabel: new Date(`${guideDefinitions.exportRun.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  }] : []),
+  {
+    href: guideDefinitions.paceCalculator.path,
+    category: "Calculator · Race pacing",
+    title: guideDefinitions.paceCalculator.title,
+    description: guideDefinitions.paceCalculator.description,
+    date: guideDefinitions.paceCalculator.published,
+    dateLabel: new Date(`${guideDefinitions.paceCalculator.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
+  {
+    href: guideDefinitions.firstFiveK.path,
+    category: "Apple Watch · First 5K",
+    title: guideDefinitions.firstFiveK.title,
+    description: guideDefinitions.firstFiveK.description,
+    date: guideDefinitions.firstFiveK.published,
+    dateLabel: new Date(`${guideDefinitions.firstFiveK.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
+  {
+    href: guideDefinitions.zoneTwoAlert.path,
+    category: "Apple Watch · Heart rate alerts",
+    title: guideDefinitions.zoneTwoAlert.title,
+    description: guideDefinitions.zoneTwoAlert.description,
+    date: guideDefinitions.zoneTwoAlert.published,
+    dateLabel: new Date(`${guideDefinitions.zoneTwoAlert.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
+  {
+    href: guideDefinitions.halfMarathonWatchDistance.path,
+    category: "Apple Watch · Race distance",
+    title: guideDefinitions.halfMarathonWatchDistance.title,
+    description: guideDefinitions.halfMarathonWatchDistance.description,
+    date: guideDefinitions.halfMarathonWatchDistance.published,
+    dateLabel: new Date(`${guideDefinitions.halfMarathonWatchDistance.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
+  {
+    href: guideDefinitions.halfMarathonPace.path,
+    category: "Race day · Half marathon",
+    title: guideDefinitions.halfMarathonPace.title,
+    description: guideDefinitions.halfMarathonPace.description,
+    date: guideDefinitions.halfMarathonPace.published,
+    dateLabel: new Date(`${guideDefinitions.halfMarathonPace.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
   },
   {
     href: guideDefinitions.shoeMileage.path,
@@ -129,8 +169,8 @@ const guides = [
   {
     href: "/guides/run-apple-watch-without-iphone/",
     category: "Apple Watch · Getting started",
-    title: "Can you run with Apple Watch without your iPhone?",
-    description: "What works without cellular, what to sync first, and when to bring your phone.",
+    title: guideDefinitions.withoutPhone.title,
+    description: "Record a GPS run and listen to downloaded Apple Music or Spotify playlists with your iPhone at home.",
     date: "2026-11-03",
     dateLabel: "November 3, 2026",
   },

@@ -72,9 +72,10 @@ export default function AnalyticsConsent({ lang }: { lang: Language }) {
   useEffect(() => {
     if (choice !== "accepted") return;
     function recordGuideDownloadTap(event: MouseEvent) {
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest<HTMLAnchorElement>('[data-measure-guide-downloads] a[id^="app-store-"]');
-      if (!link || link.hostname !== "apps.apple.com" || readChoice() !== "accepted") return;
+      if (event.button !== 0 && !(event.type === "auxclick" && event.button === 1)) return;
+      if (!/^\/(?:fr\/)?guides\/[^/]+\/?$/.test(location.pathname) || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[id^="app-store-"]');
+      if (!link || link.origin !== "https://apps.apple.com" || !link.pathname.endsWith("/id6767669260") || readChoice() !== "accepted") return;
       window.gtag?.("event", "guide_app_store_click", {
         link_id: link.id,
         link_url: link.href,
@@ -82,7 +83,11 @@ export default function AnalyticsConsent({ lang }: { lang: Language }) {
       });
     }
     document.addEventListener("click", recordGuideDownloadTap, true);
-    return () => document.removeEventListener("click", recordGuideDownloadTap, true);
+    document.addEventListener("auxclick", recordGuideDownloadTap, true);
+    return () => {
+      document.removeEventListener("click", recordGuideDownloadTap, true);
+      document.removeEventListener("auxclick", recordGuideDownloadTap, true);
+    };
   }, [choice]);
 
   function choose(value: Exclude<Choice, null>) {

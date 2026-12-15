@@ -1,10 +1,9 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import PageShell from "@/app/_components/PageShell";
 import { guideAlternates, guides } from "@/app/_lib/guides";
-import { FR_APP_STORE_URL, pageMetadata } from "@/app/_lib/site";
+import { FR_GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.frWithoutPhone;
-const store = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-sans-iphone&mt=8";
 export const metadata = pageMetadata(guide.path, {
   title: guide.title, description: guide.description,
   alternates: guideAlternates(guide.path),
@@ -14,7 +13,7 @@ export const metadata = pageMetadata(guide.path, {
 export default function CourirSansIphoneGuide() {
   return (
     <PageShell lang="fr" eyebrow="Guide · Apple Watch" title={guide.title} updated={guide.updated}
-      alternate="/guides/run-apple-watch-without-iphone/" storeUrl={store}
+      alternate="/guides/run-apple-watch-without-iphone/" storeUrl={FR_GUIDE_STORE_URL}
       intro={<p><strong>Oui, et sans forfait cellulaire.</strong> Les Apple Watch compatibles avec RunToMax ont leur propre GPS. Configurez l’app une fois, puis enregistrez depuis votre poignet : l’iPhone peut rester à la maison.</p>}>
       <h2>Enregistrer au GPS et rester joignable sont deux choses différentes</h2>
       <p>La montre suit une sortie en extérieur et votre fréquence cardiaque sans téléphone ni Wi-Fi. Les appels, les messages et le streaming, eux, dépendent d’une connexion. Une Apple Watch cellulaire avec un forfait actif vous garde joignable loin de l’iPhone, là où le réseau passe. Apple détaille ces cas dans <a href="https://support.apple.com/fr-fr/guide/watch/apd0443fb403/watchos">son guide sur l’utilisation de la montre sans l’iPhone jumelé</a>.</p>
