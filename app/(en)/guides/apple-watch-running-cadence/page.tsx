@@ -1,5 +1,5 @@
 import GuideDetails from "@/app/_components/GuideDetails";
-import { guides } from "@/app/_lib/guides";
+import { guideAlternates, guides } from "@/app/_lib/guides";
 import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata(guide.path, {
   authors: [{ name: "RunToMax", url: "https://runtomax.com/" }],
   robots: guide.published ? { index: true, follow: true } : { index: false, follow: true },
   openGraph: { type: "article", publishedTime: guide.published ?? undefined, modifiedTime: guide.updated },
-  alternates: { canonical: guide.path },
+  alternates: guideAlternates(guide.path),
 });
 
 export default function RunningCadenceGuide() {
@@ -33,7 +33,7 @@ export default function RunningCadenceGuide() {
         <h2>How do I put cadence on my RunToMax screen?</h2>
         <p>If you’ve changed the default layout or want cadence in a different spot, use your iPhone to choose where it appears.</p>
         <ol className="list-decimal space-y-3 pl-5">
-          <li>In RunToMax 1.4, open <strong>You → Apple Watch → Watch screens</strong>.</li>
+          <li>In RunToMax 1.5.1, open <strong>You → Apple Watch → Edit run screens</strong>.</li>
           <li>Choose the run type you’ll start on your Watch, such as <strong>Outdoor</strong> or <strong>Treadmill</strong>. Each has its own field choices.</li>
           <li>Tap a field in the watch preview and choose <strong>Running Form → Cadence</strong>.</li>
           <li>Changes save on your iPhone. Open RunToMax on your paired Watch and check the field on your next run of that type. If you still see the previous layout, tap <strong>Sync</strong> in the iPhone editor to request another transfer.</li>
