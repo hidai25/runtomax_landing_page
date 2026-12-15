@@ -1,11 +1,10 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import { guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 const guide = guides.missingRunMap;
-const download = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export const metadata: Metadata = pageMetadata(guide.path, {
   title: guide.title,
@@ -18,7 +17,7 @@ export const metadata: Metadata = pageMetadata(guide.path, {
 
 export default function MissingRunMapGuide() {
   return <main className="min-h-screen bg-black text-white">
-    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a href={download} className="shrink-0 text-sm">Get the app</a></div></nav>
+    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a id="app-store-nav" href={GUIDE_STORE_URL} className="shrink-0 text-sm">Get the app</a></div></nav>
     <article className="mx-auto max-w-3xl px-6 py-16">
       <Link href="/guides/" className="mb-8 inline-block text-sm font-medium text-zinc-400 hover:text-white">← All guides</Link>
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-[#1FE26C]">RunToMax guide · Missing maps</p>
@@ -47,7 +46,7 @@ export default function MissingRunMapGuide() {
         <h2 className="text-xl font-bold">Before your next run</h2>
         <p className="mt-3 text-zinc-400"><Link className="underline underline-offset-4" href="/guides/run-apple-watch-without-iphone/">What to check before leaving your iPhone at home</Link></p>
         <p className="mt-3 text-zinc-400"><Link className="underline underline-offset-4" href="/features/apple-watch/">Explore RunToMax on Apple Watch</Link></p>
-        <a href={download} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#1FE26C] px-5 font-semibold text-black">Get RunToMax</a>
+        <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#1FE26C] px-5 font-semibold text-black">Get RunToMax</a>
       </aside>
     </article>
     <footer className="border-t border-white/10 px-6 py-8 text-sm text-zinc-500"><div className="mx-auto flex max-w-3xl flex-wrap gap-6"><Link href="/guides/">Guides</Link><Link href="/support/">Support</Link><Link href="/privacy/">Privacy</Link><Link href="/terms/">Terms</Link></div></footer>

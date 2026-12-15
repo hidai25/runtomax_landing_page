@@ -136,7 +136,7 @@ The [US App Store lookup](https://itunes.apple.com/lookup?id=6767669260&country=
 The French App Store listing for 1.4 confirms free recording, Garmin run import and week one of each plan, Pro calendar sends, auto-renewal and French prices (€6.99 monthly, €29.99 yearly). Checked the 1.4 submission source at 530130ef8c03d4a4aa7e2e1995b72754ca75b10c, especially GarminConnectView and IntervalsLibraryView, for authorization, calendar date, confirmation and same-day library replacement. Garmin documents the subsequent sync to a compatible device. No physical-watch delivery or pilot result is claimed.
 
 - https://apps.apple.com/fr/app/runtomax-coach-course-%C3%A0-pied/id6767669260
-- https://support.garmin.com/fr-FR/?faq=Oyqt6jUjOF8L1Rnuc9Sms8
+- https://support.garmin.com/fr-FR/?faq=wZ52AaLbLG2GC1Lxu2l4k7
 
 ## November 20 cadence guide check
 
@@ -198,6 +198,59 @@ Published on the owner's instruction ahead of the 1.4.5 release, so the pages ar
 - Server log: the Worker change from app PR #687 was deployed on December 1, 2026 (version `cf6d7ebd`). Checked live the same day with a made-up event: the log line holds `kind`, `object_type`, `aspect_type`, `event_time` and `idMismatch` only. The privacy page says the service keeps only the kind and time of a notice. Log lines written before that deploy still carried athlete and activity identifiers; they expire with Cloudflare's own log retention.
 - The rule-by-rule record is `STRAVA_API_COMPLIANCE.md` in the app repo. Strava API Policy 6.5 requires the usage-data paragraph on the privacy page; 9.2 requires the two third-party sentences in the terms.
 
+## December 2, 2026 · Half marathon pace chart
+
+The chart is a website tool. It calculates cumulative times from the 21.0975 km distance defined by [World Athletics](https://www.worldathletics.org/en/disciplines/road-running/half-marathon) using 1.609344 km per mile. Both the default chart and its example numbers represent a hypothetical 1:59:30 finish.
+
+The US App Store lookup showed 1.4.4. The matching iPhone and embedded Watch archive is build 68, source a38c6352. Shared/TrainingPlan.swift includes the half marathon plan, and Shared/LiveMirrorPayload.swift documents the Watch lap pace field. Navigation links point to the existing pace-field guide and the beginner plan. No device race or training outcome is claimed.
+
+## December 3, 2026 · Running without an iPhone
+
+The US App Store lookup for app 6767669260 returned 1.4.6. The matching iPhone and Watch submission is tagged `v1.4.6-b70-submission` at `3d3fd54a`. The Watch creates its workout locally in `WorkoutManager.start(mode:)`. The iPhone workout detail in `IntervalsLibraryView` supplies the send action. The Watch home reads delivered workouts from `SentWorkoutStore`. `WatchBridge.flushOutbox()` handles pending transfers and `requestTodaysCallRefresh` checks reachability. These were release-source checks. There was no physical run or playback test. Playback instructions describe the separate Apple Music and Spotify apps.
+
+A runner reported that a downloaded Spotify playlist stopped playing once away from the phone in [Spotify Community](https://community.spotify.com/forum/en/discussion/comment/6492853). The [Apple Watch music guide](https://support.apple.com/en-euro/guide/watch/apd483798d11/27/watchos/27), [Apple’s offline Watch guide](https://support.apple.com/en-us/108300) and [Spotify’s support article](https://support.spotify.com/us/article/spotify-on-apple-watch/) cover playback, downloads and subscription requirements.
+
+## December 4 treadmill guide check
+
+The US App Store listed 1.4.6. In submission tag `v1.4.6-b70-submission`, Watch `WorkoutManager.confirmEndAndSave` offers the belt prompt when eligible. `TreadmillBeltPromptOverlay` confirms the entered distance with a checkmark. `SummaryView` offers Calibrate for a treadmill run with active steps if the belt distance was not entered at save. Its manual Health sync retry is labelled “Try again”. `TreadmillHealthCorrection.replace` checks the source of the original workout and verifies the replacement distance. These are release-source checks. No new treadmill workout or device sync was tested. [Apple’s calibration instructions](https://support.apple.com/en-us/105048) describe outdoor stride calibration.
+
+## December 5, 2026 · Half marathon watch distance
+
+The US App Store lists version 1.4.7 and a free, customizable five-field Watch screen. The matching submission tag in the app repository is `v1.4.7-b71-submission` (acd31038). The Watch's MetricValue.swift renders duration and lap pace. A race timer must keep running through stops to compare with net race splits. This was a release-source check. The 1:59:30 finish and 56:39 checkpoint are a calculated example, with no claim of a device or race test.
+
+[USA Track & Field's guidance on runners’ GPS](https://www.usatf.org/resources/course-certification/certification-procedures/position-on-gps-used-by-runners) explains course measurement and signal interference. [A half marathon finisher’s question](https://www.reddit.com/r/firstmarathon/comments/1ngsgw1/watch_says_the_half_marathon_i_just_ran_was_136/) and [an Apple Watch runner’s pacing complaint](https://www.reddit.com/r/AppleWatch/comments/1xb7rbh/apple_watch_gps_way_off_for_race_and_affected/) informed the topic.
+
+## December 9, 2026 · Apple Watch Zone 2 alert
+
+Apple’s US lookup for app 6767669260 returned version 1.4.8. The December 7 submission archive contains Watch build 72. Its English resources include “Target HR Zone” and “HR zone alerts”. In the matching app tag `v1.4.8-b72-submission` (`6aa755b0`), Watch `SettingsView.swift` contains the Alerts and Voice navigation. `WorkoutManager.tickHRZoneGuard` handles eligible steady sessions, Quiet Mode, haptic directions and optional spoken cues. The guide uses Pro for its example. `Shared/HRZoneGuard.swift` defines the tolerance, grace period and return confirmation. A standalone check of the tagged guard with synthetic heart rates confirmed warmup suppression, boundary tolerance, the 20-second warning and the return cue. Physical wrist haptics and headphone playback were not tested.
+
+[Apple’s workout alerts instructions](https://support.apple.com/guide/watch/create-a-custom-workout-apd66fcd5c5c/watchos#apd974ddbaa3), [zone calculations](https://support.apple.com/guide/watch/view-heart-rate-zones-apd897dccddf/watchos), [Voice Feedback](https://support.apple.com/guide/watch/start-a-workout-apdd16e8761a/watchos) and [reduced sensor readings](https://support.apple.com/en-us/108320) support the Apple Workout section. A [trail runner trying to hear Zone 2 cues over a podcast](https://www.reddit.com/r/trailrunning/comments/1eg47q4/a_running_app_with_heart_rate_zones_audio_cues/) supplied the editorial question. The November 9 to December 6 Search Console report included 60 impressions across 28 related zone queries. None of those queries explicitly asked about alerts.
+
+## December 12, 2026 · First 5K on Apple Watch
+
+The [US listing](https://apps.apple.com/us/app/runtomax-running-coach-plan/id6767669260) and Apple lookup returned 1.5.0. The December 10 archive contains iPhone and Watch build 74. The iPhone’s English resources explicitly include the whole-plan exception. Release source `8b459128542f7a4d3d4fa38987a0c0dbea0a39a8` in the app repository maps First 5K and a 5K race to distinct goals in `OnboardingV2Goal` and `OnboardingV2Engine`. The free plan uses Start my plan in `OnboardingV2PlanOffer`. A standalone Swift check ran the release’s `PlanFreeAccess` against synthetic enrollments and a substitute plan store. It confirmed access in weeks 1 through 8 of the sample First 5K plan, exclusion while paused and week 1 only for a separate 5K race enrollment without Pro.
+
+`PlanTodayProvider` and iPhone `WatchBridge` pass today’s eligible session to the wrist. Watch `PlanTodayStore`, `WatchRecordingPolicy`, `HomeView` and `WatchTodaysCallView` check the current session and offer Today’s plan and Use planned. For the phone-free cross-link, rechecked `YouTabView`, `IntervalsLibraryView`, Watch `SentWorkoutStore` usage, `WorkoutManager.start` and Watch `WatchBridge` for saved sessions, recording, pending delivery and refresh. These were archive and source checks. No physical run, transfer, wrist alert or subscription purchase was tested.
+
+Runners asked about [avoiding a recurring subscription](https://www.reddit.com/r/BeginnersRunning/comments/1yhr21o/which_c25k_apps_dont_require_a_subscription_are/) and [timing walks between short runs](https://www.reddit.com/r/runninglifestyle/comments/1xxyb71/tracking_runwalk_time/). The initial NHS example was retired in the December 15 review. The current walkthrough uses the reader’s own times. Apple documents [Watch workouts and Up Next](https://support.apple.com/guide/watch/create-a-custom-workout-apd66fcd5c5c/watchos) and [Fitness on iPhone, repeats and watchOS requirements](https://support.apple.com/guide/iphone/customize-a-workout-iphbcd56be45/27/ios/27).
+
+## December 14, 2026 · Running pace calculator
+
+Apple's [US listing](https://apps.apple.com/us/app/runtomax-running-coach-plan/id6767669260) and US lookup returned 1.5.1. Both app bundles in the December 12 archive are version 1.5.1, build 75. Checked submission tag `v1.5.1-b75-submission` (`adcac3fd`). The free screen includes time, distance and lap pace in `BasicWatchScreenPreferences`. Watch `MetricValue` renders the current lap pace in the selected unit. On iPhone, `LibraryRootView` exposes Watch Screens, `IntervalsLibraryView` manages workout access and `IntervalBuilderView` includes Target pace under Work pace. The article uses Pro for the block example. No physical run, purchase or transfer from the website was tested. The calculator runs locally in the browser and has no app connection.
+
+[Runners moving from a treadmill to the road](https://www.reddit.com/r/AppleWatchFitness/comments/1x7xsj0/moving_from_treadmill_to_outdoors_can_the_watch/) and [working towards a 30 minute 5K](https://www.reddit.com/r/beginnerrunning/comments/1r59vfc/eli5_how_to_pace_5k_in_30_min/) supplied the questions. Checked [Apple Pacer](https://support.apple.com/en-ie/guide/watch/apdf2260a232/27/watchos/27), [World Athletics race distance](https://www.worldathletics.org/en/disciplines/road-running/half-marathon) and [NIST mile conversion](https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors). Run `node --test scripts/pace.test.mjs` with Node 24 to check the numerical examples, partial miles, pace inputs and finish times.
+
+## December 15, 2026 · Guide rights and training review
+
+The US lookup returned RunToMax 1.5.1. Release source at `v1.5.1-b75-submission` (build 75, `adcac3fd`) supports the following checks. We did not perform new physical device tests.
+
+* `RootView`, `YouTabView`, `YourAppleWatchPage` and `LibraryRootView` give the paired watch path You → Apple Watch → Edit run screens. The page title is Watch screens. The French action is Modifier les écrans de course. Older sensor and pace articles retain their original release attribution.
+* `BasicWatchScreenPreferences` puts heart rate in the bottom field. `CenteredLayoutShared` renders the five field layout. The example uses the existing framed homepage artwork from PR 53, with a custom field order and synthetic data. The two VO₂ max details remain labelled simulator crops from the app. See the original evidence above. No Apple or Garmin manuals, device data, course maps or third party artwork were copied into these articles.
+* `PlanFreeAccess` and the onboarding goal and offer screens distinguish First 5K from a race plan. `TreadmillSavedRunCorrection` scales recorded distances and rebuilds splits. A belt total cannot establish each interval’s actual pace.
+* The First 5K page now explains the runner’s own intervals. The half marathon page compares demands using fictional arithmetic. It supplies no schedule or readiness threshold. See [running injury guidance](https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/) and [evidence on progression](https://pubmed.ncbi.nlm.nih.gov/34478518/). Avoid reproducing third party schedules or deep linking into [Better Health](https://www.nhs.uk/better-health/).
+* The former Apple Community source redirected away from the question. Its anecdote has been removed. Garmin support identifies [activity edits](https://support.garmin.com/en-US/?faq=aNGg6LTaoT4X7fyCnIuQW6), [treadmill calibration](https://support.garmin.com/en-US/?faq=bpO2rljrqH2yUG1wSG73s9) and workout management in [English](https://support.garmin.com/en-US/?faq=wZ52AaLbLG2GC1Lxu2l4k7) and [French](https://support.garmin.com/fr-FR/?faq=wZ52AaLbLG2GC1Lxu2l4k7). The public instructions describe scheduled workouts syncing to compatible devices. Account access and delivery were not tested.
+* Review [Apple marketing rules](https://developer.apple.com/app-store/marketing/guidelines/), [trademark guidance](https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html) and [Garmin branding](https://developer.garmin.com/brand-guidelines/overview/) before reusing guide materials in advertising. These troubleshooting articles identify products in text. No endorsement is implied. Public documentation cannot establish private licence or partnership terms.
+
 ## December 1, 2026 · Apple Watch run pauses
 
 The [US App Store lookup](https://itunes.apple.com/lookup?id=6767669260&country=us) returned 1.4.4. Both iPhone and embedded Watch bundle metadata in its submission archive show 1.4.4 (68). Checked submission source `a38c6352` rather than the development branch.
@@ -205,3 +258,5 @@ The [US App Store lookup](https://itunes.apple.com/lookup?id=6767669260&country=
 - Watch `Views/SettingsView.swift:37,317–318` puts Auto-Pause in Workout → Session. `Model/WorkoutManager.swift:6606–6615,8234–8259` limits automatic resume to automatic pauses and skips auto-pause during an interval workout.
 - iPhone `Views/WorkoutDetailView.swift:825–843` renders elapsed time and pace conditionally in the recorded-run summary. `Model/AppModel.swift:2193–2231` implements active plus recorded pauses bounded by wall time and scales average pace for elapsed time.
 - These are release-source and archive checks. No physical stop, restart latency, or GPS-accuracy claim is made. The 50-minute run plus five minutes waiting is arithmetic, not a captured workout.
+
+**December 15 editorial check.** Put crossing safety before timer controls and keep the pace example independent. The article remains unpublished pending current release verification and owner review.

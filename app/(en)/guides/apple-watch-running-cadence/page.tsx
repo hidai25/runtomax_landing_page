@@ -1,11 +1,10 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import { guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 const guide = guides.runningCadence;
-const download = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export const metadata: Metadata = pageMetadata(guide.path, {
   title: guide.title,
@@ -18,7 +17,7 @@ export const metadata: Metadata = pageMetadata(guide.path, {
 
 export default function RunningCadenceGuide() {
   return <main className="min-h-screen bg-black text-white">
-    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a href={download} className="shrink-0 text-sm">Get the app</a></div></nav>
+    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a id="app-store-nav" href={GUIDE_STORE_URL} className="shrink-0 text-sm">Get the app</a></div></nav>
     <article className="mx-auto max-w-3xl px-6 py-16">
       <Link href="/guides/" className="mb-8 inline-block text-sm font-medium text-zinc-400 hover:text-white">← All guides</Link>
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-[#1FE26C]">RunToMax guide · Cadence</p>
@@ -34,7 +33,7 @@ export default function RunningCadenceGuide() {
         <h2>How do I put cadence on my RunToMax screen?</h2>
         <p>If you’ve changed the default layout or want cadence in a different spot, use your iPhone to choose where it appears.</p>
         <ol className="list-decimal space-y-3 pl-5">
-          <li>In RunToMax 1.4, open <strong>You → Apple Watch → Watch screens</strong>.</li>
+          <li>In RunToMax 1.5.1, open <strong>You → Apple Watch → Edit run screens</strong>.</li>
           <li>Choose the run type you’ll start on your Watch, such as <strong>Outdoor</strong> or <strong>Treadmill</strong>. Each has its own field choices.</li>
           <li>Tap a field in the watch preview and choose <strong>Running Form → Cadence</strong>.</li>
           <li>Changes save on your iPhone. Open RunToMax on your paired Watch and check the field on your next run of that type. If you still see the previous layout, tap <strong>Sync</strong> in the iPhone editor to request another transfer.</li>
@@ -43,7 +42,7 @@ export default function RunningCadenceGuide() {
         <p>At 170 spm, your left and right feet together take about 170 steps per minute. The number on your wrist describes your current rhythm. Your workout summary can show a different average if you walked during the warm-up or changed speed. <a href="https://www8.garmin.com/manuals/webhelp/GUID-607F08F6-33FC-40BF-9727-84E54043D82D/EN-GB/GUID-73BCE454-042E-420D-96A4-9DBA46626CD4.html">Garmin’s cadence field definitions</a></p>
         <p>To see how your rhythm changes with speed, put cadence beside <Link href="/guides/apple-watch-running-pace/">a pace field</Link>. If the field stays empty while you run, tell <Link href="/support/">RunToMax support</Link> your Watch model, run type and app version.</p>
       </div>
-      <a href={download} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax</a>
+      <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax</a>
     </article>
     <footer className="border-t border-zinc-900 px-6 py-8 text-center text-sm text-zinc-400"><Link href="/privacy/">Privacy</Link><span className="mx-4">·</span><Link href="/support/">Support</Link></footer>
   </main>;

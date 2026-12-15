@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://runtomax.com";
+// Validated and embedded by next.config.mjs during the static export.
+export const APP_STORE_VERSION = process.env.RUNTOMAX_APP_STORE_VERSION!;
 export const APP_STORE_URL = "https://apps.apple.com/app/runtomax/id6767669260";
 export const FR_APP_STORE_URL = "https://apps.apple.com/fr/app/runtomax-coach-course-%C3%A0-pied/id6767669260";
-export const FR_GARMIN_GUIDE_STORE_URL = FR_APP_STORE_URL + "?pt=126426469&ct=fr-guide-garmin&mt=8";
+const guideCampaign = "?pt=126426469&ct=website-guides&mt=8";
+export const GUIDE_STORE_URL = APP_STORE_URL + guideCampaign;
+export const FR_GUIDE_STORE_URL = FR_APP_STORE_URL + guideCampaign;
 export const OG_IMAGE = `${SITE_URL}/og-runtomax.png`;
 
 /** EN path -> FR path. Every page that exists in both languages is listed here;
@@ -73,7 +77,7 @@ export function siteJsonLd(lang: "en" | "fr", contactEmail: string) {
         contentRating: "18+",
         audience: { "@type": "PeopleAudience", suggestedMinAge: 18 },
         url: SITE_URL,
-        softwareVersion: "1.4.1",
+        softwareVersion: APP_STORE_VERSION,
         sameAs: [APP_STORE_URL],
         downloadUrl: APP_STORE_URL,
         installUrl: APP_STORE_URL,

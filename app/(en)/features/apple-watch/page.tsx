@@ -4,10 +4,11 @@ import PageShell from "@/app/_components/PageShell";
 import Shot from "@/app/_components/Shot";
 import { alternatesFor } from "@/app/_lib/site";
 
+const intro = "Record on Apple Watch and leave your iPhone at home. No watch? Record for free on your iPhone with iOS 26 or later.";
+
 export const metadata: Metadata = pageMetadata("/features/apple-watch/", {
   title: "Apple Watch run tracking",
-  description:
-    "How RunToMax records runs on Apple Watch: custom run screens, structured intervals with haptic cues, phone-free recording, and what it needs (iOS 17, watchOS 10).",
+  description: intro,
   alternates: alternatesFor("/features/apple-watch/", "en"),
 });
 
@@ -18,13 +19,8 @@ export default function AppleWatchFeaturePage() {
       eyebrow="Feature · Apple Watch"
       title="Run tracking on Apple Watch"
       alternate="/fr/fonctionnalites/apple-watch/"
-      updated="2026-11-19"
-      intro={
-        <p>
-          RunToMax records on the Watch, not on the phone. The screens are yours to design, structured sessions run on the wrist
-          with a haptic cue at every transition, and the iPhone can stay at home.
-        </p>
-      }
+      updated="2026-12-12"
+      intro={<p>{intro}</p>}
     >
       <h2>What it needs</h2>
       <ul>

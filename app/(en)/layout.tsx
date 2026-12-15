@@ -1,3 +1,4 @@
+import ProductCredits from "@/app/_components/ProductCredits";
 import AnalyticsSettingsLink from "@/app/_components/AnalyticsSettingsLink";
 import AnalyticsConsent from "@/app/_components/AnalyticsConsent";
 import type { Metadata } from "next";
@@ -95,6 +96,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <ProductCredits lang="en" />
         <AnalyticsSettingsLink lang="en" />
         <AnalyticsConsent lang="en" />
       </body>

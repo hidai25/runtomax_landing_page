@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import GuideDetails from "@/app/_components/GuideDetails";
 import { guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 
 const guide = guides.waterLock;
-const download = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export const metadata: Metadata = pageMetadata(guide.path, {
   title: guide.title,
@@ -22,7 +21,7 @@ export default function WaterLockGuide() {
       <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
           <Link href="/" aria-label="RunToMax home" className="font-bebas text-2xl">RUNTO<span className="text-[#1FE26C]">MAX</span></Link>
-          <a href={download} className="text-sm font-semibold">Get the app</a>
+          <a id="app-store-nav" href={GUIDE_STORE_URL} className="text-sm font-semibold">Get the app</a>
         </div>
       </nav>
       <article className="mx-auto max-w-3xl px-6 py-16">

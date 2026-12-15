@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      effectiveDate="November 30, 2026"
+      effectiveDate="December 4, 2026"
       intro={
         <p>
           RunToMax is a running app for iPhone and Apple Watch. It does not
@@ -579,6 +579,25 @@ export default function PrivacyPage() {
         tile-coordinate request going to Esri.
       </p>
 
+      <h3>Elevation for routes (AWS)</h3>
+      <p>
+        A route you draw in the app, or pick from its suggestions, comes
+        without heights. <strong>Elevation for routes</strong> is off until
+        you turn it on: the app offers it where a route&apos;s profile will
+        show, nothing is downloaded until you say yes there, and you can
+        change your answer in Settings, under Privacy and data. When
+        it is on, and when you tap Add elevation on a race course, the app
+        downloads elevation tiles covering the route&apos;s area from the
+        same public Terrain Tiles dataset hosted by Amazon Web Services
+        (United States), to show the route&apos;s climb and profile on your
+        iPhone and Apple Watch. AWS receives the tile coordinates covering
+        that area and, as with any download, your IP address. It does not
+        receive the route itself, your account, or any health or training
+        data. The tiles are held in memory while the app is open and are not
+        stored; the heights are saved with the route on your device. Turning
+        it off stops these requests.
+      </p>
+
       <h3>Subscriptions and the coached-run offer</h3>
       <p>
         Basic recording needs no purchase. RunToMax offers Pro as a monthly or
@@ -687,7 +706,7 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Website</h2>
-      <p>With your consent, this website uses Google Analytics to understand website visits and usage. Google receives information such as pages viewed, browser and device information, approximate location, and referral source. Google Analytics uses cookies to distinguish visits. We do not send your workout or health data to website analytics.</p>
+      <p>With your consent, this website uses Google Analytics to understand website visits and usage. Google receives information such as pages viewed, browser and device information, approximate location, and referral source. On guides, we also measure the page and the link you use to open RunToMax in the App Store. Google Analytics uses cookies to distinguish visits. We do not send your workout or health data to website analytics.</p>
       <p>You can accept or reject analytics using the website banner, or change your choice using Analytics settings. If you reject analytics, the Google Analytics tag is not loaded. Withdrawing consent stops future collection and removes first-party Google Analytics cookies. Your choice is stored in your browser. Google may process information outside your country; see <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. Contact <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a> about website privacy.</p>
       <p>Links to the App Store are handled by Apple under Apple&apos;s privacy policy.</p>
 
@@ -738,7 +757,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Amazon Web Services</strong> — the public Terrain Tiles
-          dataset behind the flyover&apos;s Terrain mode, only after you choose
+          dataset behind the flyover&apos;s Terrain mode and Elevation for
+          routes, each only after you choose
           it ({" "}
           <a href="https://aws.amazon.com/privacy/" target="_blank" rel="noreferrer">
             privacy

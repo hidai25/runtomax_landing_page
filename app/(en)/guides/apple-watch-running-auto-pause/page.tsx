@@ -1,11 +1,10 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import { guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 const guide = guides.runningPauses;
-const download = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export const metadata: Metadata = pageMetadata(guide.path, {
   title: guide.title,
@@ -18,14 +17,14 @@ export const metadata: Metadata = pageMetadata(guide.path, {
 
 export default function RunningPausesGuide() {
   return <main className="min-h-screen bg-black text-white">
-    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a href={download} className="shrink-0 text-sm">Get the app</a></div></nav>
+    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a id="app-store-nav" href={GUIDE_STORE_URL} className="shrink-0 text-sm">Get the app</a></div></nav>
     <article className="mx-auto max-w-3xl px-6 py-16">
       <Link href="/guides/" className="mb-8 inline-block text-sm font-medium text-zinc-400 hover:text-white">← All guides</Link>
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-[#1FE26C]">RunToMax guide · Run timing</p>
       <h1 className="font-bebas text-5xl uppercase leading-none md:text-7xl">{guide.title}</h1>
       <GuideDetails guide={guide} />
       <div className="mt-8 rounded-2xl border border-[#1FE26C]/25 bg-[#1FE26C]/[0.07] p-6">
-        <p className="text-lg leading-relaxed"><strong>Pause at a red light if you want to know your pace while running. For a race or time trial, use elapsed time.</strong> It includes the wait, just as the finish clock would. On an everyday run, either choice works. Use the same one when comparing routes.</p>
+        <p className="text-lg leading-relaxed"><strong>Stop safely before touching the watch.</strong> Wait clear of traffic and keep your attention on the crossing. The timer can keep running. Pause it if you want to compare only the time you spent running, or leave it going to see the full time from start to finish.</p>
       </div>
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
         <h2>Does stopping the watch make my pace look faster?</h2>
@@ -37,13 +36,13 @@ export default function RunningPausesGuide() {
         <p>Doing <Link href="/guides/interval-workouts-apple-watch/">structured intervals in RunToMax</Link>? Auto-Pause is disabled during an active interval session, so a timed recovery can continue while you stand still. You can still pause manually if a crossing interrupts a rep.</p>
         <h2>Where did the five minutes go after I saved my run?</h2>
         <p>In <strong>Runs</strong> on iPhone, open your RunToMax recording. Look for <strong>Elapsed time</strong> and <strong>Elapsed pace</strong> when comparing a run with recorded pauses. The free recorded-run view shows these fields when elapsed time differs from active time by more than a second. If you stood still with the timer running, those minutes were already on the active clock.</p>
-        <p>Comparing with Strava? For an uploaded run with recorded pauses, Strava uses the device’s timer and leaves any other stops in. With no recorded pauses, it estimates moving time from GPS. Tagging a run as a race makes Strava use elapsed time. That distinction can explain why the same run shows two average paces. <a href="https://support.strava.com/en-us/articles/15401804-moving-time-speed-and-pace-calculations">How Strava calculates moving time.</a></p>
+        <p>Two apps can show different averages for the same recording if one uses moving time and the other uses elapsed time. Compare the time labels before comparing the pace.</p>
       </div>
       <aside className="mt-12 rounded-2xl border border-white/10 bg-zinc-950 p-6" aria-label="Related guides">
         <h2 className="text-xl font-bold">Make the Watch easier to read and control</h2>
         <p className="mt-3 text-zinc-400"><Link className="underline underline-offset-4" href="/guides/apple-watch-running-pace/">Choose between current, lap and average pace</Link></p>
         <p className="mt-3 text-zinc-400"><Link className="underline underline-offset-4" href="/guides/apple-watch-ultra-action-button/">Use the Ultra Action button when screen taps are awkward</Link></p>
-        <a href={download} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#1FE26C] px-5 font-semibold text-black">Get RunToMax for Apple Watch</a>
+        <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#1FE26C] px-5 font-semibold text-black">Get RunToMax for Apple Watch</a>
       </aside>
     </article>
     <footer className="border-t border-white/10 px-6 py-8 text-sm text-zinc-500"><div className="mx-auto flex max-w-3xl flex-wrap gap-6"><Link href="/guides/">Guides</Link><Link href="/support/">Support</Link><Link href="/privacy/">Privacy</Link><Link href="/terms/">Terms</Link></div></footer>

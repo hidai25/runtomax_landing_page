@@ -1,11 +1,10 @@
 import GuideDetails from "@/app/_components/GuideDetails";
 import { guides } from "@/app/_lib/guides";
-import { pageMetadata } from "@/app/_lib/site";
+import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 const guide = guides.audioCues;
-const download = "https://apps.apple.com/app/apple-store/id6767669260?pt=126426469&ct=website-guides&mt=8";
 
 export const metadata: Metadata = pageMetadata(guide.path, {
   title: guide.title,
@@ -18,7 +17,7 @@ export const metadata: Metadata = pageMetadata(guide.path, {
 
 export default function AudioCuesGuide() {
   return <main className="min-h-screen bg-black text-white">
-    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a href={download} className="shrink-0 text-sm">Get the app</a></div></nav>
+    <nav aria-label="Primary" className="border-b border-white/10 px-6 py-5"><div className="mx-auto flex max-w-3xl items-center justify-between gap-4"><Link href="/" className="font-bebas text-2xl" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><a id="app-store-nav" href={GUIDE_STORE_URL} className="shrink-0 text-sm">Get the app</a></div></nav>
     <article className="mx-auto max-w-3xl px-6 py-16">
       <Link href="/guides/" className="mb-8 inline-block text-sm font-medium text-zinc-400 hover:text-white">← All guides</Link>
       <p className="mb-4 font-mono text-xs uppercase tracking-widest text-[#1FE26C]">RunToMax guide · Spoken cues</p>
@@ -29,7 +28,7 @@ export default function AudioCuesGuide() {
       </div>
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
         <h2>If you started the run in Apple’s Workout app</h2>
-        <p>On your watch, open <strong>Settings → Workout → Voice Feedback</strong>. If you already hear announcements on ordinary runs, open <strong>Workout</strong>, find the run you plan to do and review its <strong>Alerts</strong>. Apple documents voice feedback for key alerts. Its instructions don’t promise a spoken pace at every kilometre of every custom workout. A runner who heard pace on walks reported losing it during run/walk intervals. <a href="https://support.apple.com/guide/watch/adjust-apple-watch-during-a-workout-apd72879df4d/watchos">Apple’s Voice Feedback instructions</a> · <a href="https://support.apple.com/guide/watch/apd66fcd5c5c/watchos">Apple’s workout alerts</a> · <a href="https://discussions.apple.com/thread/256150386">The runner’s question</a></p>
+        <p>On your watch, open <strong>Settings → Workout → Voice Feedback</strong>. If you already hear announcements on ordinary runs, open <strong>Workout</strong>, find the run you plan to do and review its <strong>Alerts</strong>. Apple documents voice feedback for key alerts. Its instructions don’t promise a spoken pace at every kilometre of every custom workout. <a href="https://support.apple.com/guide/watch/adjust-apple-watch-during-a-workout-apd72879df4d/watchos">Apple’s Voice Feedback instructions</a> · <a href="https://support.apple.com/guide/watch/apd66fcd5c5c/watchos">Apple’s workout alerts</a></p>
         <h2>If you start the interval workout in RunToMax</h2>
         <ol className="list-decimal space-y-3 pl-5">
           <li>In <strong>Settings → Voice</strong> on the watch, turn on <strong>Spoken Cues</strong> to reveal the announcement settings.</li>
@@ -43,7 +42,7 @@ export default function AudioCuesGuide() {
         <p>Check <strong>Km/mile cues in sessions</strong> first. If everything is silent, connect the headphones you’ll use for the run. In RunToMax on the watch, open <strong>Settings → Voice → Test cue</strong> and tap <strong>Test cue</strong>. Check RunToMax’s Quiet Mode if the test reports that speech is muted. If your headphones are connected to your iPhone, check <strong>Speak cues on iPhone</strong> in the same Voice settings.</p>
         <p><Link href="/guides/interval-workouts-apple-watch/">Build an interval workout</Link> or <Link href="/guides/apple-watch-running-pace/">choose which pace to show on your watch</Link>.</p>
       </div>
-      <a href={download} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax</a>
+      <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax</a>
     </article>
     <footer className="border-t border-zinc-900 px-6 py-8 text-center text-sm text-zinc-400"><Link href="/privacy/">Privacy</Link><span className="mx-4">·</span><Link href="/support/">Support</Link></footer>
   </main>;
