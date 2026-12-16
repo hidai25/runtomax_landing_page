@@ -5,7 +5,7 @@ import { alternatesFor, pageMetadata } from "@/app/_lib/site";
 export const metadata: Metadata = pageMetadata("/features/garmin/", {
   title: "RunToMax with a Garmin watch",
   description:
-    "Keep your Garmin: RunToMax imports your new runs from Garmin Connect for free and, with Pro, sends your planned workouts to the watch's calendar.",
+    "Keep your Garmin: RunToMax imports your new runs from Garmin Connect for free and sends your workouts to the watch's calendar.",
   alternates: alternatesFor("/features/garmin/", "en"),
 });
 
@@ -44,14 +44,14 @@ export default function GarminFeaturePage() {
         <li>Importing is free and does not start a subscription.</li>
       </ul>
 
-      <h2>Send your workouts to the watch, with Pro</h2>
+      <h2>Send your workouts to the watch</h2>
       <p>
         Open a running workout in your plan or the library, check the repeats, recoveries and target, then tap{" "}
         <strong>Send to Garmin</strong>. The workout joins your Garmin Connect calendar. Sync the watch and you will find the session in its
         training calendar, with no need to re-enter each repeat.
       </p>
       <p>
-        Sending workouts is part of RunToMax Pro. The guide{" "}
+        Sending your own workouts is free, and so is sending the sessions of a plan's first week. The rest of a plan needs RunToMax Pro. The guide{" "}
         <a href="/guides/send-interval-workout-garmin-connect/">How to send an interval workout to Garmin Connect</a> covers each step,
         including what to check on the watch before you start.
       </p>
@@ -82,8 +82,8 @@ export default function GarminFeaturePage() {
 
       <h2>Free or Pro?</h2>
       <ul>
-        <li><strong>Free:</strong> importing your new runs, your history in the app, and the first week of every plan.</li>
-        <li><strong>Pro:</strong> sending workouts to Garmin Connect, the rest of the plan after its first week, and coaching.</li>
+        <li><strong>Free:</strong> importing your new runs, your history in the app, sending your own workouts to Garmin Connect, and the first week of every plan.</li>
+        <li><strong>Pro:</strong> the rest of the plan after its first week, sessions sent to Garmin Connect included, and coaching.</li>
       </ul>
       <p>
         Prices and trial terms are in the <a href="/faq/#garmin-connect">FAQ</a>.

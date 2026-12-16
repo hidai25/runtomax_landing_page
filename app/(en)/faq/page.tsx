@@ -43,7 +43,7 @@ const items: FaqItem[] = [
   {
     id: "garmin-connect",
     q: "Can I use RunToMax with my Garmin watch?",
-    a: "Yes. Importing new runs from a compatible Garmin is free. Sign in to RunToMax on your iPhone, link Garmin Connect and turn on Import Garmin runs. Runs recorded from the day you connect arrive after your watch syncs and can include route, laps and heart rate. Sending planned workouts from RunToMax to your Garmin Connect calendar requires Pro. Your compatible watch receives them on its next sync. If you use Apple Health instead, RunToMax can read the distance, duration and available heart rate for runs Garmin shares there.",
+    a: "Yes. Importing new runs from a compatible Garmin is free. Sign in to RunToMax on your iPhone, link Garmin Connect and turn on Import Garmin runs. Runs recorded from the day you connect arrive after your watch syncs and can include route, laps and heart rate. Sending your own workouts to your Garmin Connect calendar is free; a plan's sessions after its first week need Pro. Your compatible watch receives them on its next sync. If you use Apple Health instead, RunToMax can read the distance, duration and available heart rate for runs Garmin shares there.",
   },
   {
     q: "What about COROS, Polar or Suunto?",

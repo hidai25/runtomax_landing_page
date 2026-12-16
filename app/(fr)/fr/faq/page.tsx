@@ -7,7 +7,7 @@ import { alternatesFor } from "@/app/_lib/site";
 export const metadata: Metadata = pageMetadata("/fr/faq/", {
   title: "FAQ — faut-il une Apple Watch, et les autres questions avant d’acheter",
   description:
-    "Des réponses nettes avant de télécharger RunToMax : faut-il une Apple Watch, courir sans téléphone, ce qui est gratuit, l’essai Pro, ce que comprend Pro, Garmin, Strava, langues et âge.",
+    "Des réponses nettes avant de télécharger RunToMax : faut-il une Apple Watch ? Peut-on courir sans téléphone ? Ce qui est gratuit, l’essai Pro, ce que comprend Pro, Garmin, Strava, langues et âge.",
   alternates: alternatesFor("/faq/", "fr"),
 });
 
@@ -30,7 +30,7 @@ const items: FaqItem[] = [
   },
   {
     q: "RunToMax est-il gratuit ?",
-    a: "Oui. Enregistrer vos sorties, importer vos nouvelles courses depuis Garmin Connect et suivre la première semaine de chaque plan sont gratuits. La semaine offerte ne déclenche aucun abonnement. Envoyer une séance vers Garmin Connect nécessite RunToMax Pro.",
+    a: "Oui. Enregistrer vos sorties, importer vos nouvelles courses depuis Garmin Connect et suivre la première semaine de chaque plan sont gratuits. La semaine offerte ne déclenche aucun abonnement. Envoyer vos propres séances vers Garmin Connect est gratuit ; la suite d’un plan après sa première semaine demande RunToMax Pro.",
   },
   {
     q: "Puis-je essayer RunToMax Pro ?",
@@ -38,12 +38,12 @@ const items: FaqItem[] = [
   },
   {
     q: "Que comprend RunToMax Pro ?",
-    a: "Pro permet notamment de poursuivre le plan après sa première semaine, de recevoir un conseil selon votre récupération et d’envoyer vos séances de fractionné au calendrier Garmin Connect. Sur l’App Store français, Pro coûte 6,99 € par mois ou 29,99 € par an. Le tarif applicable est celui qu’Apple affiche avant la confirmation.",
+    a: "Pro permet notamment de poursuivre le plan après sa première semaine, de recevoir un conseil selon votre récupération et d’envoyer les séances du plan au calendrier Garmin Connect. Sur l’App Store français, Pro coûte 6,99 € par mois ou 29,99 € par an. Le tarif applicable est celui qu’Apple affiche avant la confirmation.",
   },
   {
     id: "garmin-connect",
     q: "Puis-je utiliser RunToMax avec ma montre Garmin ?",
-    a: "Oui. Sur iPhone, ouvrez Garmin Connect dans les réglages de RunToMax, utilisez « Se connecter avec Apple », puis autorisez la connexion à Garmin. Activez l’import des courses pour retrouver gratuitement vos nouvelles sorties après synchronisation. Dans l’autre sens, avec Pro, vous pouvez envoyer une séance au calendrier Garmin Connect, puis synchroniser une montre compatible.",
+    a: "Oui. Sur iPhone, ouvrez Garmin Connect dans les réglages de RunToMax, utilisez « Se connecter avec Apple », puis autorisez la connexion à Garmin. Activez l’import des courses pour retrouver gratuitement vos nouvelles sorties après synchronisation. Dans l’autre sens, vous pouvez envoyer une séance au calendrier Garmin Connect, puis synchroniser une montre compatible : vos propres séances gratuitement, celles d’un plan après sa première semaine avec Pro.",
   },
   {
     q: "Et avec une montre COROS, Polar ou Suunto ?",
@@ -79,7 +79,7 @@ export default function FaqPageFr() {
       title="Les questions que les coureurs posent en premier"
       alternate="/faq/"
       updated="2026-11-19"
-      intro={<p>Ces réponses concernent RunToMax 1.4 sur iPhone, Apple Watch et montres Garmin compatibles. S’il manque la vôtre, écrivez au développeur depuis la page support.</p>}
+      intro={<p>Ces réponses concernent la version actuelle de RunToMax sur iPhone, Apple Watch et montres Garmin compatibles. S’il manque la vôtre, écrivez au développeur depuis la page support.</p>}
     >
       <Faq items={items} />
       <p><a href="/fr/guides/fractionne-garmin-connect-iphone/">Envoyer une séance de fractionné sur sa Garmin depuis un iPhone</a></p>
