@@ -81,7 +81,7 @@ export const guides = {
   garminIntervalsEn: {
     path: "/guides/send-interval-workout-garmin-connect/",
     title: "How to send an interval workout to Garmin Connect from your iPhone",
-    description: "Send a RunToMax session to your Garmin Connect calendar and check the repeats on your watch before you run. Sending requires RunToMax Pro.",
+    description: "Send a RunToMax session to your Garmin Connect calendar and check the repeats on your watch before you run. Sending your own workouts is free.",
     release: "1.4", devices: "iPhone and Garmin Connect",
     published: "2026-11-21", updated: "2026-11-21",
   },
@@ -123,7 +123,7 @@ export const guides = {
   garminFractionne: {
     path: "/fr/guides/fractionne-garmin-connect-iphone/",
     title: "Comment envoyer une séance de fractionné vers Garmin Connect depuis son iPhone ?",
-    description: "Retrouvez votre séance RunToMax dans le calendrier Garmin Connect et vérifiez les répétitions sur votre montre avant de courir. L’envoi nécessite Pro.",
+    description: "Retrouvez votre séance RunToMax dans le calendrier Garmin Connect et vérifiez les répétitions sur votre montre avant de courir. L’envoi de vos propres séances est gratuit.",
     devices: "iPhone et Garmin Connect",
     published: "2026-11-19", updated: "2026-11-19",
   },

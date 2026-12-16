@@ -14,7 +14,7 @@ export default function GarminIntervalsGuide() {
   return (
     <PageShell lang="en" eyebrow="Guide · Garmin Connect" title={guide.title} updated={guide.updated}
       alternate="/fr/guides/fractionne-garmin-connect-iphone/" storeUrl={GUIDE_STORE_URL}
-      intro={<p>If your session is ready in RunToMax, you can have it on a compatible Garmin without re-entering each repeat. You need RunToMax Pro to send it, the Garmin Connect account your watch uses, and a sync before you start.</p>}>
+      intro={<p>If your session is ready in RunToMax, you can have it on a compatible Garmin without re-entering each repeat. You need the Garmin Connect account your watch uses and a sync before you start. Sending your own workouts is free; for most plans, sessions after the first week need RunToMax Pro.</p>}>
       <ol>
         <li><strong>Connect your account.</strong> On iPhone, open RunToMax settings, then Connections and Garmin Connect. Follow the sign-in steps and allow workouts to be sent.</li>
         <li><strong>Choose your intervals.</strong> Open your running session in the plan or the RunToMax library. Check the repeats, recoveries and target, then tap <strong>Send to Garmin</strong> and confirm. A library session is added to today in the calendar. Sending another library session for today replaces the earlier one.</li>
@@ -24,7 +24,7 @@ export default function GarminIntervalsGuide() {
       <h2>The session is on the iPhone but not on the watch</h2>
       <p>Check the date, the Garmin account and the selected watch, then sync again in Garmin Connect. If the session is listed in your workouts, you can also open it and send it to the compatible device. <a href="https://support.garmin.com/en-US/?faq=Oyqt6jUjOF8L1Rnuc9Sms8">See Garmin’s instructions</a>.</p>
       <h2>Do I need a subscription?</h2>
-      <p>Recording, importing your new Garmin runs and the first week of every plan are free. Sending from RunToMax requires Pro. A Pro trial, if you are eligible, becomes a paid subscription that renews automatically unless cancelled. If you would rather enter the session yourself, you can build it directly in Garmin Connect. <a href="/faq/#garmin-connect">Prices and common questions</a>.</p>
+      <p>Recording, importing your new Garmin runs, sending your own workouts and the first week of every plan are free. The rest of most plans needs Pro. A Pro trial, if you are eligible, becomes a paid subscription that renews automatically unless cancelled. If you would rather enter the session yourself, you can build it directly in Garmin Connect. <a href="/faq/#garmin-connect">Prices and common questions</a>.</p>
       <p><a href="/features/garmin/">RunToMax with a Garmin watch</a> · <a href="/guides/">All guides</a></p>
       <GuideDetails guide={guide} />
     </PageShell>
