@@ -31,7 +31,7 @@ export default function StrydPowerGuide() {
         <p>Open RunToMax on Apple Watch, then <strong>Settings → Sensors → Stryd Foot Pod</strong>. Choose <strong>Scan for Stryd</strong> if scanning has not started, then select your pod. Move your foot to wake it and check for live watts before relying on power guidance.</p>
         <p>The separate <strong>Record with Stryd</strong> switch controls using the pod for saved distance. You do not need to enable it just to use power targets.</p>
         <h2>2. Enter your target range</h2>
-        <p>On iPhone, open <strong>Watch → Watch Screens</strong>. Select the run type, such as Outdoor, then scroll to <strong>Target power</strong>. Turn it on, choose <strong>W</strong>, and set <strong>From</strong> and <strong>To</strong> to your own workout’s watt range. Replace any initial values; they are not a personal recommendation.</p>
+        <p>In RunToMax 1.5.1 on iPhone, open <strong>You → Apple Watch → Edit run screens</strong>. Select the run type, such as Outdoor, then scroll to <strong>Target power</strong>. Turn it on, choose <strong>W</strong>, and set <strong>From</strong> and <strong>To</strong> to your own workout’s watt range. Replace any initial values; they are not a personal recommendation.</p>
         <p>You can also edit the target on your Watch under <strong>Settings → Workout → Target Power</strong>. Check the selected run type and target before starting.</p>
         <h2>3. Put watts where you can see them</h2>
         <p>In the iPhone Watch Screens preview, tap a field and choose <strong>Stryd Power</strong> for the pod reading or <strong>Power vs target</strong> for the difference from your target. Open RunToMax on your Watch to sync and check the layout.</p>
@@ -46,7 +46,7 @@ export default function StrydPowerGuide() {
         <p>Check the pod connection and battery. Missing readings are not a reason to speed up. RunToMax’s power-target guidance uses the pod, not the Watch’s separate running-power estimate. For hardware troubleshooting, follow <a href="https://help.stryd.com/en/articles/8977365-stryd-hardware-common-questions">Stryd’s support guidance</a>; it advises against resetting a pod without specific instruction.</p>
         <h2>Prefer Stryd’s own workout experience?</h2>
         <p>Stryd’s <a href="https://help.stryd.com/en/articles/8970460-how-to-use-the-apple-watch-and-stryd">Apple Watch app</a> offers power targets and structured workouts too. Use the app that fits your workflow. For Stryd account syncing and subscription features, check Stryd’s documentation for the app you use.</p>
-        <p className="text-sm text-zinc-400">Stryd is a trademark of Stryd, Inc. RunToMax is not affiliated with or endorsed by Stryd. Instructions reviewed against RunToMax 1.3.5 release source on November 10, 2026; no new physical-device test is claimed.</p>
+        <p className="text-sm text-zinc-400">Stryd is a trademark of Stryd, Inc. RunToMax is not affiliated with or endorsed by Stryd. Sensor instructions checked against RunToMax 1.3.5. Editor path checked in the 1.5.1 release source.</p>
       </div>
       <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Explore RunToMax Pro</a>
     </article>
