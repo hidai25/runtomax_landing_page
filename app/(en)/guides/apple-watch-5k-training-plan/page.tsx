@@ -28,49 +28,22 @@ export default function FirstFiveKGuide() {
         <GuideDetails guide={guide} />
 
         <div className="legal-prose mt-8 text-base leading-relaxed text-zinc-300">
-          <p className="text-lg">If you can run for a minute and then need to walk, you can start here. Apple’s Workout app can time both parts for you. If you’d like a plan that tells you what to run each day, <a href="#first-5k">choose First 5K during RunToMax setup</a>. Every week of that plan is free.</p>
-
-          <h2>What should I put on my watch for the first run?</h2>
-          <p>Here’s the first outing from the <a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/">NHS nine-week running plan</a>. You’ll be out for just under half an hour. Only eight minutes of that are running.</p>
-          <figure className="my-7 rounded-2xl border border-white/15 bg-zinc-950 p-5 sm:p-7">
-            <figcaption className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-semibold text-white">Week 1 · Run 1</span>
-              <span className="font-mono text-sm text-[#1FE26C]">28:30 total</span>
-            </figcaption>
-            <div aria-hidden="true" className="my-5 flex h-7 gap-px overflow-hidden rounded">
-              <span className="flex-[5] bg-zinc-600" />
-              {Array.from({ length: 7 }, (_, i) => (
-                <span key={i} className="flex flex-[2.5] gap-px">
-                  <span className="flex-1 bg-[#1FE26C]" />
-                  <span className="flex-[1.5] bg-zinc-600" />
-                </span>
-              ))}
-              <span className="flex-1 bg-[#1FE26C]" />
-              <span className="flex-[5] bg-zinc-600" />
-            </div>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-sm leading-relaxed sm:text-base">
-              <dt className="font-mono">00:00</dt><dd>Walk for 5 minutes to warm up.</dd>
-              <dt className="font-mono">05:00</dt><dd><strong>Run for 1 minute</strong>, then walk for 90 seconds. Do this pair 7 times in total.</dd>
-              <dt className="font-mono">22:30</dt><dd><strong>Run for 1 more minute.</strong></dd>
-              <dt className="font-mono">23:30</dt><dd>Walk for 5 minutes to cool down.</dd>
-            </dl>
-          </figure>
-          <p>That last minute is easy to miss when you’re setting up the watch. If the workout totals 27:30, add one more run after the repeats.</p>
+          <p className="text-lg">If you’d like the watch to tell you when to run and when to walk, you can set those reminders in Apple’s Workout app for free. If you’d like a plan that puts sessions on your calendar, <a href="#first-5k">choose First 5K in RunToMax</a>. All weeks of that plan are free.</p>
 
           <h2>How do I set run and walk intervals on Apple Watch?</h2>
-          <p>In <a href="https://support.apple.com/guide/watch/create-a-custom-workout-apd66fcd5c5c/watchos">Workout on your watch</a>, scroll to <strong>Outdoor Run</strong> and tap <strong>Goals → Custom → +</strong>. Set a five-minute warmup. Tap <strong>Add</strong> to enter a one-minute run as <strong>Work</strong> and a 90-second walk as <strong>Recovery</strong>. Select both steps for seven repeats, add the final run and the five-minute cooldown, then tap <strong>Create Workout</strong>.</p>
-          <p>For this many repeats, it’s easier to use the bigger screen. If your watch runs watchOS 26 or later, you can <a href="https://support.apple.com/guide/iphone/customize-a-workout-iphbcd56be45/27/ios/27">build the workout in Fitness on iPhone</a> and it syncs to your watch.</p>
+          <p>Start with the times you want to use. Check where the last walk goes before you save. If you’ve already put it inside the repeat, adding the same walk as a cooldown gives you two walks back to back.</p>
           <ol className="mb-6 list-decimal space-y-3 pl-6">
-            <li>Open <strong>Fitness → Workout</strong>. Find <strong>Outdoor Run</strong>, then tap <strong>Goals → Custom → +</strong>.</li>
-            <li>Set <strong>Warmup</strong> to 5 minutes. Tap <strong>Add Step → Work → Time</strong> and enter 1:00. Add a <strong>Recovery</strong> step of 1:30.</li>
-            <li>Use <strong>Add Repeat</strong> to group those two steps for 7 rounds. Outside that group, add one last 1:00 <strong>Work</strong> step. Set <strong>Cooldown</strong> to 5 minutes.</li>
-            <li>Name it <strong>Week 1</strong> and tap <strong>Done</strong>. On the watch, start that saved workout from <strong>Outdoor Run → Goals → Custom</strong>.</li>
+            <li>Open <a href="https://support.apple.com/guide/watch/create-a-custom-workout-apd66fcd5c5c/watchos">Workout on your watch</a>. Find <strong>Outdoor Run</strong> and tap <strong>Goals → Custom → +</strong>.</li>
+            <li>Choose your warmup. Tap <strong>Add</strong> and use <strong>Work</strong> for the run and <strong>Recovery</strong> for the walk. Choose a time for each.</li>
+            <li>Add the remaining intervals for your session. Check the last step and the cooldown, then tap <strong>Create Workout</strong>.</li>
           </ol>
-          <p><strong>Missed the switch?</strong> Turn the Digital Crown to <strong>Up Next</strong>. You’ll see how much time is left and what follows. When Recovery starts, keep the workout running while you walk. Pausing freezes the countdown too.</p>
-          <p>The NHS plan uses that same workout three times in week one, with a rest day between runs. Save it once and use it again. In week two, the running stretches grow to 90 seconds and the walks to two minutes. The linked schedule gives you the new repeat count each week.</p>
+          <p>Prefer a bigger screen? With watchOS 26 or later you can <a href="https://support.apple.com/guide/iphone/customize-a-workout-iphbcd56be45/27/ios/27">build the workout in Fitness on iPhone</a>. Open <strong>Fitness → Workout → Outdoor Run → Goals → Custom → +</strong>. Use <strong>Add Step</strong> for the run and walk, then <strong>Add Repeat</strong>. Name the session and tap <strong>Done</strong>.</p>
+          <h2>Do I pause the watch when I walk?</h2>
+          <p>Leave it running during a planned walk. Pausing stops the countdown too. If you miss the tap on your wrist, turn the Digital Crown to <strong>Up Next</strong> to check how much time is left and what comes next.</p>
+          <p>The timer is a reminder. You can walk sooner or end the session early. If running hurts, stop. See <a href="https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/">the NHS guidance on running injuries</a> for when to get help.</p>
 
           <h2 id="first-5k" className="scroll-mt-6">Can I get a free 5K training plan without building each workout?</h2>
-          <p>Yes. RunToMax has its own beginner plan for adults. Your first session might be an easy run measured in kilometres or miles. The timed workout above is a separate option.</p>
+          <p>Yes. RunToMax has its own beginner plan for adults. Check the first session before heading out. It may use distance in kilometres or miles, even if you usually run by time.</p>
           <ol className="mb-6 list-decimal space-y-3 pl-6">
             <li>During setup on your iPhone, look for <strong>What are you training for?</strong> Choose <strong>First 5K</strong>, the row marked <strong>Start from zero</strong>.</li>
             <li>Finish setting up your week. Check that the plan offers all weeks free, then tap <strong>Start my plan</strong>.</li>
@@ -83,8 +56,9 @@ export default function FirstFiveKGuide() {
           <p>Yes. Check that the right session is on your watch before you go. If you’re taking headphones, <Link href={guides.withoutPhone.path}>check that your music plays from the watch</Link> too. Record the run in whichever app has your workout. You only need to start it once.</p>
 
           <h2>What if I run for 30 minutes and still haven’t covered 5K?</h2>
-          <p>The NHS plan builds up to 30 minutes of running. At 7 minutes per kilometre, that’s about 4.3 km. At the same pace, 5K takes 35 minutes. You can finish the session as planned and count it as a full run. The distance can come later.</p>
+          <p>At 7 minutes per kilometre, 30 minutes comes to about 4.3 km. A full 5K at that pace takes 35 minutes. If you set out for half an hour, you’ve done what you planned. You don’t need to add the extra distance today.</p>
           <p>Wondering how long 5K would take at your usual pace? Choose <strong>Pace per km</strong> or <strong>Pace per mile</strong> in the <Link href={guides.paceCalculator.path}>running pace calculator</Link>.</p>
+          <p>Already covering the distance? Here’s how to decide <Link href={guides.firstTenK.path}>whether to aim for a faster 5K or your first 10K</Link>.</p>
         </div>
         <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-5 inline-block rounded-full bg-[#1FE26C] px-6 py-3 text-center font-semibold text-black">Get the free First 5K plan</a>
         <p className="mt-3 text-sm text-zinc-400">For runners aged 18 and over. No subscription needed for First 5K.</p>

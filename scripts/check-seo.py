@@ -83,17 +83,16 @@ for url in urls:
             version = '1.4'
         if path in ('/guides/apple-watch-vo2-max-accuracy/', '/fr/guides/fiabilite-vo2-max-apple-watch/'):
             version = '1.4.1'
-        if path == '/guides/apple-watch-heart-rate-zones/':
-            version = '1.4.2'
         if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
             version = '1.4.4'
         if path == '/guides/apple-watch-treadmill-distance/':
             version = '1.4.6'
         if path == '/guides/apple-watch-zone-2-alert/':
             version = '1.4.8'
-        if path in ('/guides/apple-watch-5k-training-plan/', '/guides/run-apple-watch-without-iphone/'):
+        if path == '/guides/run-apple-watch-without-iphone/':
             version = '1.5.0'
-        if path == '/guides/running-pace-calculator/':
+        if path in ('/guides/running-pace-calculator/', '/guides/apple-watch-5k-training-plan/',
+                    '/guides/apple-watch-heart-rate-zones/', '/guides/5k-to-10k/'):
             version = '1.5.1'
         if path == '/guides/apple-watch-half-marathon-distance/':
             version = '1.4.7'
@@ -147,6 +146,25 @@ for path in guide_paths | GUIDE_HUBS:
     for agent in ('robots', 'googlebot'):
         check('noindex' not in pages[path].meta.get(agent, '').lower(), f'{path}: noindex for {agent}')
 check('No free tier' not in llms,'Stale llms facts')
+# Guard against an older draft reintroducing the retired schedule or obsolete links.
+for path in guide_paths:
+    for link in pages[path].links:
+        href = link.get('href', '')
+        target = urlparse(href)
+        if target.hostname in {'www.nhs.uk', 'nhs.uk'} and target.path.startswith('/better-health/'):
+            check(target.path == '/better-health/', f'{path}: review Better Health linking terms')
+        check(href not in {
+            'https://discussions.apple.com/thread/256150386',
+            'https://worldathletics.org/disciplines/road-races/half-marathon',
+        }, f'{path}: obsolete source {href}')
+    copy = ' '.join(pages[path].text)
+    check('Watch → Watch Screens' not in copy and 'Vous → Apple Watch → Écrans de la montre' not in copy,
+          f'{path}: obsolete watch editor path')
+five_k = ' '.join(pages['/guides/apple-watch-5k-training-plan/'].text)
+check('28:30 total' not in five_k and '27:30' not in five_k, 'Retired 5K workout found')
+half = ' '.join(pages['/plans/beginner-half-marathon-12-weeks/'].text)
+check('Week 1 in full' not in half and 'A missed week is fine' not in half, 'Retired half marathon schedule found')
+check('sample four-day schedule' not in llms, 'llms.txt still advertises the retired plan')
 # The interval guide documents the Workouts row on the You tab.
 check('You → Workouts' in (root/'guides/interval-workouts-apple-watch/index.html').read_text(),'Wrong public interval navigation')
 if errors:

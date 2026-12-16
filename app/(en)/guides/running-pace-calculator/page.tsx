@@ -39,6 +39,7 @@ export default function RunningPaceGuide() {
           <p><strong>Run each kilometre in 6:00, or each mile in about 9:39.</strong> At the 3 km sign, look for 18:00 on your watch. If it reads 18:20, you have 11:40 left for the last two kilometres. That works out to 5:50 each.</p>
           <p>If you’re using miles, there’s a little trap. You’ll pass the third mile marker at 28:58. You still have about 172 metres to run. That’s why the last row of the mile table is so short.</p>
           <p>Still working up to the distance? Here’s <Link href={guides.firstFiveK.path}>how to train for your first 5K with walk breaks</Link>.</p>
+          <p>Already running 5K? Before you double your finish time, see <Link href={guides.firstTenK.path}>what your 5K splits can tell you about moving up to 10K</Link>.</p>
 
           <h2>What speed should I set on the treadmill?</h2>
           <p>For the same 5K, <strong>10 km/h</strong> gets you there in exactly 30 minutes at a constant speed. If your treadmill goes up in tenths of a mile per hour, 6.2 mph gets you there in about 30:04. Those four seconds come from rounding the speed.</p>
@@ -47,7 +48,7 @@ export default function RunningPaceGuide() {
 
           <h2 id="watch" className="scroll-mt-6">How do I follow that pace on Apple Watch?</h2>
           <p>For a single finish goal, open Workout on your watch and go to <strong>Outdoor Run → Goals → Pacer</strong>. Tap the plus button and enter your distance and time. <a href="https://support.apple.com/en-ie/guide/watch/apdf2260a232/27/watchos/27">Apple’s Pacer</a> shows how far ahead or behind you are.</p>
-          <p>In RunToMax, you can follow the current mile or kilometre for free. On iPhone, open <strong>Watch → Watch Screens</strong>, choose your outdoor screen and put <strong>Lap Pace</strong> alongside time and distance. Check that your automatic lap distance matches the table. Lap Pace starts over with each lap. At a course marker, compare the time since you started with the elapsed column.</p>
+          <p>In RunToMax, you can follow the current mile or kilometre for free. On iPhone, open <strong>You → Apple Watch → Edit run screens</strong>, choose your outdoor screen and put <strong>Lap Pace</strong> alongside time and distance. Check that your automatic lap distance matches the table. Lap Pace starts over with each lap. At a course marker, compare the time since you started with the elapsed column.</p>
           <p>For a run with two different speeds, <Link href={guides.intervals.path}>build a workout in RunToMax</Link>. With Pro, open each block, turn on <strong>Target pace</strong> under <strong>Work pace</strong> and enter the pace for that part of the run. For the treadmill example, enter 7:30/km in the first block and 6:00/km in the second.</p>
         </div>
         <a id="app-store-pace-watch" href={GUIDE_STORE_URL} className="inline-flex items-center gap-2 rounded-full bg-[#1FE26C] px-6 py-3 font-semibold text-black hover:bg-green-300">Track your pace with RunToMax <ArrowUpRight aria-hidden="true" size={18} /></a>
