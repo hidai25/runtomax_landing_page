@@ -30,7 +30,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Is RunToMax free?",
-    a: "Yes. Run recording and imports of new Garmin runs are free. The first week of every training plan is also free, without starting a trial or subscription. Continuing the plan after week one requires Pro. Local recording has no time limit and needs no account. On Apple Watch, free recording includes outdoor and treadmill runs, one screen with five fields you choose, and chest-strap heart rate. Your run summary, history, Apple Health sync, FIT/GPX export and 3D route replay are free too.",
+    a: "Yes. Run recording and imports of new Garmin runs are free. The first week of every training plan is also free, without starting a trial or subscription. Continuing most plans after week one requires Pro; a first-5K plan made at setup and back-to-running plans stay free. Local recording has no time limit and needs no account. On Apple Watch, free recording includes outdoor and treadmill runs, one screen with five fields you choose, and chest-strap heart rate. Your run summary, history, Apple Health sync, FIT/GPX export and 3D route replay are free too.",
   },
   {
     q: "Can I try RunToMax Pro?",
@@ -43,7 +43,7 @@ const items: FaqItem[] = [
   {
     id: "garmin-connect",
     q: "Can I use RunToMax with my Garmin watch?",
-    a: "Yes. Importing new runs from a compatible Garmin is free. Sign in to RunToMax on your iPhone, link Garmin Connect and turn on Import Garmin runs. Runs recorded from the day you connect arrive after your watch syncs and can include route, laps and heart rate. Sending your own workouts to your Garmin Connect calendar is free; a plan's sessions after its first week need Pro. Your compatible watch receives them on its next sync. If you use Apple Health instead, RunToMax can read the distance, duration and available heart rate for runs Garmin shares there.",
+    a: "Yes. Importing new runs from a compatible Garmin is free. Sign in to RunToMax on your iPhone, link Garmin Connect and turn on Import Garmin runs. Runs recorded from the day you connect arrive after your watch syncs and can include route, laps and heart rate. Sending your own workouts to your Garmin Connect calendar is free; for most plans, sessions after the first week need Pro. Your compatible watch receives them on its next sync. If you use Apple Health instead, RunToMax can read the distance, duration and available heart rate for runs Garmin shares there.",
   },
   {
     q: "What about COROS, Polar or Suunto?",

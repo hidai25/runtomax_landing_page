@@ -51,7 +51,7 @@ export default function GarminFeaturePageFr() {
         calendrier d’entraînement, sans avoir à ressaisir chaque répétition.
       </p>
       <p>
-        L’envoi de vos propres séances est gratuit, tout comme celui des séances de la première semaine d’un plan. La suite du plan demande RunToMax Pro. Le guide{" "}
+        L’envoi de vos propres séances est gratuit, tout comme celui des séances de la première semaine d’un plan. La suite de la plupart des plans demande RunToMax Pro. Le guide{" "}
         <a href="/fr/guides/fractionne-garmin-connect-iphone/">Envoyer une séance de fractionné vers Garmin Connect</a> décrit chaque étape,
         y compris ce qu’il faut vérifier sur la montre avant de partir.
       </p>
@@ -83,7 +83,7 @@ export default function GarminFeaturePageFr() {
       <h2>Gratuit ou Pro ?</h2>
       <ul>
         <li><strong>Gratuit :</strong> l’import de vos nouvelles sorties, votre historique dans l’app, l’envoi de vos propres séances vers Garmin Connect et la première semaine de chaque plan.</li>
-        <li><strong>Pro :</strong> la suite du plan après sa première semaine, envoi de ses séances vers Garmin Connect compris, et le coaching.</li>
+        <li><strong>Pro :</strong> la suite de la plupart des plans après leur première semaine, envoi de leurs séances vers Garmin Connect compris, et le coaching.</li>
       </ul>
       <p>
         Les tarifs et les conditions de l’essai sont dans la <a href="/fr/faq/#garmin-connect">FAQ</a>.

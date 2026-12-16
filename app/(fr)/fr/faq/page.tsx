@@ -30,7 +30,7 @@ const items: FaqItem[] = [
   },
   {
     q: "RunToMax est-il gratuit ?",
-    a: "Oui. Enregistrer vos sorties, importer vos nouvelles courses depuis Garmin Connect et suivre la première semaine de chaque plan sont gratuits. La semaine offerte ne déclenche aucun abonnement. Envoyer vos propres séances vers Garmin Connect est gratuit ; la suite d’un plan après sa première semaine demande RunToMax Pro.",
+    a: "Oui. Enregistrer vos sorties, importer vos nouvelles courses depuis Garmin Connect et suivre la première semaine de chaque plan sont gratuits. La semaine offerte ne déclenche aucun abonnement. Envoyer vos propres séances vers Garmin Connect est gratuit ; la suite de la plupart des plans après leur première semaine demande RunToMax Pro ; un plan premier 5 km créé au départ et les plans de reprise restent gratuits.",
   },
   {
     q: "Puis-je essayer RunToMax Pro ?",
@@ -43,7 +43,7 @@ const items: FaqItem[] = [
   {
     id: "garmin-connect",
     q: "Puis-je utiliser RunToMax avec ma montre Garmin ?",
-    a: "Oui. Sur iPhone, ouvrez Garmin Connect dans les réglages de RunToMax, utilisez « Se connecter avec Apple », puis autorisez la connexion à Garmin. Activez l’import des courses pour retrouver gratuitement vos nouvelles sorties après synchronisation. Dans l’autre sens, vous pouvez envoyer une séance au calendrier Garmin Connect, puis synchroniser une montre compatible : vos propres séances gratuitement, celles d’un plan après sa première semaine avec Pro.",
+    a: "Oui. Sur iPhone, ouvrez Garmin Connect dans les réglages de RunToMax, utilisez « Se connecter avec Apple », puis autorisez la connexion à Garmin. Activez l’import des courses pour retrouver gratuitement vos nouvelles sorties après synchronisation. Dans l’autre sens, vous pouvez envoyer une séance au calendrier Garmin Connect, puis synchroniser une montre compatible : vos propres séances gratuitement, celles de la plupart des plans après leur première semaine avec Pro.",
   },
   {
     q: "Et avec une montre COROS, Polar ou Suunto ?",
