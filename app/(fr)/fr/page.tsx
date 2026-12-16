@@ -62,7 +62,7 @@ export default function FrenchHome() {
         <li>Un iPhone sous iOS 17 ou plus récent. Pour enregistrer avec RunToMax sur Apple Watch, il faut watchOS 10 ou plus récent (Series 4 et suivantes, SE, Ultra).</li>
         <li>Sans montre : l’enregistrement avec l’iPhone seul demande iOS 26 ou ultérieur.</li>
         <li>Avec une Garmin : RunToMax 1.4, un compte Garmin Connect et une montre compatible. Seules les nouvelles sorties sont importées, pas l’historique.</li>
-        <li>Réservé aux coureurs de 18 ans et plus. Application disponible en français et en anglais.</li>
+        <li>Réservé aux coureurs de 18 ans et plus. Application disponible en français, en anglais et en espagnol.</li>
       </ul>
 
       <h2>Prix</h2>

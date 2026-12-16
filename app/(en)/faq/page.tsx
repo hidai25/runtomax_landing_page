@@ -55,7 +55,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Which languages does it support?",
-    a: "English and French, on both the iPhone and the Watch.",
+    a: "English, French and Spanish, on both the iPhone and the Watch.",
   },
   {
     q: "Why is it 18+?",

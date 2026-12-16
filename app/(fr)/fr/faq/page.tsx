@@ -7,7 +7,7 @@ import { alternatesFor } from "@/app/_lib/site";
 export const metadata: Metadata = pageMetadata("/fr/faq/", {
   title: "FAQ — faut-il une Apple Watch, et les autres questions avant d’acheter",
   description:
-    "Des réponses nettes avant de télécharger RunToMax : Apple Watch obligatoire, courir sans téléphone, ce qui est gratuit, l’essai Pro, ce que comprend Pro, Garmin, Strava, langues et âge.",
+    "Des réponses nettes avant de télécharger RunToMax : faut-il une Apple Watch, courir sans téléphone, ce qui est gratuit, l’essai Pro, ce que comprend Pro, Garmin, Strava, langues et âge.",
   alternates: alternatesFor("/faq/", "fr"),
 });
 
@@ -55,7 +55,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Quelles langues sont prises en charge ?",
-    a: "Le français et l’anglais, sur l’iPhone comme sur la montre.",
+    a: "Le français, l’anglais et l’espagnol, sur l’iPhone comme sur la montre.",
   },
   {
     q: "Pourquoi 18 ans et plus ?",
