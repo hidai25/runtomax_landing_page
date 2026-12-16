@@ -37,6 +37,7 @@ export default function RunningPaceGuide() {
         <p>A short window reacts sooner; a longer average changes more slowly. Both your changes of speed and the recorded distance affect the result. A believable average at the finish does not prove every live reading was accurate.</p>
         <p>Your pace depends on both how often you take a step and how much ground each step covers. If your pace changes on a hill, <Link href={guides.runningCadence.path}>see your running cadence on Apple Watch</Link> to check whether your step rate changed too.</p>
         <p>One runner describes exactly that frustration: <a href="https://www.reddit.com/r/AppleWatchFitness/comments/1rol02b/pace_all_over_the_place/">jumping live pace, but a plausible final average</a>. It is an individual report, not a diagnosis of their Watch or evidence that every model behaves that way.</p>
+        {guides.runningPauses.published && <p>If you stop at crossings, see <Link href={guides.runningPauses.path}>how pauses change average and elapsed pace</Link>.</p>}
         <h2>Choose a field for the question you have</h2>
       </div>
       <dl className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -48,7 +49,7 @@ export default function RunningPaceGuide() {
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
         <h2>Set it up in RunToMax</h2>
         <ol className="list-decimal space-y-4 pl-5">
-          <li>On your iPhone, open <strong>Watch → Watch Screens</strong>.</li>
+          <li>In RunToMax 1.5.1 on iPhone, open <strong>You → Apple Watch → Edit run screens</strong>.</li>
           <li>Select the run type you want to edit, such as <strong>Outdoor</strong>. Each run type has its own screens.</li>
           <li>Tap a field in the Watch preview, then choose <strong>Lap Pace</strong> or <strong>Smoothed Pace</strong> from the field menu. Keep distance and time alongside it for context.</li>
           <li>Changes save automatically. Open RunToMax on your Watch to sync, and check the screen before leaving.</li>
@@ -60,7 +61,7 @@ export default function RunningPaceGuide() {
         <p>Start with one pace field rather than four competing readings. Runners in <a href="https://www.reddit.com/r/AppleWatchFitness/comments/1xf4jvf/do_you_actually_look_at_your_watch_during_runs_or/">this discussion</a> describe different preferences, including occasional checks and audio prompts. There is no single screen everyone needs.</p>
         <p>If you use Apple’s Workout app, it also offers <a href="https://support.apple.com/en-gb/guide/watch/apd73a43493f/watchos">customizable metrics and Split and Segment views</a>. You do not need RunToMax just to change which running numbers you see.</p>
         <p>If the recorded distance itself looks wrong, changing the display is not a fix. Check Apple’s <a href="https://support.apple.com/en-us/105048">Watch calibration guidance</a>, or our separate guide to <Link href="/guides/apple-watch-treadmill-distance/">treadmill distance differences</Link>. Calibration is not a guarantee of accurate live pace in every situation.</p>
-        <p className="text-sm text-zinc-400">RunToMax instructions checked against the App Store 1.3.5 release source on November 4, 2026. This is not a new device test.</p>
+        <p className="text-sm text-zinc-400">Pace fields checked against RunToMax 1.3.5. Editor path checked in the 1.5.1 release source.</p>
         <p><Link href="/features/apple-watch/">Explore RunToMax on Apple Watch</Link> · <Link href="/support/">Setup help</Link></p>
       </div>
       <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Set up your running screen</a>
