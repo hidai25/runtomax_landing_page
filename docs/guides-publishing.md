@@ -12,6 +12,14 @@ Before publishing:
 
 Create at most one well-checked article per day; a day with no publishable guide is preferable to an inaccurate or duplicate article. Review Search Console and App Store campaign aggregates over time. Search Console impressions are not website visits; website clicks to the App Store are not downloads, and App Store campaign metrics can be delayed or withheld below privacy thresholds.
 
+## Rights and training review
+
+- Start from a runner’s question. Keep evidence in the research note and answer in your own words. Never present a paraphrase as a testimonial.
+- Teach the runner to use their own workout. Use original arithmetic or clearly labelled fictional examples. Avoid reproducing someone else’s schedule, table, illustration or distinctive sequence. Check commercial use and linking terms separately. A citation alone does not document permission.
+- Keep general guides educational. Before offering a fixed schedule to follow, obtain qualified coaching review of baseline, intensity, rest, changes in workload, missed sessions and race week. Show limitations before any prescription. Do not promise readiness, a finish time or injury prevention.
+- Record the source, permitted use and release behind each asset. Keep personal routes, names and real health records out of public samples. Use approved frames for device artwork. Use brand names only as needed and check applicable partner terms before promotional use.
+- Review related translations, cross links, metadata, previews and llms.txt together. Keep draft articles out of production until their verification and individual owner approval are complete.
+
 ## Weekly guide measurement
 
 Use the same completed Monday through Sunday in all three tools. Record the first production date of site-wide tagging so partial weeks and the earlier treadmill-only events stay identifiable.

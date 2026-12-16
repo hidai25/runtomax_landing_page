@@ -343,7 +343,6 @@ export default function RunToMaxLanding() {
         </div>
         <div className="mx-auto mt-6 flex max-w-7xl flex-col items-center gap-2 px-6 text-center md:flex-row md:justify-between md:text-left">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-700">© 2026 RunToMax · All splits sacred.</p>
-          <p className="max-w-2xl text-[10px] leading-relaxed text-zinc-700">Apple, the Apple logo, Apple Watch and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
         </div>
       </footer>
     </main>
