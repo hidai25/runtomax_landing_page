@@ -37,8 +37,8 @@ export default function HalfMarathonPaceGuide() {
         <h2>Which time should I read on my watch?</h2>
         <p>Start your timer as you cross the start line. At an official marker, compare your total elapsed time with that row in the chart. If your watch beeps for mile 10 before the sign, read your time again as you pass the sign. Here’s <Link href="/guides/apple-watch-half-marathon-distance/">why your watch can reach 13.1 miles before the finish</Link>. Include stops at aid stations. Between markers, lap pace can help you see how the current mile or kilometre is going. <Link href="/guides/apple-watch-running-pace/">Choose a pace field in RunToMax.</Link></p>
         <h2>Why aim for 1:59:30?</h2>
-        <p>It gives you 30 seconds inside two hours. The chart calculates each checkpoint from the full 21.0975 km course and rounds only the displayed time. The distance left after mile 13 or kilometre 21 still counts. Choose 2:00:00 in the chart to see the exact two-hour schedule. <a href="https://worldathletics.org/disciplines/road-races/half-marathon">World Athletics half marathon distance.</a></p>
-        <p>Still building up to race distance? Our <Link href="/plans/beginner-half-marathon-12-weeks/">12-week beginner half marathon plan</Link> shows an example week by week for a runner focused on finishing.</p>
+        <p>It gives you 30 seconds inside two hours. The chart calculates each checkpoint from the full 21.0975 km course and rounds only the displayed time. The distance left after mile 13 or kilometre 21 still counts. Choose 2:00:00 in the chart to see the exact two-hour schedule. <a href="https://www.worldathletics.org/en/disciplines/road-running/half-marathon">World Athletics half marathon distance.</a></p>
+        <p>Choosing a first race? <Link href="/plans/beginner-half-marathon-12-weeks/">Compare a 12 week half marathon plan with your recent running</Link> before you commit.</p>
       </div>
       <a id="app-store-bottom" href={GUIDE_STORE_URL} className="mt-10 inline-block rounded-full bg-[#1FE26C] px-7 py-3 font-semibold text-black">Get RunToMax for race training</a>
     </article>
