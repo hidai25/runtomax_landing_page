@@ -5,7 +5,7 @@ import { alternatesFor, pageMetadata } from "@/app/_lib/site";
 export const metadata: Metadata = pageMetadata("/fr/fonctionnalites/garmin/", {
   title: "RunToMax avec une montre Garmin",
   description:
-    "Gardez votre Garmin : RunToMax importe gratuitement vos nouvelles sorties depuis Garmin Connect et, avec Pro, envoie vos séances au calendrier de la montre.",
+    "Gardez votre Garmin : RunToMax importe gratuitement vos nouvelles sorties depuis Garmin Connect et envoie vos séances au calendrier de la montre.",
   alternates: alternatesFor("/features/garmin/", "fr"),
 });
 
@@ -44,14 +44,14 @@ export default function GarminFeaturePageFr() {
         <li>L’import est gratuit et ne déclenche aucun abonnement.</li>
       </ul>
 
-      <h2>Envoyer vos séances à la montre, avec Pro</h2>
+      <h2>Envoyer vos séances à la montre</h2>
       <p>
         Ouvrez une séance de course dans votre plan ou dans la bibliothèque, vérifiez les répétitions, les récupérations et la cible, puis touchez
         <strong> Envoyer vers Garmin</strong>. La séance rejoint le calendrier Garmin Connect. Synchronisez la montre : vous la retrouvez dans son
         calendrier d’entraînement, sans avoir à ressaisir chaque répétition.
       </p>
       <p>
-        L’envoi de séances fait partie de RunToMax Pro. Le guide{" "}
+        L’envoi de vos propres séances est gratuit, tout comme celui des séances de la première semaine d’un plan. La suite de la plupart des plans demande RunToMax Pro. Le guide{" "}
         <a href="/fr/guides/fractionne-garmin-connect-iphone/">Envoyer une séance de fractionné vers Garmin Connect</a> décrit chaque étape,
         y compris ce qu’il faut vérifier sur la montre avant de partir.
       </p>
@@ -82,8 +82,8 @@ export default function GarminFeaturePageFr() {
 
       <h2>Gratuit ou Pro ?</h2>
       <ul>
-        <li><strong>Gratuit :</strong> l’import de vos nouvelles sorties, votre historique dans l’app, et la première semaine de chaque plan.</li>
-        <li><strong>Pro :</strong> l’envoi des séances vers Garmin Connect, la suite du plan après sa première semaine et le coaching.</li>
+        <li><strong>Gratuit :</strong> l’import de vos nouvelles sorties, votre historique dans l’app, l’envoi de vos propres séances vers Garmin Connect et la première semaine de chaque plan.</li>
+        <li><strong>Pro :</strong> la suite de la plupart des plans après leur première semaine, envoi de leurs séances vers Garmin Connect compris, et le coaching.</li>
       </ul>
       <p>
         Les tarifs et les conditions de l’essai sont dans la <a href="/fr/faq/#garmin-connect">FAQ</a>.

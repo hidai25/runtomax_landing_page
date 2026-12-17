@@ -174,6 +174,15 @@ The US App Store lookup returned version 1.4.2, released November 23. In the cor
 
 The guide image is a watchOS simulator capture of the 1.4.2 shared Centered 4 layout (`Centered4LayoutShared`) with Heart Rate in the bottom field. A temporary preview supplied example data (132 bpm, Z2 for a runner with a maximum of 200 bpm). It illustrates the RunToMax section.
 
+### Heart rate zones update, December 17, 2026
+
+The [US App Store lookup](https://itunes.apple.com/lookup?id=6767669260&country=us) returned 1.5.2. Checked the iPhone and Apple Watch submission source at `v1.5.2-b76-submission` (`ea53ea6b`). No physical run or App Store binary test was performed.
+
+- `Shared/BasicWatchScreenPreferences.swift`, the watch’s `Subscription/WatchRecordingPolicy.swift` and `Model/UserPreferences.swift` establish the free Centered 5 layout, lap pace and bottom heart rate field. `Views/DesignLayouts.swift` and `Shared/CenteredLayoutShared.swift` connect that field to the five segments and white triangle.
+- The watch’s `Views/SettingsView.swift` and `Views/HeartRateZonesEditor.swift` place HR Zones under Workout. The live gauge uses `displayMaxHR`, which has a display fallback when the profile has no usable age or maximum. This is separate from zone time accounting. No target heart rate is recommended.
+- The illustration reuses the [existing framed homepage asset](https://github.com/hidai25/runtomax_landing_page/pull/53), `watch-ultra4-metrics-en.webp`. It shows example data with a customized field order, average pace and the marker on the fourth segment. It is not a fresh capture of the default layout.
+- Checked [Apple’s running views](https://support.apple.com/guide/watch/run-with-apple-watch-apd73a43493f/watchos) and [Apple’s zone settings and Fitness chart](https://support.apple.com/guide/watch/view-heart-rate-zones-apd897dccddf/watchos). See the [editorial research note](guide-research/2026-11-25-heart-rate-zones.md).
+
 ## Running shoe mileage guide, November 27, 2026
 
 The [US App Store listing](https://apps.apple.com/us/app/id6767669260) reports 1.4.3. Both bundles in the November 25 archive report 1.4.3 (67). In the build-67 source at `e78cb326`, the iPhone shoe library supports starting mileage in the runner’s chosen units. The watch picker needs an enabled configuration and an active pair. The saved workout’s shoe row opens the assignment sheet. The shoe store, watch picker and selection tests match those used for the earlier simulator check. See the [research and test record](guide-research/2026-11-12-shoe-mileage.md).

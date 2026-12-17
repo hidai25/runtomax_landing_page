@@ -59,10 +59,10 @@ export const guides = {
   },
   heartRateZones: {
     path: "/guides/apple-watch-heart-rate-zones/",
-    title: "How to see heart rate zones on Apple Watch during and after a run",
-    description: "Find your live heart rate zone in Apple’s Workout app, add the missing view, and see minutes per zone after your run in Fitness on iPhone.",
-    release: "1.5.1", devices: "iPhone and Apple Watch",
-    published: "2026-11-25", updated: "2026-12-15",
+    title: "How to see heart rate zones on Apple Watch",
+    description: "Seeing only bpm during a workout? Turn the Digital Crown to find your zone, add the missing view and check time in Zone 2 in Fitness on iPhone.",
+    release: "1.5.2", devices: "iPhone and Apple Watch",
+    published: "2026-11-25", updated: "2026-12-17",
   },
   vo2Accuracy: {
     path: "/guides/apple-watch-vo2-max-accuracy/",
@@ -81,7 +81,7 @@ export const guides = {
   garminIntervalsEn: {
     path: "/guides/send-interval-workout-garmin-connect/",
     title: "How to send an interval workout to Garmin Connect from your iPhone",
-    description: "Send a RunToMax session to your Garmin Connect calendar and check the repeats on your watch before you run. Sending requires RunToMax Pro.",
+    description: "Send a RunToMax session to your Garmin Connect calendar and check the repeats on your watch before you run. Sending your own workouts is free.",
     release: "1.4", devices: "iPhone and Garmin Connect",
     published: "2026-11-21", updated: "2026-12-15",
   },
@@ -123,7 +123,7 @@ export const guides = {
   garminFractionne: {
     path: "/fr/guides/fractionne-garmin-connect-iphone/",
     title: "Comment envoyer une séance de fractionné vers Garmin Connect depuis son iPhone ?",
-    description: "Retrouvez votre séance RunToMax dans le calendrier Garmin Connect et vérifiez les répétitions sur votre montre avant de courir. L’envoi nécessite Pro.",
+    description: "Retrouvez votre séance RunToMax dans le calendrier Garmin Connect et vérifiez les répétitions sur votre montre avant de courir. L’envoi de vos propres séances est gratuit.",
     devices: "iPhone et Garmin Connect",
     published: "2026-11-19", updated: "2026-12-15",
   },

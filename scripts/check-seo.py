@@ -83,6 +83,8 @@ for url in urls:
             version = '1.4'
         if path in ('/guides/apple-watch-vo2-max-accuracy/', '/fr/guides/fiabilite-vo2-max-apple-watch/'):
             version = '1.4.1'
+        if path == '/guides/apple-watch-heart-rate-zones/':
+            version = '1.5.2'
         if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
             version = '1.4.4'
         if path == '/guides/apple-watch-treadmill-distance/':
@@ -91,8 +93,7 @@ for url in urls:
             version = '1.4.8'
         if path == '/guides/run-apple-watch-without-iphone/':
             version = '1.5.0'
-        if path in ('/guides/running-pace-calculator/', '/guides/apple-watch-5k-training-plan/',
-                    '/guides/apple-watch-heart-rate-zones/'):
+        if path in ('/guides/running-pace-calculator/', '/guides/apple-watch-5k-training-plan/'):
             version = '1.5.1'
         if path == '/guides/apple-watch-half-marathon-distance/':
             version = '1.4.7'
