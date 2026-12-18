@@ -22,7 +22,7 @@ export default function GarminIntervalsGuide() {
         <li><strong>Check the watch before you leave.</strong> Open the Run activity and look for the session in the training calendar. Menus vary by model. Open its details and check, for example, that your six 400 m repeats and their recoveries are there before you start the timer.</li>
       </ol>
       <h2>The session is on the iPhone but not on the watch</h2>
-      <p>Check the date, the Garmin account and the selected watch, then sync again in Garmin Connect. If the session is listed in your workouts, you can also open it and send it to the compatible device. <a href="https://support.garmin.com/en-US/?faq=Oyqt6jUjOF8L1Rnuc9Sms8">See Garmin’s instructions</a>.</p>
+      <p>Check the date, the Garmin account and the selected watch, then sync again in Garmin Connect. Check that your model supports scheduled workouts. Once it finishes syncing, open the training calendar on the watch and check the date there. <a href="https://support.garmin.com/en-US/?faq=wZ52AaLbLG2GC1Lxu2l4k7">Managing workouts in Garmin Connect</a>.</p>
       <h2>Do I need a subscription?</h2>
       <p>Recording, importing your new Garmin runs, sending your own workouts and the first week of every plan are free. The rest of most plans needs Pro. A Pro trial, if you are eligible, becomes a paid subscription that renews automatically unless cancelled. If you would rather enter the session yourself, you can build it directly in Garmin Connect. <a href="/faq/#garmin-connect">Prices and common questions</a>.</p>
       <p><a href="/features/garmin/">RunToMax with a Garmin watch</a> · <a href="/guides/">All guides</a></p>
