@@ -31,6 +31,7 @@ export default function HalfMarathonPaceGuide() {
       <PaceChart />
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
         <p>Have a specific time in mind, down to the second? Choose <strong>Half</strong> in the <Link href={guides.paceCalculator.path}>running pace calculator</Link> and enter your own finish goal.</p>
+        <p>Want to follow that time on your wrist? <Link href={guides.targetPace.path}>Set a target pace on Apple Watch</Link> and try the 2:15 example at halfway.</p>
         <h2>What if I’m ahead or behind at 5 km?</h2>
         <p>A runner who had twice finished around 2:06 asked whether to bank time early for a sub-two finish. They had been losing pace in the last quarter. For that runner, the first checkpoint is a useful way to spot another fast start. At 27:30 for 5 km, you’re already 49 seconds ahead of the 1:59:30 schedule. There’s room to ease back towards goal pace. <a href="https://www.reddit.com/r/UKRunners/comments/1ry8zpt/sub_2hr_hm_pacing_advice/">Read the runner’s pacing question.</a></p>
         <p>If you reach 5 km in 28:49, you’re 30 seconds behind that schedule. You have just over 16 km left. Spread across that distance, the gap is about two seconds per kilometre. On a hilly course, use the next comparable stretch to reassess your effort.</p>

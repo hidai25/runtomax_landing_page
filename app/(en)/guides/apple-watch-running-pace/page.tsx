@@ -37,6 +37,7 @@ export default function RunningPaceGuide() {
         <p>A short window reacts sooner; a longer average changes more slowly. Both your changes of speed and the recorded distance affect the result. A believable average at the finish does not prove every live reading was accurate.</p>
         <p>Your pace depends on both how often you take a step and how much ground each step covers. If your pace changes on a hill, <Link href={guides.runningCadence.path}>see your running cadence on Apple Watch</Link> to check whether your step rate changed too.</p>
         <p>One runner describes exactly that frustration: <a href="https://www.reddit.com/r/AppleWatchFitness/comments/1rol02b/pace_all_over_the_place/">jumping live pace, but a plausible final average</a>. It is an individual report, not a diagnosis of their Watch or evidence that every model behaves that way.</p>
+        <p>If you’re checking whether you’re on time for the finish, <Link href={guides.targetPace.path}>set a goal with Apple Watch Pacer</Link>. It shows how many seconds you’re ahead or behind.</p>
         <h2>Choose a field for the question you have</h2>
       </div>
       <dl className="mt-5 grid gap-4 sm:grid-cols-2">

@@ -16,7 +16,7 @@ export const inputs = {
 export type Mode = keyof typeof inputs;
 export type Marker = "km" | "mile";
 
-function clock(seconds: number, format: "finish" | "pace" | "split" = "split") {
+export function clock(seconds: number, format: "finish" | "pace" | "split" = "split") {
   const total = Math.round(seconds);
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor(total / 60);

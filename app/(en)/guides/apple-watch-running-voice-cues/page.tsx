@@ -38,6 +38,7 @@ export default function AudioCuesGuide() {
         <h2>Which pace am I hearing?</h2>
         <p>Suppose you run 400 m, jog 200 m, then run another 400 m. Together those steps make one kilometre. If they take 5 minutes 30 seconds, the first split is 5:30, an average of 5:30/km across all three steps. That’s why the number can sound slower than your fast reps. The cue leaves your programmed intervals intact.</p>
         <p>With miles selected, the first split comes at one full mile. Warmup and recovery distance count, so a split can arrive halfway through a rep.</p>
+        <p>If you’d like a warning when you drift outside a pace range, <Link href={guides.targetPace.path}>compare pace alerts with Apple Watch Pacer</Link>.</p>
         <h2>If you hear the rep changes but miss the splits</h2>
         <p>Check <strong>Km/mile cues in sessions</strong> first. If everything is silent, connect the headphones you’ll use for the run. In RunToMax on the watch, open <strong>Settings → Voice → Test cue</strong> and tap <strong>Test cue</strong>. Check RunToMax’s Quiet Mode if the test reports that speech is muted. If your headphones are connected to your iPhone, check <strong>Speak cues on iPhone</strong> in the same Voice settings.</p>
         <p><Link href="/guides/interval-workouts-apple-watch/">Build an interval workout</Link> or <Link href="/guides/apple-watch-running-pace/">choose which pace to show on your watch</Link>.</p>
