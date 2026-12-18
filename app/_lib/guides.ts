@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  targetPace: {
+    path: "/guides/apple-watch-target-pace/",
+    title: "How to set a target pace on Apple Watch and know if you’re on track",
+    description: "Set a finish time with Apple Watch Pacer, see what 25 seconds ahead means in a 2:15 half marathon and decide when to use a pace alert.",
+    release: "1.5.2", devices: "iPhone and Apple Watch",
+    published: "2026-12-18", updated: "2026-12-18",
+  },
   paceCalculator: {
     path: "/guides/running-pace-calculator/",
     title: "Running pace calculator for 5K, 10K, half marathon and marathon",
