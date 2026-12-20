@@ -83,7 +83,8 @@ for url in urls:
             version = '1.4'
         if path in ('/guides/apple-watch-vo2-max-accuracy/', '/fr/guides/fiabilite-vo2-max-apple-watch/'):
             version = '1.4.1'
-        if path in ('/guides/apple-watch-heart-rate-zones/', '/guides/apple-watch-target-pace/'):
+        if path in ('/guides/apple-watch-heart-rate-zones/', '/guides/apple-watch-target-pace/',
+                    '/guides/half-marathon-time-predictor/'):
             version = '1.5.2'
         if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
             version = '1.4.4'

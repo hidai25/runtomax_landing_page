@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { guides as guideDefinitions } from "@/app/_lib/guides";
 
-const description = "Learn how to send intervals to Garmin Connect, build Apple Watch workouts, run by watts with Stryd, choose a pace field and record runs with RunToMax.";
+const description = "Estimate your half marathon time, calculate your pace, build Apple Watch workouts and send intervals to Garmin Connect with RunToMax.";
 
 export const metadata: Metadata = pageMetadata("/guides/", {
   title: "Running Guides for Apple Watch and Garmin",
@@ -16,6 +16,14 @@ const waterLock = guideDefinitions.waterLock;
 
 const garminTreadmill = guideDefinitions.garminTreadmill;
 const guides = [
+  {
+    href: guideDefinitions.halfMarathonPredictor.path,
+    category: "Calculator · Race prediction",
+    title: guideDefinitions.halfMarathonPredictor.title,
+    description: guideDefinitions.halfMarathonPredictor.description,
+    date: guideDefinitions.halfMarathonPredictor.published,
+    dateLabel: new Date(`${guideDefinitions.halfMarathonPredictor.published}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  },
   {
     href: guideDefinitions.targetPace.path,
     category: "Apple Watch · Race pacing",

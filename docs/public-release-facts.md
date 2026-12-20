@@ -243,6 +243,15 @@ The [US listing](https://apps.apple.com/us/app/runtomax-running-coach-plan/id676
 
 Runners asked about [avoiding a recurring subscription](https://www.reddit.com/r/BeginnersRunning/comments/1yhr21o/which_c25k_apps_dont_require_a_subscription_are/) and [timing walks between short runs](https://www.reddit.com/r/runninglifestyle/comments/1xxyb71/tracking_runwalk_time/). The 28:30 example comes from the [NHS running schedule](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/) and is separate from the generated plan. Apple documents [Watch workouts and Up Next](https://support.apple.com/guide/watch/create-a-custom-workout-apd66fcd5c5c/watchos) and [Fitness on iPhone, repeats and watchOS requirements](https://support.apple.com/guide/iphone/customize-a-workout-iphbcd56be45/27/ios/27).
 
+## December 20, 2026 · Half marathon time predictor
+
+Apple’s [US lookup](https://itunes.apple.com/lookup?id=6767669260&country=us) returned 1.5.2. Reviewed the iPhone and Watch release source at `v1.5.2-b76-submission` (`ea53ea6b6037549ebd929a3b9cd4313806032d6a`). No physical run, purchase or on-device test was performed.
+
+* `Shared/RacePredictionGate.swift`, `Shared/RacePredictionCatalog.swift`, `runtomax/Model/RacePredictionStore.swift` and `RacePredictionTimeline.swift` cover the 90-day window, one qualifying run of at least 8 km for the half, and the use of outdoor efforts for pace. The threshold determines display eligibility. It is not training advice.
+* `runtomax/Views/Trends/TrendsPredictionHistory.swift` gates history on paid access. `runtomax Watch App/Views/RacePickerView.swift` and `HomeView.swift` show the Race flow. The article refers to Pro history on iPhone. The free browser calculation uses a single result and runs locally, independently of the app.
+* Runners asked about [a first half near two hours](https://www.reddit.com/r/beginnerrunning/comments/1wtb0dt/sub_2hr_for_my_first_half_possible/), [choosing a goal from a prediction](https://www.reddit.com/r/XXRunning/comments/1pq4e5e/first_half_should_aim_for_the_garmin_race/) and [the effect of easy runs](https://www.reddit.com/r/Marathon_Training/comments/1rg2qac/are_my_easy_runs_making_my_marathon_prediction/). The guide uses original examples, no quotations, photos, personal records or training prescriptions.
+* Used [World Athletics](https://www.worldathletics.org/en/disciplines/road-running/half-marathon) for the distance and [Vickers and Vertosick (2016)](https://link.springer.com/article/10.1186/s13102-016-0052-y) for Riegel projections with exponents 1.07 and 1.06. The comparison illustrates sensitivity to one assumption. It does not quantify individual prediction error.
+
 ## December 18, 2026 · Apple Watch target pace
 
 The [US lookup](https://itunes.apple.com/lookup?id=6767669260&country=us) returned 1.5.2. Checked submission tag `v1.5.2-b76-submission` (`ea53ea6b6037549ebd929a3b9cd4313806032d6a`). This was a release source review. No physical run, sync timing, purchase or on-device alert was tested.

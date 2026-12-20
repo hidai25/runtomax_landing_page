@@ -1,6 +1,13 @@
 import { OG_IMAGE, SITE_URL } from "./site";
 
 export const guides = {
+  halfMarathonPredictor: {
+    path: "/guides/half-marathon-time-predictor/",
+    title: "Half marathon time predictor from a 5K or 10K",
+    description: "Enter a recent 5K or 10K race time to estimate your half marathon finish and pace per km and mile. See how close a 54:00 10K comes to a sub-2 half.",
+    release: "1.5.2", devices: "iPhone and Apple Watch",
+    published: "2026-12-20", updated: "2026-12-20",
+  },
   targetPace: {
     path: "/guides/apple-watch-target-pace/",
     title: "How to set a target pace on Apple Watch and know if you’re on track",

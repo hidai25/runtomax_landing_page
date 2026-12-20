@@ -35,6 +35,7 @@ export default function RunningPaceGuide() {
       <div className="mx-auto mt-10 max-w-2xl border-t border-white/15">
         <GuideDetails guide={guide} />
         <div className="legal-prose leading-relaxed text-zinc-300">
+          <p>Still choosing a goal? <Link href={guides.halfMarathonPredictor.path}>Estimate your half marathon time from a recent 5K or 10K</Link>, then use the calculator above for splits.</p>
           <h2>What pace do I need to run 5K in 30 minutes?</h2>
           <p><strong>Run each kilometre in 6:00, or each mile in about 9:39.</strong> At the 3 km sign, look for 18:00 on your watch. If it reads 18:20, you have 11:40 left for the last two kilometres. That works out to 5:50 each.</p>
           <p>If you’re using miles, there’s a little trap. You’ll pass the third mile marker at 28:58. You still have about 172 metres to run. That’s why the last row of the mile table is so short.</p>

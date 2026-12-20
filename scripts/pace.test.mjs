@@ -1,7 +1,7 @@
 // Run with node --test scripts/pace.test.mjs on Node 24+.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseInput, races, readings, splits } from "../app/(en)/guides/running-pace-calculator/pace.ts";
+import { parseInput, predictHalfMarathon, races, readings, splits } from "../app/(en)/guides/running-pace-calculator/pace.ts";
 
 test("a 30 minute 5K converts to both paces and belt speeds", () => {
   const { pace } = parseInput(5, "finish", ["0", "30", "00"]);
@@ -48,4 +48,16 @@ test("bad inputs return a helpful error instead of stale results", () => {
     ["finish", "0:00:00"], ["finish", "1:60:00"], ["km", "5:60"], ["mile", "5:"],
     ["km", "-5:10"], ["mph", ""], ["kph", "0"], ["mph", "1e3"], ["kph", "3.4.5"],
   ]) assert.ok(parseInput(5, mode, value.split(":")).error);
+});
+
+test("half marathon projections keep both slowdown assumptions and round paces separately", () => {
+  for (const [distance, minutes, main, other, perKm, perMile] of [
+    [10, 54, "2:00:02", "1:59:09", "5:41", "9:09"],
+    [5, 25, "1:56:40", "1:55:00", "5:32", "8:54"],
+    [10, 60, "2:13:23", "2:12:23", "6:19", "10:10"],
+    [5, 30, "2:20:00", "2:18:00", "6:38", "10:41"],
+  ]) {
+    const { finish, alternative, km, mile } = predictHalfMarathon(distance, minutes * 60);
+    assert.deepEqual([finish, alternative, km, mile], [main, other, perKm, perMile]);
+  }
 });
