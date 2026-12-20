@@ -46,6 +46,7 @@ export default function TargetPaceGuide() {
       <HalfwayExample />
 
       <div className="legal-prose mt-7 text-base leading-relaxed text-zinc-300">
+        <p>Running your first half and unsure what time to put into Pacer? <Link href={guides.halfMarathonPredictor.path}>See what your latest 10K suggests for a half marathon</Link>.</p>
         <p>For your own goal, use the <Link href={guides.paceCalculator.path}>running pace calculator</Link>. If your watch buzzes for mile 10 before you reach the sign, check your elapsed time at the sign against the <Link href={guides.halfMarathonPace.path}>half marathon split chart</Link>. Here’s <Link href={guides.halfMarathonWatchDistance.path}>why the two distances can disagree</Link>.</p>
 
         <h2>Should I use Pacer or a pace alert?</h2>

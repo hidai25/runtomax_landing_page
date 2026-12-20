@@ -1,7 +1,9 @@
+const halfMarathonKm = 21.0975;
+
 export const races = [
   { name: "5K", km: 5, minutes: 30 },
   { name: "10K", km: 10, minutes: 55 },
-  { name: "Half", km: 21.0975, minutes: 120 },
+  { name: "Half", km: halfMarathonKm, minutes: 120 },
   { name: "Marathon", km: 42.195, minutes: 240 },
 ] as const;
 
@@ -33,6 +35,17 @@ export function readings(km: number, secondsPerKm: number) {
     mile: clock(secondsPerKm * kmPerMile, "pace"),
     kph: (3600 / secondsPerKm).toFixed(2),
     mph: (3600 / (secondsPerKm * kmPerMile)).toFixed(2),
+  };
+}
+
+// Riegel projection. Compare two published assumptions about how pace
+// changes with distance. These are scenarios, not an uncertainty interval.
+export function predictHalfMarathon(km: 5 | 10, seconds: number) {
+  const ratio = halfMarathonKm / km;
+  const finishSeconds = seconds * ratio ** 1.07;
+  return {
+    ...readings(halfMarathonKm, finishSeconds / halfMarathonKm),
+    alternative: clock(seconds * ratio ** 1.06, "finish"),
   };
 }
 

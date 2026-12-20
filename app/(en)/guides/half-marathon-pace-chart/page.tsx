@@ -30,6 +30,7 @@ export default function HalfMarathonPaceGuide() {
       </div>
       <PaceChart />
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
+        <p>Unsure which finish time to pick? Try your last 5K or 10K result in the <Link href={guides.halfMarathonPredictor.path}>half marathon time predictor</Link>.</p>
         <p>Have a specific time in mind, down to the second? Choose <strong>Half</strong> in the <Link href={guides.paceCalculator.path}>running pace calculator</Link> and enter your own finish goal.</p>
         <p>Want to follow that time on your wrist? <Link href={guides.targetPace.path}>Set a target pace on Apple Watch</Link> and try the 2:15 example at halfway.</p>
         <h2>What if I’m ahead or behind at 5 km?</h2>
