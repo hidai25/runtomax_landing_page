@@ -22,9 +22,9 @@ export default function FractionneAppleWatchGuide() {
         <li>Touchez <strong>Envoyer à la montre</strong>. Ouvrez RunToMax sur l’Apple Watch pour la recevoir.</li>
       </ol>
       <h2>Composer son propre fractionné</h2>
-      <p>Si le bouton <strong>+</strong> manque, quittez l’onglet de renforcement et ouvrez <strong>Mes séances</strong>. Vous pouvez créer et modifier vos propres séances gratuitement. L’import à partir de texte demande Pro.</p>
+      <p>Si le bouton <strong>+</strong> manque, quittez l’onglet <strong>Renforcement</strong> et ouvrez <strong>Mes séances</strong>. Vous pouvez créer et modifier vos propres séances gratuitement. L’import à partir de texte demande Pro.</p>
       <ol>
-        <li>Dans <strong>Séances</strong>, touchez <strong>+</strong>, puis <strong>Créer un nouveau</strong>.</li>
+        <li>Dans <strong>Séances</strong>, touchez <strong>+</strong>, puis <strong>Créer une séance</strong>.</li>
         <li>Nommez la séance et choisissez extérieur ou tapis.</li>
         <li>Ajoutez un échauffement si vous en voulez un. Ouvrez <strong>Bloc 1</strong> pour régler le nombre de répétitions, la durée ou la distance de chaque effort, et la récupération.</li>
         <li>Ajoutez un autre bloc au besoin, réglez le retour au calme, puis touchez <strong>Enregistrer</strong>.</li>

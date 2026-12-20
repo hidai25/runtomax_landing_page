@@ -19,8 +19,8 @@ export const guides = {
     path: "/guides/running-pace-calculator/",
     title: "Running pace calculator for 5K, 10K, half marathon and marathon",
     description: "Enter a finish time, pace or treadmill speed. Get minutes per mile and per km, even splits and belt speeds in mph and km/h. See how to use them on Apple Watch.",
-    release: "1.5.1", devices: "iPhone and Apple Watch",
-    published: "2026-12-14", updated: "2026-12-14",
+    release: "1.5.2", devices: "iPhone and Apple Watch",
+    published: "2026-12-14", updated: "2026-12-21",
   },
   firstFiveK: {
     path: "/guides/apple-watch-5k-training-plan/",
@@ -131,8 +131,8 @@ export const guides = {
     path: "/guides/apple-watch-running-cadence/",
     title: "How to see running cadence on Apple Watch",
     description: "Find running cadence in Apple’s Workout app or add it to your RunToMax screen. Understand steps per minute, free field choices and the difference from pace.",
-    release: "1.4",
-    published: "2026-11-20", updated: "2026-11-20",
+    release: "1.5.2",
+    published: "2026-11-20", updated: "2026-12-21",
   },
   garminFractionne: {
     path: "/fr/guides/fractionne-garmin-connect-iphone/",
@@ -164,7 +164,8 @@ export const guides = {
     path: "/guides/apple-watch-running-pace/",
     title: "Apple Watch pace jumping? Choose the right pace field",
     description: "Understand Pace, Lap Pace, Smoothed Pace and Avg Pace, then choose the running fields you want in RunToMax on Apple Watch.",
-    published: "2026-11-04", updated: "2026-12-04",
+    release: "1.5.2",
+    published: "2026-11-04", updated: "2026-12-21",
   },
   withoutPhone: {
     path: "/guides/run-apple-watch-without-iphone/",

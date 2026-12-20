@@ -24,10 +24,10 @@ export default function IntervalGuide() {
       <h1 className="font-bebas text-5xl uppercase leading-none md:text-7xl">{guide.title}</h1>
       <GuideDetails guide={guide} />
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
-        <p>On your iPhone, open <strong>RunToMax → You → Workouts</strong>. Choose <strong>Running</strong> or <strong>My Workouts</strong>. If you’re on the Strength tab, the button to create a running workout won’t appear.</p>
+        <p>On your iPhone, open <strong>RunToMax → You → Workouts</strong>. Choose <strong>Running</strong> or <strong>My workouts</strong>. If you’re on the Strength tab, the button to create a running workout won’t appear.</p>
         <p>{workoutAccess.en} Importing a workout from text and choosing a session from the curated library require Pro.</p>
         <h2>Build your own intervals</h2>
-        <ol><li>In <strong>You → Workouts</strong>, tap <strong>+</strong>, then <strong>Build new</strong>.</li><li>Name your workout and choose outdoor or treadmill.</li><li>Set a warmup if you want one. Open <strong>Block 1</strong> to set repeats, the time or distance for each effort, and recovery.</li><li>Add another block if needed, set a cooldown, then tap <strong>Save</strong>.</li><li>Find your workout under <strong>My Workouts</strong> and tap <strong>Send to Watch</strong>. Open RunToMax on your Watch to receive it, then start the session when you’re ready.</li></ol>
+        <ol><li>In <strong>You → Workouts</strong>, tap <strong>+</strong>, then <strong>Build new</strong>.</li><li>Name your workout and choose outdoor or treadmill.</li><li>Set a warmup if you want one. Open <strong>Block 1</strong> to set repeats, the time or distance for each effort, and recovery.</li><li>Add another block if needed, set a cooldown, then tap <strong>Save</strong>.</li><li>Find your workout under <strong>My workouts</strong> and tap <strong>Send to Watch</strong>. Open RunToMax on your Watch to receive it, then start the session when you’re ready.</li></ol>
         <p>If your session says 4 × 2 minutes, set <strong>Repeats</strong> to 4 and <strong>Work</strong> to 2 minutes. Entering the total of 8 minutes in that field would give you 32 minutes of work. Check the recovery against your own session, too.</p>
         <h2>Choose a workout from the Pro library</h2>
         <p>In <strong>You → Workouts → Running</strong>, open a session, review the steps and tap <strong>Send to Watch</strong>. Open RunToMax on your Apple Watch to receive it.</p>

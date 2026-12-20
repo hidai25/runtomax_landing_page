@@ -97,14 +97,16 @@ for url in urls:
         check(any(n.get('@type')=='BreadcrumbList' for n in nodes),f'{path}: missing breadcrumbs')
         text=' '.join(p.text)
         version, byline = ('1.4', 'Par ') if path.startswith('/fr/') else ('1.3.5', 'By ')
-        if path in ('/guides/apple-watch-running-cadence/', '/guides/apple-watch-run-map-missing/',
+        if path in ('/guides/apple-watch-run-map-missing/',
                     '/guides/send-interval-workout-garmin-connect/'):
             version = '1.4'
         if path in ('/guides/apple-watch-vo2-max-accuracy/', '/fr/guides/fiabilite-vo2-max-apple-watch/'):
             version = '1.4.1'
         if path in ('/guides/apple-watch-heart-rate-zones/', '/guides/apple-watch-target-pace/',
                     '/guides/interval-workouts-apple-watch/', '/fr/guides/fractionne-apple-watch/',
-                    '/guides/stryd-power-apple-watch/', '/guides/half-marathon-time-predictor/'):
+                    '/guides/stryd-power-apple-watch/', '/guides/half-marathon-time-predictor/',
+                    '/guides/apple-watch-running-pace/', '/guides/apple-watch-running-cadence/',
+                    '/guides/running-pace-calculator/'):
             version = '1.5.2'
         if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
             version = '1.4.4'
@@ -114,12 +116,15 @@ for url in urls:
             version = '1.4.8'
         if path in ('/guides/apple-watch-5k-training-plan/', '/guides/run-apple-watch-without-iphone/'):
             version = '1.5.0'
-        if path == '/guides/running-pace-calculator/':
-            version = '1.5.1'
         if path == '/guides/apple-watch-half-marathon-distance/':
             version = '1.4.7'
         if path in ('/guides/apple-watch-running-voice-cues/', '/guides/garmin-treadmill-calibrate-and-save/'):
             version = '1.4.3'
+        if path in ('/guides/apple-watch-running-pace/', '/guides/apple-watch-running-cadence/',
+                    '/guides/running-pace-calculator/', '/guides/stryd-power-apple-watch/'):
+            check('You → Apple Watch → Edit run screens' in text, f'{path}: verify Watch editor label')
+        if path == '/fr/guides/fractionne-apple-watch/':
+            check('Créer une séance' in text and 'Créer un nouveau' not in text, 'Check French builder label')
         check(f"RunToMax {version} ·" in text and byline in text,f'{path}: missing visible attribution/version')
     for a in p.links:
         href=urlparse(a.get('href',''))

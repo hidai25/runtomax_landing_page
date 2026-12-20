@@ -249,7 +249,7 @@ The public US lookup returned 1.5.2. Checked iPhone and Watch release source at 
 
 * `SubscriptionManager.canUseOwnWorkouts` and `IntervalsLibraryView` allow manual workout creation, editing and sending to Apple Watch or a linked, compatible Garmin without Pro. The add button is available under Running and My Workouts. Import from text and curated workouts use separate paid access.
 * `PlanFreeAccess` covers week one, the setup First 5K plan and return plans. Keep these separate from an Apple subscription trial. The English and French copy in `workoutAccess` feeds the homepages, FAQs and interval guides. The English entry also feeds `llms.txt`.
-* `YouTabView` links to Apple Watch settings on iPhone. The Watch Stryd sensor settings distinguish power readings from the choice to record distance with the pod. The values in the Stryd example illustrate data entry only.
+* `YouTabView` links to Apple Watch settings on iPhone. `YourAppleWatchPage` names the row `Edit run screens`, while the destination is titled `Watch screens`. The French catalog translates `Build new` to `Créer une séance`. The Watch Stryd sensor settings distinguish power readings from the choice to record distance with the pod. The values in the Stryd example illustrate data entry only.
 * When the App Store description is next edited, clarify that sending personal workouts is free. Store copy changes are separate from a website deployment.
 
 ## December 20, 2026 · Half marathon time predictor
