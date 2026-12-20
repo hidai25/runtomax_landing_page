@@ -1,4 +1,4 @@
-import { APP_STORE_URL, SITE_URL, pageMetadata } from "@/app/_lib/site";
+import { WEBSITE_STORE_URL, SITE_URL, pageMetadata } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
@@ -178,7 +178,7 @@ const guides = [
     href: "/guides/run-apple-watch-without-iphone/",
     category: "Apple Watch · Getting started",
     title: guideDefinitions.withoutPhone.title,
-    description: "Record a GPS run and listen to downloaded Apple Music or Spotify playlists with your iPhone at home.",
+    description: guideDefinitions.withoutPhone.description,
     date: "2026-11-03",
     dateLabel: "November 3, 2026",
   },
@@ -193,12 +193,30 @@ const guides = [
   {
     href: "/guides/interval-workouts-apple-watch/",
     category: "Apple Watch · Workouts",
-    title: "Create an interval workout in RunToMax",
-    description: "Build intervals on your iPhone and send your session to your Apple Watch.",
+    title: guideDefinitions.intervals.title,
+    description: guideDefinitions.intervals.description,
     date: "2026-10-31",
     dateLabel: "October 31, 2026",
   },
 ];
+
+const tasks = [
+  ["Fix a run", [
+    [guideDefinitions.treadmill.path, "Correct treadmill distance"],
+    [guideDefinitions.missingRunMap.path, "Find a missing route map"],
+    [guideDefinitions.garminTreadmill.path, "Calibrate a Garmin"],
+  ]],
+  ["Choose a pace", [
+    [guideDefinitions.halfMarathonPredictor.path, "Estimate a half marathon time"],
+    [guideDefinitions.paceCalculator.path, "Calculate pace and splits"],
+    [guideDefinitions.halfMarathonPace.path, "Check race day times"],
+  ]],
+  ["Set up your watch", [
+    [guideDefinitions.targetPace.path, "Follow a target pace"],
+    [guideDefinitions.intervals.path, "Create an interval workout"],
+    [guideDefinitions.strydPower.path, "Set a Stryd power target"],
+  ]],
+] as const;
 
 const visibleGuides = guides.filter(guide => guide.date);
 const collection = {
@@ -225,17 +243,27 @@ export default function GuidesPage() {
           <Link href="/" className="font-bebas text-2xl tracking-wide" aria-label="RunToMax home">RUNTO<span className="text-[#1FE26C]">MAX</span></Link>
           <div className="flex items-center gap-5 text-sm font-medium">
             <Link href="/fr/guides/" hrefLang="fr" lang="fr" className="text-zinc-400 transition-colors hover:text-white">Français</Link>
-            <a href={APP_STORE_URL} className="font-semibold text-white transition-colors hover:text-[#1FE26C]">Get the app</a>
+            <a id="app-store-nav" href={WEBSITE_STORE_URL} className="font-semibold text-white transition-colors hover:text-[#1FE26C]">Get the app</a>
           </div>
         </nav>
       </header>
-      <section className="relative overflow-hidden border-b border-white/[0.08] px-6 py-20 sm:py-28">
+      <section className="relative overflow-hidden border-b border-white/[0.08] px-6 py-10 sm:py-16">
         <div className="pointer-events-none absolute -right-16 top-0 h-64 w-64 rounded-full bg-[#1FE26C]/[0.09] blur-[100px]" />
         <div className="relative mx-auto max-w-6xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#1FE26C]">RunToMax guides</p>
           <h1 className="mt-6 max-w-3xl font-bebas text-6xl uppercase leading-[0.92] sm:text-8xl">Running<br /><span className="text-[#1FE26C]">guides</span></h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-zinc-400">{description}</p>
-          <a href="#latest" className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#1FE26C]">Explore the guides <ArrowDownRight className="h-4 w-4" aria-hidden="true" /></a>
+          <nav aria-label="Find a guide by task" className="mt-9 grid gap-6 border-t border-white/10 pt-7 md:grid-cols-3">
+            {tasks.map(([task, links]) => (
+              <div key={task}>
+                <h2 className="mb-2 text-xl font-semibold">{task}</h2>
+                {links.map(([href, label]) => (
+                  <Link key={href} href={href} className="block py-2 text-[#1FE26C] hover:underline">{label} →</Link>
+                ))}
+              </div>
+            ))}
+          </nav>
+          <a href="#latest" className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#1FE26C]">All guides <ArrowDownRight className="h-4 w-4" aria-hidden="true" /></a>
         </div>
       </section>
       <section id="latest" className="mx-auto max-w-6xl px-6 py-20 sm:py-24" aria-labelledby="latest-heading">
@@ -246,7 +274,7 @@ export default function GuidesPage() {
           {visibleGuides.map((guide) => (
             <article key={guide.href} className="group relative flex flex-col rounded-3xl border border-white/[0.09] bg-zinc-950 p-7 transition-colors hover:border-[#1FE26C]/40">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1FE26C]">{guide.category}</p>
-              <h3 className="mt-6 text-2xl font-bold leading-tight tracking-tight"><Link href={guide.href} className="after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1FE26C]">{guide.title}</Link></h3>
+              <h3 className="mt-6 text-2xl font-bold leading-tight tracking-tight"><Link data-guide-card="" href={guide.href} className="after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1FE26C]">{guide.title}</Link></h3>
               <p className="mt-4 flex-1 text-sm leading-relaxed text-zinc-400">{guide.description}</p>
               <div className="mt-8 flex items-center justify-between border-t border-white/[0.07] pt-5 text-xs text-zinc-500">{guide.date ? <time dateTime={guide.date}>{guide.dateLabel}</time> : <span>{guide.dateLabel}</span>}<span className="flex items-center gap-2 font-semibold text-zinc-300 group-hover:text-[#1FE26C]">Read guide <ArrowRight className="h-4 w-4" aria-hidden="true" /></span></div>
             </article>
@@ -254,6 +282,11 @@ export default function GuidesPage() {
         </div>
       </section>
       <footer className="border-t border-white/[0.08] px-6 py-8 text-sm text-zinc-500"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5"><Link href="/" className="font-bebas text-xl text-white">RUNTO<span className="text-[#1FE26C]">MAX</span></Link><div className="flex flex-wrap gap-6"><Link href="/support/" className="hover:text-white">Support</Link><Link href="/privacy/" className="hover:text-white">Privacy</Link><Link href="/terms/" className="hover:text-white">Terms</Link></div></div></footer>
+      <section id="editorial" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16">
+        <h2 className="font-bebas text-4xl">How we check our guides</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-zinc-300">RunToMax publishes these guides to answer runners’ questions. We check product instructions against the release shown on each guide and link to original sources for device settings and calculations. A check of the app code alone does not establish how a device performed on a run.</p>
+        <p className="mt-3 text-zinc-300">Found a different menu or a mistake? <Link className="text-[#1FE26C] underline" href="/support/">Send a correction</Link> with the guide link and app version.</p>
+      </section>
     </main>
   );
 }

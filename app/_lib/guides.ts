@@ -1,4 +1,4 @@
-import { OG_IMAGE, SITE_URL } from "./site";
+import { guideImage, SITE_URL } from "./site";
 
 export const guides = {
   halfMarathonPredictor: {
@@ -19,8 +19,8 @@ export const guides = {
     path: "/guides/running-pace-calculator/",
     title: "Running pace calculator for 5K, 10K, half marathon and marathon",
     description: "Enter a finish time, pace or treadmill speed. Get minutes per mile and per km, even splits and belt speeds in mph and km/h. See how to use them on Apple Watch.",
-    release: "1.5.1", devices: "iPhone and Apple Watch",
-    published: "2026-12-14", updated: "2026-12-14",
+    release: "1.5.2", devices: "iPhone and Apple Watch",
+    published: "2026-12-14", updated: "2026-12-21",
   },
   firstFiveK: {
     path: "/guides/apple-watch-5k-training-plan/",
@@ -48,7 +48,7 @@ export const guides = {
     title: "Half marathon pace chart: mile and kilometre splits for a sub-2 finish",
     description: "See every mile or kilometre split for a 1:59:30 half marathon, or choose a finish goal from 1:30 to 3:00. Check your elapsed time at each course marker.",
     release: "1.4.4", devices: "iPhone and Apple Watch",
-    published: "2026-12-02", updated: "2026-12-02",
+    published: "2026-12-02", updated: "2026-12-21",
   },
   shoeMileage: {
     path: "/guides/track-running-shoe-mileage/",
@@ -69,7 +69,7 @@ export const guides = {
     title: "Garmin treadmill distance wrong? Why “Calibrate & Save” is missing",
     description: "Find the distance your Garmin must record, when to enter the belt reading and how to fix a saved treadmill run. See what happens to your lap paces.",
     release: "1.4.3", devices: "compatible Garmin watches and Garmin Connect",
-    published: "2026-11-26", updated: "2026-11-26",
+    published: "2026-11-26", updated: "2026-12-21",
   },
   heartRateZones: {
     path: "/guides/apple-watch-heart-rate-zones/",
@@ -97,7 +97,7 @@ export const guides = {
     title: "How to send an interval workout to Garmin Connect from your iPhone",
     description: "Send a RunToMax session to your Garmin Connect calendar and check the repeats on your watch before you run. Sending your own workouts is free.",
     release: "1.4", devices: "iPhone and Garmin Connect",
-    published: "2026-11-21", updated: "2026-11-21",
+    published: "2026-11-21", updated: "2026-12-16",
   },
   frWithoutPhone: {
     path: "/fr/guides/courir-apple-watch-sans-iphone/",
@@ -117,29 +117,29 @@ export const guides = {
     path: "/fr/guides/fractionne-apple-watch/",
     title: "Créer une séance de fractionné pour son Apple Watch",
     description: "Composez votre séance de fractionné dans RunToMax sur l’iPhone, envoyez-la à votre Apple Watch et suivez les répétitions au poignet.",
-    release: "1.4", devices: "iPhone et Apple Watch",
-    published: "2026-11-21", updated: "2026-11-21",
+    release: "1.5.2", devices: "iPhone et Apple Watch",
+    published: "2026-11-21", updated: "2026-12-21",
   },
   missingRunMap: {
     path: "/guides/apple-watch-run-map-missing/",
     title: "Apple Watch saved my run. Where is the route map?",
     description: "Find out what to check when Apple Watch saves your distance but the route map is missing in Fitness or RunToMax, even after a phone-free outdoor run.",
     release: "1.4",
-    published: "2026-11-21", updated: "2026-11-21",
+    published: "2026-11-21", updated: "2026-12-21",
   },
   runningCadence: {
     path: "/guides/apple-watch-running-cadence/",
     title: "How to see running cadence on Apple Watch",
     description: "Find running cadence in Apple’s Workout app or add it to your RunToMax screen. Understand steps per minute, free field choices and the difference from pace.",
-    release: "1.4",
-    published: "2026-11-20", updated: "2026-11-20",
+    release: "1.5.2",
+    published: "2026-11-20", updated: "2026-12-21",
   },
   garminFractionne: {
     path: "/fr/guides/fractionne-garmin-connect-iphone/",
     title: "Comment envoyer une séance de fractionné vers Garmin Connect depuis son iPhone ?",
     description: "Retrouvez votre séance RunToMax dans le calendrier Garmin Connect et vérifiez les répétitions sur votre montre avant de courir. L’envoi de vos propres séances est gratuit.",
     devices: "iPhone et Garmin Connect",
-    published: "2026-11-19", updated: "2026-11-19",
+    published: "2026-11-19", updated: "2026-12-16",
   },
   waterLock: {
     path: "/guides/apple-watch-water-lock-running/",
@@ -151,7 +151,8 @@ export const guides = {
     path: "/guides/stryd-power-apple-watch/",
     title: "Run by watts with Stryd and RunToMax on Apple Watch",
     description: "Pair your Stryd pod with RunToMax, set a power target in watts or a percentage of your threshold, and follow the guidance on Apple Watch. Requires RunToMax Pro.",
-    published: "2026-11-10", updated: "2026-11-10",
+    release: "1.5.2",
+    published: "2026-11-10", updated: "2026-12-21",
   },
   ultraActionButton: {
     path: "/guides/apple-watch-ultra-action-button/",
@@ -163,28 +164,29 @@ export const guides = {
     path: "/guides/apple-watch-running-pace/",
     title: "Apple Watch pace jumping? Choose the right pace field",
     description: "Understand Pace, Lap Pace, Smoothed Pace and Avg Pace, then choose the running fields you want in RunToMax on Apple Watch.",
-    published: "2026-11-04", updated: "2026-12-04",
+    release: "1.5.2",
+    published: "2026-11-04", updated: "2026-12-21",
   },
   withoutPhone: {
     path: "/guides/run-apple-watch-without-iphone/",
     title: "Can I run with my Apple Watch without my iPhone?",
-    description: "Leave your iPhone at home. Record a GPS run, download Apple Music or Spotify playlists to your watch, and check your headphones before heading out.",
+    description: "Leave your iPhone at home. See what GPS records, how to play downloaded music and where to find your route map after the run.",
     release: "1.5.0",
-    published: "2026-11-03", updated: "2026-12-12",
+    published: "2026-11-03", updated: "2026-12-21",
   },
   intervals: {
     path: "/guides/interval-workouts-apple-watch/",
-    title: "Create an interval workout in RunToMax",
-    description: "Build running intervals in RunToMax on your iPhone and send your session to your Apple Watch.",
-    release: "1.4",
-    published: "2026-10-31", updated: "2026-11-21",
+    title: "How to create an interval workout for Apple Watch on your iPhone",
+    description: "Set repeats, work and recovery in RunToMax for free. Send the workout to your Apple Watch and check what to do if it stays queued.",
+    release: "1.5.2",
+    published: "2026-10-31", updated: "2026-12-21",
   },
   treadmill: {
     path: "/guides/apple-watch-treadmill-distance/",
     title: "Apple Watch and treadmill distance don’t match?",
     description: "Calibrate your Apple Watch outdoors for better treadmill estimates. See how to save the belt distance to Apple Health after a RunToMax run.",
     release: "1.4.6",
-    published: "2026-11-02", updated: "2026-12-04",
+    published: "2026-11-02", updated: "2026-12-21",
   },
 } as const;
 export type Guide = (typeof guides)[keyof typeof guides];
@@ -220,7 +222,7 @@ export function guideJsonLd(guide: Guide) {
         datePublished: guide.published ?? undefined, dateModified: guide.updated,
         author: { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "RunToMax", url: SITE_URL },
         publisher: { "@id": `${SITE_URL}/#org` },
-        mainEntityOfPage: url, image: OG_IMAGE,
+        mainEntityOfPage: url, image: guideImage(guide.path).url,
       },
       {
         "@type": "BreadcrumbList",

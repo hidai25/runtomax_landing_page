@@ -24,7 +24,7 @@ export default function MissingRunMapGuide() {
       <h1 className="font-bebas text-5xl uppercase leading-none md:text-7xl">{guide.title}</h1>
       <GuideDetails guide={guide} />
       <div className="mt-8 rounded-2xl border border-[#1FE26C]/25 bg-[#1FE26C]/[0.07] p-6">
-        <p className="text-lg leading-relaxed"><strong>First, open the same workout in Fitness on your iPhone.</strong> If you see a map there, the route exists. Check whether RunToMax can read it. If the map is missing there too, check the app that recorded the run.</p>
+        <p className="text-lg leading-relaxed"><strong>First, open the same workout in Fitness on your iPhone.</strong> If you see a map there, the route exists. In Apple Health, check that RunToMax can read both <strong>Workouts</strong> and <strong>Workout Routes</strong>. If the map is missing there too, check the app that recorded the run.</p>
       </div>
       <div className="legal-prose mt-10 text-base leading-relaxed text-zinc-300">
         <p>A <a href="https://www.reddit.com/r/AppleWatchFitness/comments/1u7br2j/why_no_apple_watch_maproute_data/">Series 7 runner</a> usually saw a route after running with their iPhone. On a phone-free Outdoor Run, the map was still missing hours later, even though Location Services appeared enabled. A GPS-only Apple Watch can use its own GPS on an outdoor run. <a href="https://support.apple.com/en-euro/guide/watch/apd0443fb403/watchos">Apple’s guide to using the Watch without its paired iPhone</a></p>

@@ -16,12 +16,12 @@ const bebas = Bebas_Neue({
 const SITE_URL = "https://runtomax.com";
 const OG_IMAGE = `${SITE_URL}/og-runtomax.png`;
 
-const description = "Your running plan on the watch you already have: Apple Watch, iPhone or Garmin. Free recording and Garmin run import; the first week of every plan is free.";
+const description = "Build a running plan around your race, schedule and recent runs. Record on Apple Watch or iPhone, import Garmin runs and try your first week free.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "RunToMax — Know when to push and when to recover",
+    default: "RunToMax | Running Coach for Apple Watch, iPhone and Garmin",
     template: "%s | RunToMax",
   },
   description,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "RunToMax",
-    title: "RunToMax — Know when to push and when to recover",
+    title: "RunToMax | Running Coach for Apple Watch, iPhone and Garmin",
     description,
     locale: "en_US",
     images: [
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "RunToMax — Know when to push and when to recover",
+    title: "RunToMax | Running Coach for Apple Watch, iPhone and Garmin",
     description,
     images: [OG_IMAGE],
   },

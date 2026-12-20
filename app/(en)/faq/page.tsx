@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/app/_lib/site";
+import AppFacts from "@/app/_components/AppFacts";
+import { pageMetadata, workoutAccess } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Faq, { type FaqItem } from "@/app/_components/Faq";
 import PageShell from "@/app/_components/PageShell";
@@ -30,7 +31,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Is RunToMax free?",
-    a: "Yes. Run recording and imports of new Garmin runs are free. The first week of every training plan is also free, without starting a trial or subscription. Continuing most plans after week one requires Pro; a first-5K plan made at setup and back-to-running plans stay free. Local recording has no time limit and needs no account. On Apple Watch, free recording includes outdoor and treadmill runs, one screen with five fields you choose, and chest-strap heart rate. Your run summary, history, Apple Health sync, FIT/GPX export and 3D route replay are free too.",
+    a: `Yes. Recording and imports of new Garmin runs are free. ${workoutAccess.en} No trial starts automatically. A First 5K plan made at setup and back-to-running plans stay free. Local recording has no time limit and needs no account. On Apple Watch, free recording includes outdoor and treadmill runs, one screen with five fields you choose, and chest-strap heart rate. Your run summary, history, Apple Health sync, FIT/GPX export and 3D route replay are free too.`,
   },
   {
     q: "Can I try RunToMax Pro?",
@@ -38,7 +39,7 @@ const items: FaqItem[] = [
   },
   {
     q: "What does RunToMax Pro include?",
-    a: "Ongoing coaching: today’s call and readiness every day, race-date plans that adapt, structured sessions and the session library, route planning, deeper run analysis and Trends, customizable Watch screens, Stryd support and optional cloud coaching notes. In the US it is $29.99 per year or $5.99 per month, billed by Apple; eligible runners may receive a 14-day annual or 7-day monthly trial. Local prices and eligibility vary, and the subscription renews automatically unless cancelled. If you stop subscribing, recording stays free and your saved runs, exports and earned reports remain. Cancel any time in your Apple ID subscriptions.",
+    a: "Ongoing coaching: today’s call and readiness every day, race-date plans that adapt, workout import from text and the session library, route planning, deeper run analysis and Trends, customizable Watch screens, Stryd support and optional cloud coaching notes. In the US it is $29.99 per year or $5.99 per month, billed by Apple; eligible runners may receive a 14-day annual or 7-day monthly trial. Local prices and eligibility vary, and the subscription renews automatically unless cancelled. If you stop subscribing, recording stays free and your saved runs, exports and earned reports remain. Cancel any time in your Apple ID subscriptions.",
   },
   {
     id: "garmin-connect",
@@ -59,7 +60,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Why is it 18+?",
-    a: "RunToMax gives training advice, and we chose to offer it to adults only. The first screen confirms you are 18 or older; on iOS 26 it can use Apple’s Declared Age Range service. The app keeps only the yes/no result, never a birth date.",
+    a: "RunToMax gives training advice, and we chose to offer it to adults only. The first screen confirms you are 18 or older; on iOS 26 it can use Apple’s Declared Age Range service. The app keeps the yes or no result, the policy version and the confirmation time. It does not store your birth date.",
   },
   {
     q: "Where is my data stored?",
@@ -78,7 +79,7 @@ export default function FaqPage() {
       eyebrow="Before you download"
       title="Questions runners ask first"
       alternate="/fr/faq/"
-      updated="2026-11-23"
+      updated="2026-12-21"
       intro={<p>These answers cover RunToMax on iPhone, Apple Watch and compatible Garmin watches.</p>}
     >
       <Faq items={items} />
@@ -86,6 +87,8 @@ export default function FaqPage() {
       <p>
         Have a question about your device or plan? Email the developer from the <a href="/support/">support page</a>.
       </p>
+      <p><a href="/accuracy/">See how we compared distances with Garmin</a> and where the measurements differed.</p>
+      <AppFacts lang="en" page="faq" />
     </PageShell>
   );
 }

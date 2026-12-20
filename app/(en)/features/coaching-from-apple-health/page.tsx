@@ -18,7 +18,7 @@ export default function CoachingFeaturePage() {
       eyebrow="Feature · Coaching"
       title="Coaching from the runs you already have"
       alternate="/fr/fonctionnalites/coaching-apple-sante/"
-      updated="2026-11-02"
+      updated="2026-12-21"
       intro={
         <p>
           On first launch, with your permission, RunToMax reads the runs already in Apple Health and builds a starting profile from them.
@@ -32,7 +32,7 @@ export default function CoachingFeaturePage() {
         last 90 days of running. Training paces (easy, marathon, threshold, interval) are derived from that anchor. When there is not enough
         recent running to support an estimate, the app says so rather than inventing one, and the estimate is refined as you record runs with the Watch.
       </p>
-      <Shot src="iphone-today.png" alt="RunToMax Today screen on iPhone with the day’s guidance" caption="Today: one answer before the run." />
+      <Shot src="iphone17-home-en.webp" alt="RunToMax Home on iPhone with the day’s overview" caption="RunToMax Home on iPhone. Example data." />
 
       <h2>A verdict after every run</h2>
       <p>

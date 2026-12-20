@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/app/_lib/site";
+import AppFacts from "@/app/_components/AppFacts";
+import { pageMetadata, workoutAccess } from "@/app/_lib/site";
 import type { Metadata } from "next";
 import Faq, { type FaqItem } from "@/app/_components/Faq";
 import PageShell from "@/app/_components/PageShell";
@@ -30,7 +31,7 @@ const items: FaqItem[] = [
   },
   {
     q: "RunToMax est-il gratuit ?",
-    a: "Oui. Enregistrer vos sorties, importer vos nouvelles courses depuis Garmin Connect et suivre la première semaine de chaque plan sont gratuits. La semaine offerte ne déclenche aucun abonnement. Envoyer vos propres séances vers Garmin Connect est gratuit ; la suite de la plupart des plans après leur première semaine demande RunToMax Pro ; un plan premier 5 km créé au départ et les plans de reprise restent gratuits.",
+    a: `Oui. L’enregistrement et l’import des nouvelles sorties Garmin sont gratuits. ${workoutAccess.fr} Aucun abonnement ne démarre automatiquement. Le plan premier 5 km créé au départ et les plans de reprise restent gratuits.`,
   },
   {
     q: "Puis-je essayer RunToMax Pro ?",
@@ -38,7 +39,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Que comprend RunToMax Pro ?",
-    a: "Pro permet notamment de poursuivre le plan après sa première semaine, de recevoir un conseil selon votre récupération et d’envoyer les séances du plan au calendrier Garmin Connect. Sur l’App Store français, Pro coûte 6,99 € par mois ou 29,99 € par an. Le tarif applicable est celui qu’Apple affiche avant la confirmation.",
+    a: "Pro permet notamment de poursuivre la plupart des plans après la première semaine, d’importer une séance à partir de texte, de recevoir un conseil selon votre récupération et de choisir des séances dans la bibliothèque. Vous pouvez envoyer gratuitement les séances de la première semaine au calendrier Garmin Connect. Sur l’App Store français, Pro coûte 6,99 € par mois ou 29,99 € par an. Le tarif applicable est celui qu’Apple affiche avant la confirmation.",
   },
   {
     id: "garmin-connect",
@@ -59,7 +60,7 @@ const items: FaqItem[] = [
   },
   {
     q: "Pourquoi 18 ans et plus ?",
-    a: "RunToMax donne des conseils d’entraînement, et nous avons choisi de le réserver aux adultes. Le premier écran confirme que vous avez 18 ans ou plus ; sous iOS 26, il peut utiliser le service Tranche d’âge déclarée d’Apple. L’application ne garde que la réponse oui/non, jamais une date de naissance.",
+    a: "RunToMax donne des conseils d’entraînement, et nous avons choisi de le réserver aux adultes. Le premier écran confirme que vous avez 18 ans ou plus ; sous iOS 26, il peut utiliser le service Tranche d’âge déclarée d’Apple. L’application conserve la réponse oui ou non, la version de la politique et le moment de la confirmation. Elle ne conserve pas votre date de naissance.",
   },
   {
     q: "Où sont stockées mes données ?",
@@ -78,7 +79,7 @@ export default function FaqPageFr() {
       eyebrow="Avant de télécharger"
       title="Les questions que les coureurs posent en premier"
       alternate="/faq/"
-      updated="2026-11-19"
+      updated="2026-12-21"
       intro={<p>Ces réponses concernent la version actuelle de RunToMax sur iPhone, Apple Watch et montres Garmin compatibles. S’il manque la vôtre, écrivez au développeur depuis la page support.</p>}
     >
       <Faq items={items} />
@@ -87,6 +88,8 @@ export default function FaqPageFr() {
       <p>
         L’enregistrement est gratuit : jumelez la montre et faites une sortie. Pour le coaching, découvrez Pro et vérifiez votre éligibilité à l’essai dans l’app. Le support est à un e-mail sur la <a href="/support/">page support</a> (en anglais).
       </p>
+      <p><a href="/fr/precision/">Comment avons-nous comparé les distances avec Garmin ?</a> Consultez les résultats et les limites du test.</p>
+      <AppFacts lang="fr" page="faq" />
     </PageShell>
   );
 }

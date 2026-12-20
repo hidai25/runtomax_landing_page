@@ -67,24 +67,46 @@ for url in urls:
     nodes=[]
     for schema in p.schemas: nodes.extend(schema.get('@graph',[schema])); schema_count+=1
     app=next((n for n in nodes if n.get('@type')=='SoftwareApplication'),{})
-    check(any(o.get('price')=='0' for o in app.get('offers',[])),f'{path}: free download offer missing')
-    check(app.get('softwareVersion')==public_version,f'{path}: public version missing')
+    if path in ('/', '/faq/', '/fr/', '/fr/faq/'):
+        check(app.get('softwareVersion')==public_version,f'{path}: public version missing')
+        currency = 'EUR' if path.startswith('/fr/') else 'USD'
+        prices = {'0'} if path == '/fr/' else {'0', '29.99', '6.99' if currency == 'EUR' else '5.99'}
+        offers = app.get('offers', [])
+        check({o['price'] for o in offers} == prices, f'{path}: offers differ from page')
+        check(all(o['priceCurrency'] == currency for o in offers), f'{path}: wrong currency')
+        for price in prices - {'0'}:
+            shown = price.replace('.', ',') if currency == 'EUR' else price
+            check(shown in ' '.join(p.text), f'{path}: missing visible price {shown}')
+    else:
+        check(not any('offers' in n for n in nodes), f'{path}: unexpected subscription offers')
+    if path in ('/', '/fr/', '/guides/', '/fr/guides/', '/faq/', '/fr/faq/') or path.startswith(('/features/', '/fr/fonctionnalites/')):
+        store = [a for a in p.links if urlparse(a.get('href', '')).hostname == 'apps.apple.com' and 'rel' not in a]
+        ids = [a.get('id', '') for a in store]
+        check(bool(ids) and len(set(ids)) == len(ids) and all(i.startswith('app-store-') for i in ids), f'{path}: missing or duplicate placement')
+        check(all(parse_qs(urlparse(a['href']).query).get('ct') == ['website'] for a in store), f'{path}: website campaign')
+        if path == '/':
+            check(set(ids) == {'app-store-' + i for i in ('nav','hero','pricing','footer')}, 'Homepage placements')
     if path.startswith(('/guides/', '/fr/guides/')) and path not in GUIDE_HUBS:
         article=next((n for n in nodes if n.get('@type')=='BlogPosting'),{})
+        check(p.meta.get('author') == article.get('author', {}).get('name') == 'RunToMax', f'{path}: article attribution mismatch')
+        check(p.meta.get('og:image') == p.meta.get('twitter:image') == article.get('image'), f'{path}: inconsistent article image')
+        check((root / urlparse(article.get('image', '')).path.lstrip('/')).is_file(), f'{path}: missing article image')
         check(article.get('url')==url,f'{path}: missing article URL')
         check(article.get('datePublished') and article.get('dateModified'),f'{path}: missing dates')
         check(p.meta.get('og:type')=='article',f'{path}: wrong social type')
         check(any(n.get('@type')=='BreadcrumbList' for n in nodes),f'{path}: missing breadcrumbs')
         text=' '.join(p.text)
         version, byline = ('1.4', 'Par ') if path.startswith('/fr/') else ('1.3.5', 'By ')
-        if path in ('/guides/apple-watch-running-cadence/', '/guides/apple-watch-run-map-missing/',
-                    '/guides/send-interval-workout-garmin-connect/',
-                    '/guides/interval-workouts-apple-watch/'):
+        if path in ('/guides/apple-watch-run-map-missing/',
+                    '/guides/send-interval-workout-garmin-connect/'):
             version = '1.4'
         if path in ('/guides/apple-watch-vo2-max-accuracy/', '/fr/guides/fiabilite-vo2-max-apple-watch/'):
             version = '1.4.1'
         if path in ('/guides/apple-watch-heart-rate-zones/', '/guides/apple-watch-target-pace/',
-                    '/guides/half-marathon-time-predictor/'):
+                    '/guides/interval-workouts-apple-watch/', '/fr/guides/fractionne-apple-watch/',
+                    '/guides/stryd-power-apple-watch/', '/guides/half-marathon-time-predictor/',
+                    '/guides/apple-watch-running-pace/', '/guides/apple-watch-running-cadence/',
+                    '/guides/running-pace-calculator/'):
             version = '1.5.2'
         if path in ('/guides/track-running-shoe-mileage/', '/guides/half-marathon-pace-chart/'):
             version = '1.4.4'
@@ -94,12 +116,15 @@ for url in urls:
             version = '1.4.8'
         if path in ('/guides/apple-watch-5k-training-plan/', '/guides/run-apple-watch-without-iphone/'):
             version = '1.5.0'
-        if path == '/guides/running-pace-calculator/':
-            version = '1.5.1'
         if path == '/guides/apple-watch-half-marathon-distance/':
             version = '1.4.7'
         if path in ('/guides/apple-watch-running-voice-cues/', '/guides/garmin-treadmill-calibrate-and-save/'):
             version = '1.4.3'
+        if path in ('/guides/apple-watch-running-pace/', '/guides/apple-watch-running-cadence/',
+                    '/guides/running-pace-calculator/', '/guides/stryd-power-apple-watch/'):
+            check('You → Apple Watch → Edit run screens' in text, f'{path}: verify Watch editor label')
+        if path == '/fr/guides/fractionne-apple-watch/':
+            check('Créer une séance' in text and 'Créer un nouveau' not in text, 'Check French builder label')
         check(f"RunToMax {version} ·" in text and byline in text,f'{path}: missing visible attribution/version')
     for a in p.links:
         href=urlparse(a.get('href',''))
@@ -133,11 +158,13 @@ for path in guide_paths:
               f'{path}: unexpected guide campaign link {link["href"]}')
 # Each hub lists only its own language; together they list every guide.
 hub = pages['/guides/']
-cards = [a['href'] for a in hub.links if a.get('href', '').startswith('/guides/') and a['href'] not in GUIDE_HUBS]
+cards = [a['href'] for a in hub.links if 'data-guide-card' in a and a.get('href', '').startswith('/guides/') and a['href'] not in GUIDE_HUBS]
 check(not any(a.get('href', '').startswith('/fr/guides/') and a['href'] not in GUIDE_HUBS for a in hub.links), 'English guide hub lists French guides')
 fr_hub = pages['/fr/guides/']
-fr_cards = [a['href'] for a in fr_hub.links if a.get('href', '').startswith('/fr/guides/') and a['href'] not in GUIDE_HUBS]
+fr_cards = [a['href'] for a in fr_hub.links if 'data-guide-card' in a and a.get('href', '').startswith('/fr/guides/') and a['href'] not in GUIDE_HUBS]
 check(not any(a.get('href', '').startswith('/guides/') and a['href'] not in GUIDE_HUBS for a in fr_hub.links), 'French guide hub lists English guides')
+check(len(cards + fr_cards) == len(guide_paths), 'Each article must have one hub card')
+check(all('editorial' in pages[path].ids for path in GUIDE_HUBS), 'Missing guide editorial notes')
 check(set(cards) | set(fr_cards) == guide_paths, 'Guide hubs and sitemap disagree')
 collection = next((s for s in hub.schemas if s.get('@type') == 'CollectionPage'), {})
 items = collection.get('mainEntity', {}).get('itemListElement', [])

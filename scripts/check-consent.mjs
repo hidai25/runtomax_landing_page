@@ -85,10 +85,13 @@ try {
         link.addEventListener(type, e => e.preventDefault(), { once: true });
         link.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, button }));
         return Array.from(window.dataLayer || [])
-          .filter(args => args[0] === 'event' && args[1] === 'guide_app_store_click')
-          .map(args => args[2]);
+          .filter(args => args[0] === 'event' && ['guide_app_store_click', 'website_app_store_click'].includes(args[1]))
+          .map(args => ({ ...args[2], event: args[1] }));
       }, { type, button });
     }
+    await guide.goto(origin + '/');
+    await guide.getByRole('button', { name: 'Accept analytics' }).waitFor();
+    assert.deepEqual(await tap('app-store-hero'), []);
     const path = '/guides/apple-watch-run-map-missing/';
     await guide.goto(origin + path + '?utm_source=test#example');
     await guide.getByRole('button', { name: 'Accept analytics' }).waitFor();
@@ -101,25 +104,50 @@ try {
     for (const [index, id] of ['app-store-nav', 'app-store-bottom'].entries()) {
       const events = await tap(id);
       assert.equal(events.length, index + 1);
+      assert.equal(events[index].event, 'guide_app_store_click');
       assert.equal(events[index].page_location, origin + path);
       assert.equal(events[index].link_id, id);
       assert.equal(new URL(events[index].link_url).searchParams.get('ct'), 'website-guides');
     }
     assert.equal((await tap('app-store-nav', 'auxclick', 2)).length, 2);
     assert.equal((await tap('app-store-nav', 'auxclick', 1)).length, 3);
-    await guide.goto(origin + '/fr/guides/');
+    for (const [pagePath, placements] of [
+      ['/', ['nav', 'hero', 'pricing', 'footer']],
+      ['/fr/', ['nav', 'hero', 'bottom']],
+      ['/fr/guides/', ['nav']],
+      ['/features/apple-watch/', ['nav', 'bottom']],
+    ]) {
+      await guide.goto(origin + pagePath + '?utm_source=test#example');
+      await guide.waitForFunction(() => typeof window.gtag === 'function');
+      for (const [index, placement] of placements.entries()) {
+        const id = 'app-store-' + placement;
+        const events = await tap(id);
+        assert.equal(events.length, index + 1);
+        assert.equal(events[index].event, 'website_app_store_click');
+        assert.equal(events[index].page_location, origin + pagePath);
+        assert.equal(events[index].link_id, id);
+        assert.equal(new URL(events[index].link_url).searchParams.get('ct'), 'website');
+      }
+    }
+    await guide.goto(origin + '/guides/apple-watch-treadmill-distance/');
     await guide.waitForFunction(() => typeof window.gtag === 'function');
-    assert.deepEqual(await tap('app-store-nav'), []);
+    const taps = await tap('app-store-treadmill-next-run');
+    assert.equal(taps.length, 1);
+    assert.equal(taps[0].event, 'guide_app_store_click');
     const frPath = '/fr/guides/distance-tapis-apple-watch/';
     await guide.goto(origin + frPath);
     await guide.waitForFunction(() => typeof window.gtag === 'function');
     const [inArticle] = await tap('app-store-treadmill-health');
+    assert.equal(inArticle.event, 'guide_app_store_click');
     assert.equal(inArticle.page_location, origin + frPath);
     assert.equal(inArticle.link_id, 'app-store-treadmill-health');
     await guide.getByRole('button', { name: 'Paramètres d’analyse' }).click();
     await Promise.all([guide.waitForEvent('load'), guide.getByRole('button', { name: 'Refuser l’analyse' }).click()]);
     await guide.getByRole('button', { name: 'Paramètres d’analyse' }).waitFor();
     assert.deepEqual(await tap('app-store-nav'), []);
+    await guide.goto(origin + '/');
+    await guide.getByRole('button', { name: 'Analytics settings' }).waitFor();
+    assert.deepEqual(await tap('app-store-hero'), []);
   } finally {
     await guides.close();
   }

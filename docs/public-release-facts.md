@@ -243,6 +243,15 @@ The [US listing](https://apps.apple.com/us/app/runtomax-running-coach-plan/id676
 
 Runners asked about [avoiding a recurring subscription](https://www.reddit.com/r/BeginnersRunning/comments/1yhr21o/which_c25k_apps_dont_require_a_subscription_are/) and [timing walks between short runs](https://www.reddit.com/r/runninglifestyle/comments/1xxyb71/tracking_runwalk_time/). The 28:30 example comes from the [NHS running schedule](https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/) and is separate from the generated plan. Apple documents [Watch workouts and Up Next](https://support.apple.com/guide/watch/create-a-custom-workout-apd66fcd5c5c/watchos) and [Fitness on iPhone, repeats and watchOS requirements](https://support.apple.com/guide/iphone/customize-a-workout-iphbcd56be45/27/ios/27).
 
+## December 21, 2026 · Workout access and Watch settings
+
+The public US lookup returned 1.5.2. Checked iPhone and Watch release source at `v1.5.2-b76-submission` (commit `ea53ea6b6037549ebd929a3b9cd4313806032d6a`). The checks below cover source and public copy. They do not establish a successful device transfer or subscription transaction.
+
+* `SubscriptionManager.canUseOwnWorkouts` and `IntervalsLibraryView` allow manual workout creation, editing and sending to Apple Watch or a linked, compatible Garmin without Pro. The add button is available under Running and My Workouts. Import from text and curated workouts use separate paid access.
+* `PlanFreeAccess` covers week one, the setup First 5K plan and return plans. Keep these separate from an Apple subscription trial. The English and French copy in `workoutAccess` feeds the homepages, FAQs and interval guides. The English entry also feeds `llms.txt`.
+* `YouTabView` links to Apple Watch settings on iPhone. `YourAppleWatchPage` names the row `Edit run screens`, while the destination is titled `Watch screens`. The French catalog translates `Build new` to `Créer une séance`. The Watch Stryd sensor settings distinguish power readings from the choice to record distance with the pod. The values in the Stryd example illustrate data entry only.
+* When the App Store description is next edited, clarify that sending personal workouts is free. Store copy changes are separate from a website deployment.
+
 ## December 20, 2026 · Half marathon time predictor
 
 Apple’s [US lookup](https://itunes.apple.com/lookup?id=6767669260&country=us) returned 1.5.2. Reviewed the iPhone and Watch release source at `v1.5.2-b76-submission` (`ea53ea6b6037549ebd929a3b9cd4313806032d6a`). No physical run, purchase or on-device test was performed.

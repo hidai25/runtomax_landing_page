@@ -1,5 +1,7 @@
 "use client";
 
+import { GUIDE_STORE_URL, FR_GUIDE_STORE_URL, WEBSITE_STORE_URL, FR_WEBSITE_STORE_URL } from "@/app/_lib/site";
+
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
@@ -71,22 +73,27 @@ export default function AnalyticsConsent({ lang }: { lang: Language }) {
 
   useEffect(() => {
     if (choice !== "accepted") return;
-    function recordGuideDownloadTap(event: MouseEvent) {
+    function recordDownloadTap(event: MouseEvent) {
       if (event.button !== 0 && !(event.type === "auxclick" && event.button === 1)) return;
-      if (!/^\/(?:fr\/)?guides\/[^/]+\/?$/.test(location.pathname) || !(event.target instanceof Element)) return;
+      if (!(event.target instanceof Element)) return;
+      const guide = /^\/(?:fr\/)?guides\/[^/]+\/?$/.test(location.pathname);
+      const french = location.pathname.startsWith("/fr/");
+      const storeUrl = guide
+        ? (french ? FR_GUIDE_STORE_URL : GUIDE_STORE_URL)
+        : (french ? FR_WEBSITE_STORE_URL : WEBSITE_STORE_URL);
       const link = event.target.closest<HTMLAnchorElement>('a[id^="app-store-"]');
-      if (!link || link.origin !== "https://apps.apple.com" || !link.pathname.endsWith("/id6767669260") || readChoice() !== "accepted") return;
-      window.gtag?.("event", "guide_app_store_click", {
+      if (!link || link.href !== storeUrl || readChoice() !== "accepted") return;
+      window.gtag?.("event", guide ? "guide_app_store_click" : "website_app_store_click", {
         link_id: link.id,
-        link_url: link.href,
+        link_url: storeUrl,
         page_location: location.origin + location.pathname,
       });
     }
-    document.addEventListener("click", recordGuideDownloadTap, true);
-    document.addEventListener("auxclick", recordGuideDownloadTap, true);
+    document.addEventListener("click", recordDownloadTap, true);
+    document.addEventListener("auxclick", recordDownloadTap, true);
     return () => {
-      document.removeEventListener("click", recordGuideDownloadTap, true);
-      document.removeEventListener("auxclick", recordGuideDownloadTap, true);
+      document.removeEventListener("click", recordDownloadTap, true);
+      document.removeEventListener("auxclick", recordDownloadTap, true);
     };
   }, [choice]);
 

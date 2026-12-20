@@ -19,7 +19,7 @@ export default function AppleWatchFeaturePageFr() {
       eyebrow="Fonctionnalité · Apple Watch"
       title="Le suivi de course sur Apple Watch"
       alternate="/features/apple-watch/"
-      updated="2026-12-12"
+      updated="2026-12-21"
       intro={<p>{intro}</p>}
     >
       <h2>Ce qu’il faut</h2>
@@ -42,6 +42,8 @@ export default function AppleWatchFeaturePageFr() {
         <Shot src="watch-ultra4-metrics-fr.webp" alt="Cinq mesures sur Apple Watch Ultra 4, dont l’allure moyenne, la cadence et la fréquence cardiaque" caption="Temps écoulé, allure moyenne, distance, cadence et fréquence cardiaque. Exemple de sortie." watch />
         <Shot src="watch-ultra4-buttons-fr.webp" alt="Éditeur de commandes RunToMax sur Apple Watch Ultra 4 avec quatre boutons à l’écran" caption="Les quatre commandes à l’écran et les actions attribuées aux boutons physiques." watch />
       </div>
+
+      <p>Vous préférez <a href="/fr/guides/courir-apple-watch-sans-iphone/">courir sans votre iPhone</a> ? Vérifiez le GPS et la musique avant de partir. En salle, voici comment <a href="/fr/guides/distance-tapis-apple-watch/">corriger la distance du tapis</a> après la séance.</p>
 
       <h2>Des séances structurées au poignet</h2>
       <p>
