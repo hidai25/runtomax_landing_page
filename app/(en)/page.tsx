@@ -1,10 +1,10 @@
-"use client";
+import AppFacts from "@/app/_components/AppFacts";
+import { WEBSITE_STORE_URL, workoutAccess } from "@/app/_lib/site";
 import HomeDevices from "@/app/_components/HomeDevices";
 import Shot from "@/app/_components/Shot";
 import dimensions from "@/app/_lib/image-dimensions.json";
 
 import Link from "next/link";
-import { motion, Variants } from "framer-motion";
 import {
   Activity,
   ArrowDown,
@@ -21,7 +21,6 @@ import {
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/app/_lib/contact";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const APP_STORE_URL = "https://apps.apple.com/app/runtomax/id6767669260";
 
 /**
  * Apple's official "Download on the App Store" badge, used exactly as supplied
@@ -30,10 +29,11 @@ const APP_STORE_URL = "https://apps.apple.com/app/runtomax/id6767669260";
  * badge height on every side. `heightClass` sets the badge height; the wrapper
  * provides the clear space.
  */
-function AppStoreBadge({ heightClass = "h-12", className = "" }: { heightClass?: string; className?: string }) {
+function AppStoreBadge({ placement, heightClass = "h-12", className = "" }: { placement: string; heightClass?: string; className?: string }) {
   return (
     <a
-      href={APP_STORE_URL}
+      id={"app-store-" + placement}
+      href={WEBSITE_STORE_URL}
       className={`inline-flex shrink-0 items-center rounded-lg p-1.5 transition-all hover:scale-[1.03] hover:drop-shadow-[0_0_22px_rgba(31,226,108,.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1FE26C] ${className}`}
       aria-label="Download RunToMax on the App Store"
     >
@@ -41,15 +41,6 @@ function AppStoreBadge({ heightClass = "h-12", className = "" }: { heightClass?:
     </a>
   );
 }
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-  },
-};
 
 const journey = [
   {
@@ -85,11 +76,11 @@ export default function RunToMaxLanding() {
   return (
     <main className="min-h-screen overflow-hidden bg-black font-sans text-white">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-black/75 backdrop-blur-xl">
-        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6" aria-label="Primary">
+        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6" aria-label="Primary">
           <a href="#top" className="font-bebas text-2xl tracking-wide" aria-label="RunToMax home">
             <span className="text-white">RunTo</span><span className="text-[#1FE26C]">Max</span>
           </a>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-2 sm:gap-5">
             <Link href="/guides/" className="text-sm font-medium text-zinc-300 transition-colors hover:text-white">Guides</Link>
             <a href="#how-it-works" className="hidden text-sm text-zinc-400 transition-colors hover:text-white sm:block">
               How it works
@@ -97,41 +88,37 @@ export default function RunToMaxLanding() {
             <a href="#product" className="hidden text-sm text-zinc-400 transition-colors hover:text-white md:block">
               See the app
             </a>
-            <AppStoreBadge heightClass="h-10" />
+            <AppStoreBadge placement="nav" heightClass="h-10" />
           </div>
         </nav>
       </header>
 
-      <section id="top" className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-16 px-6 pb-20 pt-28 lg:grid-cols-[1.06fr_.94fr] lg:pb-24 lg:pt-36">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-[#1FE26C]/[0.08] blur-[140px]" />
-        <motion.div initial="hidden" animate="visible" variants={fadeUp} className="relative z-10 order-2 text-center lg:order-1 lg:text-left">
-          <p className="mb-6 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#1FE26C]">
-            Now on the App Store · Apple Watch, iPhone, Garmin
-          </p>
-          <h1 className="max-w-5xl font-bebas text-[3.75rem] uppercase leading-[0.88] tracking-[-0.025em] sm:text-7xl lg:text-[5.8rem]">
-            Run stronger. Stay consistent. Know when to push—<span className="text-[#1FE26C]">and when to recover.</span>
+      <AppFacts lang="en" page="home" />
+      <section id="top" className="relative mx-auto grid max-w-7xl items-center gap-7 px-5 pb-10 pt-24 lg:grid-cols-[1.06fr_.94fr] lg:gap-14 lg:pb-16 lg:pt-32">
+        <div className="text-center lg:text-left">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#1FE26C]">iPhone · Apple Watch · Garmin</p>
+          <h1 className="mt-5 text-balance font-bebas text-[clamp(3rem,12vw,5.4rem)] uppercase leading-[0.95] tracking-tight">
+            A running plan built from <span className="text-[#1FE26C]">your recent runs</span>
           </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-zinc-300 lg:mx-0 lg:text-xl">
-            Your running plan, on the watch you already have. Follow your sessions on Apple Watch or record runs with your iPhone (iOS 26 or later). On a compatible Garmin, <Link className="text-white underline underline-offset-4" href="/features/garmin/">import your new runs for free</Link> and send your sessions to Garmin Connect with Pro. The first week of every plan is free, with no subscription.
+          <p className="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-zinc-300 sm:text-lg lg:mx-0">
+            RunToMax builds a plan around your race, your schedule and the runs you’ve already done. Review changes before they reach your next workout. Start your first week free.
           </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row lg:justify-start">
-            <AppStoreBadge heightClass="h-14" />
-            <a href="#how-it-works" className="group flex items-center gap-2 px-5 py-3 text-sm font-medium text-zinc-400 transition-colors hover:text-white">
-              See the coaching loop <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
+            <AppStoreBadge placement="hero" heightClass="h-14" />
+            <a href="#how-it-works" className="inline-flex items-center gap-2 py-3 text-sm font-medium">How it works <ArrowDown className="h-4 w-4" /></a>
           </div>
-          <div className="mt-9 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-zinc-500 lg:justify-start">
-            <span className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-[#1FE26C]" /> Free recording · Pro trial for eligible runners</span>
-            <span className="flex items-center gap-2"><Watch className="h-4 w-4 text-[#1FE26C]" /> Apple Watch, iPhone or Garmin</span>
-            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-[#1FE26C]" /> Recording works without an account</span>
-          </div>
-          <p className="mt-5 text-xs text-zinc-600">Requires iOS 17 or later · Apple Watch recording requires watchOS 10 or later · iPhone recording requires iOS 26 or later · Garmin needs a Garmin Connect account · Designed for runners aged 18 and older.</p>
-        </motion.div>
-
-        <div className="relative z-10 order-1 lg:order-2">
-          <HomeDevices lang="en" />
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 lg:mx-0">
+            Record on Apple Watch or on iPhone alone with iOS 26 or later. <Link href="/features/garmin/" className="text-white underline underline-offset-4">Import Garmin runs free</Link> with Garmin Connect.
+          </p>
+          <p className="mt-2 text-xs text-zinc-400">Ages 18+ · iOS 17 or later · Watch recording requires watchOS 10 or later</p>
         </div>
+        <HomeDevices lang="en" />
       </section>
+      <nav aria-label="Plan your race" className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-10 border-y border-white/10 px-5 py-3 text-sm font-medium text-[#1FE26C]">
+        <Link className="py-3 hover:underline" href="/features/race-plans/">See how the plan adapts →</Link>
+        <Link className="py-3 hover:underline" href="/guides/running-pace-calculator/">Calculate your race pace →</Link>
+        <Link className="py-3 hover:underline" href="/guides/half-marathon-time-predictor/">Estimate your half marathon time →</Link>
+      </nav>
 
       <section id="product" className="relative mx-auto max-w-7xl px-6 py-28 sm:py-36">
         <div className="pointer-events-none absolute left-1/2 top-1/3 h-80 w-[70%] -translate-x-1/2 rounded-full bg-[#1FE26C]/[0.05] blur-[120px]" />
@@ -142,13 +129,9 @@ export default function RunToMaxLanding() {
         </div>
 
         <div className="relative mt-14 grid grid-cols-1 gap-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {phoneShots.map((shot, index) => (
-            <motion.article
+          {phoneShots.map((shot) => (
+            <article
               key={shot.src}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={fadeUp}
               className="mx-auto w-full max-w-[340px]"
             >
               <div className="mx-auto max-w-[290px]">
@@ -157,15 +140,16 @@ export default function RunToMaxLanding() {
                   {...dimensions[shot.src as keyof typeof dimensions]}
                   alt={shot.alt}
                   className="h-auto w-full"
-                  loading={index === 0 ? "eager" : "lazy"}
+                  loading="lazy"
                 />
               </div>
               <div className="mx-auto mt-7 max-w-[310px] text-center">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1FE26C]">{shot.tag}</p>
                 <h3 className="mt-3 text-xl font-bold tracking-tight">{shot.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-500">{shot.desc}</p>
+                {shot.tag === "Your runs" && <Link className="mt-3 inline-block text-sm text-[#1FE26C] hover:underline" href="/guides/track-running-shoe-mileage/">Track mileage on each pair of shoes →</Link>}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </section>
@@ -179,7 +163,7 @@ export default function RunToMaxLanding() {
           {journey.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.article key={item.step} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={fadeUp} className="group rounded-3xl border border-white/[0.08] bg-zinc-950 p-7 transition-colors hover:border-[#1FE26C]/35 sm:p-8">
+              <article key={item.step} className="group rounded-3xl border border-white/[0.08] bg-zinc-950 p-7 transition-colors hover:border-[#1FE26C]/35 sm:p-8">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1FE26C]">{item.step}</span>
                   <span className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-zinc-500 transition-colors group-hover:text-[#1FE26C]"><Icon className="h-5 w-5" /></span>
@@ -187,7 +171,7 @@ export default function RunToMaxLanding() {
                 <h3 className="mt-12 text-2xl font-bold tracking-tight">{item.title}</h3>
                 <p className="mt-4 leading-relaxed text-zinc-400">{item.body}</p>
                 <p className="mt-7 border-t border-white/[0.07] pt-5 text-sm leading-relaxed text-zinc-500">{item.proof}</p>
-              </motion.article>
+              </article>
             );
           })}
         </div>
@@ -198,6 +182,7 @@ export default function RunToMaxLanding() {
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#1FE26C]">The coach that proves it</p>
             <h2 className="mt-4 font-bebas text-5xl uppercase leading-none sm:text-7xl">Rarely certain. Never vague.</h2>
+            <p className="mt-5 text-sm leading-relaxed text-zinc-400"><Link className="text-white underline underline-offset-4" href="/accuracy/">See how we tested distance accuracy</Link> with two runners, including the limits of the 17 scored comparisons.</p>
             <p className="mt-6 text-lg leading-relaxed text-zinc-400">RunToMax does not ask AI to calculate your training facts. Validated data and deterministic models establish the facts; coaching connects them and explains what they mean.</p>
             <ul className="mt-8 space-y-4 text-sm text-zinc-400">
               {[
@@ -295,20 +280,20 @@ export default function RunToMaxLanding() {
 
       <section id="download" className="relative overflow-hidden border-t border-white/[0.06] px-6 py-32 sm:py-40">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(31,226,108,.14),transparent_62%)]" />
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="relative z-10 mx-auto max-w-2xl text-center">
+        <div className="relative z-10 mx-auto max-w-2xl text-center">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#1FE26C]">Available now</p>
           <h2 className="mt-4 font-bebas text-6xl uppercase leading-[.9] sm:text-8xl">Stop guessing. Start training with proof.</h2>
-          <p className="mx-auto mt-6 max-w-xl leading-relaxed text-zinc-400">Record your runs for free on Apple Watch. When you’re ready for coaching, explore RunToMax Pro. Eligible runners can start a free trial through Apple.</p>
+          <p className="mx-auto mt-6 max-w-xl leading-relaxed text-zinc-400">{workoutAccess.en}</p>
 
           <div className="mt-10 flex justify-center">
-            <AppStoreBadge heightClass="h-16 sm:h-[4.5rem]" />
+            <AppStoreBadge placement="pricing" heightClass="h-16 sm:h-[4.5rem]" />
           </div>
 
           <div className="mx-auto mt-12 grid max-w-2xl gap-3 sm:grid-cols-3">
             {[
-              ["FREE, FOREVER", "Outdoor and treadmill recording on Apple Watch, one data screen you set up, history, Apple Health and export"],
-              ["TRY PRO", "Explore coaching and training plans with a free trial if eligible. Apple shows the offer and renewal terms before you confirm."],
-              ["RUNTOMAX PRO", "$29.99 a year or $5.99 a month, billed by Apple. Free trial if eligible; renews unless cancelled."],
+              ["FREE", "Run recording, Garmin imports, your own workouts, history, Apple Health and export"],
+              ["TRY PRO", "Try coaching, the workout library, text import and routes. Apple shows eligibility and terms before you confirm."],
+              ["RUNTOMAX PRO", "US pricing is $29.99 a year or $5.99 a month. Eligible trials last 14 days for annual or 7 days for monthly. Apple bills and renews unless cancelled."],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl border border-white/[0.07] bg-black/40 p-4 text-left">
                 <p className="font-mono text-[9px] font-semibold tracking-[0.18em] text-[#1FE26C]">{label}</p>
@@ -317,7 +302,7 @@ export default function RunToMaxLanding() {
             ))}
           </div>
           <p className="mt-6 text-xs text-zinc-600">US App Store pricing · Trial eligibility varies · Subscription renews unless cancelled · Adults 18+</p>
-        </motion.div>
+        </div>
       </section>
 
       <footer className="border-t border-white/[0.06] py-9">
@@ -339,7 +324,7 @@ export default function RunToMaxLanding() {
             <Link href="/terms/" className="transition-colors hover:text-white">Terms</Link>
             <a href={CONTACT_MAILTO} className="transition-colors hover:text-white">{CONTACT_EMAIL}</a>
           </div>
-          <AppStoreBadge heightClass="h-10" />
+          <AppStoreBadge placement="footer" heightClass="h-10" />
         </div>
         <div className="mx-auto mt-6 flex max-w-7xl flex-col items-center gap-2 px-6 text-center md:flex-row md:justify-between md:text-left">
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-700">© 2026 RunToMax · All splits sacred.</p>

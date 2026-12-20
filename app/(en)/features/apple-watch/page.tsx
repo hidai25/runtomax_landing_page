@@ -19,7 +19,7 @@ export default function AppleWatchFeaturePage() {
       eyebrow="Feature · Apple Watch"
       title="Run tracking on Apple Watch"
       alternate="/fr/fonctionnalites/apple-watch/"
-      updated="2026-12-12"
+      updated="2026-12-21"
       intro={<p>{intro}</p>}
     >
       <h2>What it needs</h2>
@@ -41,6 +41,8 @@ export default function AppleWatchFeaturePage() {
         <Shot src="watch-ultra4-metrics-en.webp" alt="Five running fields on Apple Watch Ultra 4, including average pace, cadence and heart rate" caption="Elapsed time, average pace, distance, cadence and heart rate. Example run." watch />
         <Shot src="watch-ultra4-buttons-en.webp" alt="RunToMax control editor showing Pause, End, Lap and Lock on Apple Watch Ultra 4" caption="The four on-screen controls and the hardware button assignments." watch />
       </div>
+
+      <p>Rain or a wet sleeve triggering the screen? See how to <a href="/guides/apple-watch-water-lock-running/">use Water Lock during a run</a> and unlock the controls afterward.</p>
 
       <h2>Structured sessions on the wrist</h2>
       <p>

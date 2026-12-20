@@ -31,8 +31,9 @@ export default function StrydPowerGuide() {
         <p>Open RunToMax on Apple Watch, then <strong>Settings → Sensors → Stryd Foot Pod</strong>. Choose <strong>Scan for Stryd</strong> if scanning has not started, then select your pod. Move your foot to wake it and check for live watts before relying on power guidance.</p>
         <p>The separate <strong>Record with Stryd</strong> switch controls using the pod for saved distance. You do not need to enable it just to use power targets.</p>
         <h2>2. Enter your target range</h2>
-        <p>On iPhone, open <strong>Watch → Watch Screens</strong>. Select the run type, such as Outdoor, then scroll to <strong>Target power</strong>. Turn it on, choose <strong>W</strong>, and set <strong>From</strong> and <strong>To</strong> to your own workout’s watt range. Replace any initial values; they are not a personal recommendation.</p>
+        <p>On iPhone, open <strong>You → Apple Watch → Watch Screens</strong>. Select the run type, such as Outdoor, then scroll to <strong>Target power</strong>. Turn it on, choose <strong>W</strong>, and set <strong>From</strong> and <strong>To</strong> to your own workout’s watt range. Replace any initial values; they are not a personal recommendation.</p>
         <p>You can also edit the target on your Watch under <strong>Settings → Workout → Target Power</strong>. Check the selected run type and target before starting.</p>
+        <p>For example, if your session says 230 to 250 W, enter 230 in <strong>From</strong> and 250 in <strong>To</strong>. A reading of 240 W falls inside that range. Use the numbers in your own session.</p>
         <h2>3. Put watts where you can see them</h2>
         <p>In the iPhone Watch Screens preview, tap a field and choose <strong>Stryd Power</strong> for the pod reading or <strong>Power vs target</strong> for the difference from your target. Open RunToMax on your Watch to sync and check the layout.</p>
         <p>Power guidance uses roughly five seconds of readings to smooth brief changes. Voice corrections and wrist taps are separate choices under <strong>Power guidance</strong> below the target on iPhone. Spoken cues must also be enabled; Quiet Mode suppresses corrections.</p>
@@ -42,6 +43,8 @@ export default function StrydPowerGuide() {
         <p>RunToMax’s threshold estimate is its own suggestion, not Stryd’s Auto-Calculated Critical Power. Entering a value here does not connect your Stryd account or keep that number automatically updated from Stryd.</p>
         <h2>For intervals, give each step its target</h2>
         <p>In RunToMax’s workout builder, a block has separate <strong>Work power</strong> and <strong>Recovery power</strong> controls. Use the ranges from your own session. The interval screen compares live power with that step’s target. Start with our <Link href="/guides/interval-workouts-apple-watch/">interval setup guide</Link> if you have not built a session before.</p>
+        <h2>Why do I see watts but a different distance?</h2>
+        <p>Seeing watts confirms that the pod is sending power. It doesn’t tell you which sensor supplied distance. Check <strong>Record with Stryd</strong> before your next run if you want the pod to supply both.</p>
         <h2>If the watts disappear</h2>
         <p>Check the pod connection and battery. Missing readings are not a reason to speed up. RunToMax’s power-target guidance uses the pod, not the Watch’s separate running-power estimate. For hardware troubleshooting, follow <a href="https://help.stryd.com/en/articles/8977365-stryd-hardware-common-questions">Stryd’s support guidance</a>; it advises against resetting a pod without specific instruction.</p>
         <h2>Prefer Stryd’s own workout experience?</h2>

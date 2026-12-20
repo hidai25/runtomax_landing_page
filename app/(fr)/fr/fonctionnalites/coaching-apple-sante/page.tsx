@@ -18,7 +18,7 @@ export default function CoachingFeaturePageFr() {
       eyebrow="Fonctionnalité · Coaching"
       title="Un coaching bâti sur les courses que vous avez déjà"
       alternate="/features/coaching-from-apple-health/"
-      updated="2026-11-02"
+      updated="2026-12-21"
       intro={
         <p>
           Au premier lancement, avec votre accord, RunToMax lit les courses déjà présentes dans Apple Santé et en tire un profil de départ.
@@ -33,7 +33,7 @@ export default function CoachingFeaturePageFr() {
         ancrage. Quand il n’y a pas assez de courses récentes pour une estimation fiable, l’application le dit au lieu d’inventer un chiffre, et
         l’estimation s’affine à mesure que vous enregistrez avec la montre.
       </p>
-      <Shot src="iphone-today.png" alt="Écran Aujourd’hui de RunToMax sur iPhone avec la consigne du jour" caption="Aujourd’hui : une réponse avant la sortie." />
+      <Shot src="iphone17-home-fr.webp" alt="Accueil de RunToMax sur iPhone avec les informations de la journée" caption="Accueil de RunToMax sur iPhone. Données d’exemple." />
 
       <h2>Un verdict après chaque sortie</h2>
       <p>

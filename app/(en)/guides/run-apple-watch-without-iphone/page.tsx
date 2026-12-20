@@ -8,7 +8,7 @@ const guide = guides.withoutPhone;
 const apple = "https://support.apple.com/en-us/108300";
 
 export const metadata: Metadata = pageMetadata(guide.path, {
-  title: "Running with Apple Watch without an iPhone: GPS and offline music",
+  title: "Can I Run With Apple Watch Without My iPhone or Cellular?",
   description: guide.description,
   authors: [{ name: "RunToMax", url: "https://runtomax.com/" }],
   openGraph: { type: "article", publishedTime: guide.published, modifiedTime: guide.updated },

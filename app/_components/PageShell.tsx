@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/app/_lib/contact";
-import { APP_STORE_URL, FR_APP_STORE_URL } from "@/app/_lib/site";
+import { WEBSITE_STORE_URL, FR_WEBSITE_STORE_URL } from "@/app/_lib/site";
 
 type Lang = "en" | "fr";
 
@@ -67,7 +67,7 @@ const STRINGS = {
   },
 } as const;
 
-export default function PageShell({ lang, eyebrow, title, intro, alternate, updated, storeUrl = lang === "fr" ? FR_APP_STORE_URL : APP_STORE_URL, children }: PageShellProps) {
+export default function PageShell({ lang, eyebrow, title, intro, alternate, updated, storeUrl = lang === "fr" ? FR_WEBSITE_STORE_URL : WEBSITE_STORE_URL, children }: PageShellProps) {
   const t = STRINGS[lang];
   const updatedLabel = new Date(updated).toLocaleDateString(lang === "en" ? "en-US" : "fr-FR", {
     year: "numeric",

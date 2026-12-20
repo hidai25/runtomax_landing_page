@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { publishedGuides } from "@/app/_lib/guides";
-import { APP_STORE_VERSION, SITE_URL } from "@/app/_lib/site";
+import { APP_STORE_VERSION, SITE_URL, workoutAccess } from "@/app/_lib/site";
 
 export const dynamic = "force-static";
 
@@ -11,7 +11,7 @@ export async function GET() {
     `- [${guide.title}](${SITE_URL}${guide.path}): ${guide.description}`
   );
   return new Response([
-    overview.trimEnd().replace("{{APP_STORE_VERSION}}", APP_STORE_VERSION), "", "## Running guides", "",
-    `[Browse the Apple Watch running guides](${SITE_URL}/guides/)`, "", ...links, "",
+    overview.trimEnd().replace("{{APP_STORE_VERSION}}", APP_STORE_VERSION).replace("{{WORKOUT_ACCESS}}", workoutAccess.en), "", "## Running guides", "",
+    `[Browse the Apple Watch running guides](${SITE_URL}/guides/)`, `[Guides en français](${SITE_URL}/fr/guides/)`, "", ...links, "",
   ].join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

@@ -6,12 +6,12 @@ export const dynamic = "force-static";
 
 // Dates reflect substantive page revisions, not the time of deployment.
 const CONTENT_DATES: Record<string, string> = {
-  "/": "2026-11-19", "/fr/": "2026-11-21",
-  "/features/apple-watch/": "2026-12-12", "/fr/fonctionnalites/apple-watch/": "2026-12-12",
+  "/": "2026-12-21", "/fr/": "2026-12-21",
+  "/features/apple-watch/": "2026-12-21", "/fr/fonctionnalites/apple-watch/": "2026-12-21",
   "/features/garmin/": "2026-11-21", "/fr/fonctionnalites/garmin/": "2026-11-21",
-  "/features/coaching-from-apple-health/": "2026-11-02", "/fr/fonctionnalites/coaching-apple-sante/": "2026-11-02",
+  "/features/coaching-from-apple-health/": "2026-12-21", "/fr/fonctionnalites/coaching-apple-sante/": "2026-12-21",
   "/features/race-plans/": "2026-09-22", "/fr/fonctionnalites/plans-de-course/": "2026-09-22",
-  "/faq/": "2026-11-23", "/fr/faq/": "2026-11-19",
+  "/faq/": "2026-12-21", "/fr/faq/": "2026-12-21",
   "/accuracy/": "2026-11-02", "/fr/precision/": "2026-11-02",
 };
 
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   const legal: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/support/`, lastModified: new Date("2026-11-02"), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_URL}/privacy/`, lastModified: new Date("2026-11-12"), changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE_URL}/privacy/`, lastModified: new Date("2026-12-21"), changeFrequency: "yearly", priority: 0.4 },
     { url: `${SITE_URL}/terms/`, lastModified: new Date("2026-10-31"), changeFrequency: "yearly", priority: 0.4 },
   ];
   // Training plans: English only for now.

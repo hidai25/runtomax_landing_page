@@ -1,3 +1,4 @@
+import { clock, readings } from "../running-pace-calculator/pace";
 import GuideDetails from "@/app/_components/GuideDetails";
 import { guides } from "@/app/_lib/guides";
 import { GUIDE_STORE_URL, pageMetadata } from "@/app/_lib/site";
@@ -33,6 +34,24 @@ export default function HalfMarathonPaceGuide() {
         <p>Unsure which finish time to pick? Try your last 5K or 10K result in the <Link href={guides.halfMarathonPredictor.path}>half marathon time predictor</Link>.</p>
         <p>Have a specific time in mind, down to the second? Choose <strong>Half</strong> in the <Link href={guides.paceCalculator.path}>running pace calculator</Link> and enter your own finish goal.</p>
         <p>Want to follow that time on your wrist? <Link href={guides.targetPace.path}>Set a target pace on Apple Watch</Link> and try the 2:15 example at halfway.</p>
+        <h2>Common half marathon finish times</h2>
+        <p>For a 2:15 finish, for instance, look for about 1:04:00 at 10 km. These checkpoints assume even pacing over 21.0975 km. Each time is rounded separately.</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm tabular-nums">
+            <caption className="sr-only">Average pace and elapsed time at 10 km by half marathon goal</caption>
+            <thead><tr><th scope="col">Finish</th><th scope="col">Per km</th><th scope="col">Per mile</th><th scope="col">10 km</th></tr></thead>
+            <tbody>
+              {[6300, 7170, 7200, 8100, 9000].map(seconds => {
+                const pace = seconds / 21.0975;
+                const row = readings(21.0975, pace);
+                return <tr key={seconds} className="border-t border-white/15">
+                  <th className="py-3" scope="row">{row.finish}</th>
+                  <td>{row.km}</td><td>{row.mile}</td><td>{clock(10 * pace)}</td>
+                </tr>;
+              })}
+            </tbody>
+          </table>
+        </div>
         <h2>What if I’m ahead or behind at 5 km?</h2>
         <p>A runner who had twice finished around 2:06 asked whether to bank time early for a sub-two finish. They had been losing pace in the last quarter. For that runner, the first checkpoint is a useful way to spot another fast start. At 27:30 for 5 km, you’re already 49 seconds ahead of the 1:59:30 schedule. There’s room to ease back towards goal pace. <a href="https://www.reddit.com/r/UKRunners/comments/1ry8zpt/sub_2hr_hm_pacing_advice/">Read the runner’s pacing question.</a></p>
         <p>If you reach 5 km in 28:49, you’re 30 seconds behind that schedule. You have just over 16 km left. Spread across that distance, the gap is about two seconds per kilometre. On a hilly course, use the next comparable stretch to reassess your effort.</p>

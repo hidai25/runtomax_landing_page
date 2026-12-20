@@ -21,3 +21,11 @@ Use the same completed Monday through Sunday in all three tools. Record the firs
 3. In App Store Connect Analytics, filter First-Time Downloads by the `website-guides` campaign. Record a single total across guides and languages. Record withheld or unavailable data explicitly and check a trailing 28-day range separately when the weekly figure is hidden. Keep historical campaigns separate when comparing periods.
 
 Use the shared English or French guide store URL for every article link and give each placement a stable, unique HTML ID beginning with `app-store-`. The Apple campaign stays the same across placements. [Apple campaign reporting](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)
+
+## December 21, 2026 · Website measurement
+
+Guide taps keep `guide_app_store_click` and the `website-guides` campaign. The English treadmill link now uses `app-store-treadmill-next-run`. Its former position used `app-store-treadmill-health`, which the French article still uses.
+
+Homepage, hub, FAQ and feature links use `website_app_store_click` and `website`. The English homepage has `app-store-nav`, `app-store-hero`, `app-store-pricing` and `app-store-footer`. The separate beginner plan campaign stays separate. Both custom events require analytics consent and send a clean page URL, the placement ID and a known store URL. Count each event once and check Link ID in GA4 Explore before comparing positions.
+
+Compare complete weeks using distinct consenting users who tapped divided by distinct consenting viewers of the same page in the same segment. Keep Google clicks and Apple first downloads separate. Log raw counts and avoid inferring installs when Apple withholds the campaign breakdown.
