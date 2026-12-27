@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/app/_lib/contact";
 export const metadata: Metadata = pageMetadata("/terms/", {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of the RunToMax app and any subscriptions purchased through it.",
+    "The terms that govern your use of the RunToMax app and any purchases made through it.",
   alternates: { canonical: "/terms/" },
   robots: { index: true, follow: true },
 });
@@ -15,11 +15,11 @@ export default function TermsPage() {
   return (
     <LegalLayout
       title="Terms of Service"
-      effectiveDate="November 30, 2026"
+      effectiveDate="December 27, 2026"
       intro={
         <p>
           These Terms govern your use of the RunToMax iPhone and Apple Watch
-          app and any subscriptions you buy through it. Please read them. If
+          app and any purchases you make through it. Please read them. If
           you don&apos;t agree, don&apos;t use the app.
         </p>
       }
@@ -79,7 +79,7 @@ export default function TermsPage() {
         non-commercial use. All rights not expressly granted are reserved.
       </p>
 
-      <h2>5. Free use, earlier offers, trials and subscriptions</h2>
+      <h2>5. Free use, earlier offers, trials, subscriptions and Lifetime</h2>
       <p>
         <strong>Basic use is free and does not require a purchase.</strong>{" "}
         Basic includes recording Outdoor and Treadmill runs on Apple Watch
@@ -116,12 +116,26 @@ export default function TermsPage() {
         billing options. Pro includes ongoing coaching, training plans,
         structured sessions, routes, deeper analysis, customizable Watch
         screens, supported sensor features and cloud coaching; cloud coaching
-        is not sold as a separate subscription, and no Lifetime purchase is
-        offered. Pricing, billing cycles and any introductory offer you are
-        eligible for are shown in the app before purchase and on your Apple ID
+        is not sold as a separate subscription. Pricing, billing cycles and
+        any introductory offer you are eligible for are shown in the app before purchase and on your Apple ID
         subscription page. If your subscription ends, Basic use continues and
         your saved runs, exports and previously earned analysis remain
         available.
+      </p>
+      <p>
+        <strong>Lifetime.</strong> Availability depends on the version of the
+        app. Where offered, Lifetime is a one-time purchase through Apple. You
+        pay once, it does not renew, and it lasts for as long as we offer
+        RunToMax. The app shows the price before you buy. Lifetime includes
+        everything in RunToMax Pro except the features that use cloud AI:
+        cloud coaching notes, the custom plan maker and AI reading of pasted
+        workouts. Those come only with a monthly or annual subscription. With
+        Lifetime, Apple Intelligence writes your coaching notes on your iPhone
+        where it is available and turned on; otherwise the app writes them
+        with its own rules, without AI. Buying Lifetime does not cancel a
+        subscription you already have. You need to cancel it yourself, as
+        described below. You can restore Lifetime on another device signed in
+        to the same Apple Account.
       </p>
       <p>
         Apple processes all payments. Your purchase is also subject to{" "}
@@ -171,7 +185,7 @@ export default function TermsPage() {
           limits, or other safeguards protecting cloud coaching.
         </li>
         <li>
-          Resell, rent, or sublicense the app or your subscription.
+          Resell, rent, or sublicense the app or your purchases.
         </li>
       </ul>
 
