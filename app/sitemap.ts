@@ -26,8 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   const legal: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/support/`, lastModified: new Date("2026-11-02"), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${SITE_URL}/privacy/`, lastModified: new Date("2026-12-21"), changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE_URL}/terms/`, lastModified: new Date("2026-10-31"), changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE_URL}/privacy/`, lastModified: new Date("2026-12-27"), changeFrequency: "yearly", priority: 0.4 },
+    { url: `${SITE_URL}/terms/`, lastModified: new Date("2026-12-27"), changeFrequency: "yearly", priority: 0.4 },
   ];
   // Training plans: English only for now.
   const plans: MetadataRoute.Sitemap = [

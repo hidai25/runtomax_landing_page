@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      effectiveDate="December 21, 2026"
+      effectiveDate="December 27, 2026"
       intro={
         <p>
           RunToMax is a running app for iPhone and Apple Watch. It does not
@@ -49,7 +49,8 @@ export default function PrivacyPage() {
           Basic recording is free and needs no purchase. Pro is one Apple
           subscription, offered monthly or annually, for ongoing coaching,
           including optional cloud coaching. An Apple free trial may be available
-          to eligible subscribers.
+          to eligible subscribers. Where offered, Lifetime is a one-time
+          purchase of Pro without cloud coaching.
         </li>
         <li>
           Cloud coaching is off until you explicitly opt in. It sends a
@@ -76,8 +77,8 @@ export default function PrivacyPage() {
           <a href="#strava">Strava disclosure</a> below.
         </li>
         <li>
-          App Store version 1.4 has no RevenueCat, Lifetime purchase,
-          advertising, or IDFA. Website analytics is optional.
+          App Store version 1.4 has no RevenueCat, advertising, or IDFA.
+          Website analytics is optional.
         </li>
       </ul>
 
@@ -493,6 +494,15 @@ export default function PrivacyPage() {
         uses its deterministic on-device coaching instead.
       </p>
       <p>
+        Lifetime, where offered, does not include cloud coaching. If you own
+        Lifetime without a Pro subscription, RunToMax does not send your
+        coaching data to Google Gemini. Apple&apos;s on-device model (Apple
+        Intelligence) writes your coaching notes on your iPhone where it is
+        available and turned on; otherwise the app uses its own rules, without
+        AI. Garmin data is used for this only with the separate consent
+        described in the <a href="#garmin-ai">Garmin data and AI</a> section.
+      </p>
+      <p>
         When enabled, RunToMax prepares a minimized coaching context from
         finalized, validated facts. It may include pace, heart-rate summaries,
         cadence, elevation gain, running-form averages, time in heart-rate
@@ -598,11 +608,13 @@ export default function PrivacyPage() {
         it off stops these requests.
       </p>
 
-      <h3>Subscriptions and the coached-run offer</h3>
+      <h3>Subscriptions, Lifetime and the coached-run offer</h3>
       <p>
         Basic recording needs no purchase. RunToMax offers Pro as a monthly or
         annual auto-renewing subscription through Apple StoreKit; Pro includes
-        ongoing coaching and cloud coaching. To offer the three free coached
+        ongoing coaching and cloud coaching. Where offered, Lifetime is a
+        one-time purchase through Apple StoreKit that includes Pro without
+        cloud coaching. To offer the three free coached
         runs once per eligible user, the app keeps a minimal local record of
         activation, used-run count and completion in protected storage and the
         device Keychain, mirrored to the paired Apple Watch. That record
@@ -612,9 +624,8 @@ export default function PrivacyPage() {
         check eligibility; it is not sent to RunToMax. Apple processes payment
         and provides the app with purchase and entitlement status. RunToMax never receives your full card number, billing address,
         or Apple ID through StoreKit. Optional Sign in with Apple account sync
-        uses a separate account identifier as explained above. The launch build
-        does not use RevenueCat and does not offer
-        a Lifetime purchase.
+        uses a separate account identifier as explained above. The app does not
+        use RevenueCat.
       </p>
 
       <h3>Bluetooth heart-rate monitors</h3>
@@ -718,7 +729,7 @@ export default function PrivacyPage() {
           <a href="#strava">Strava connection</a> only sends your runs to Strava.
         </li>
         <li>No RevenueCat subscription processing.</li>
-        <li>No Lifetime purchase or separate AI Coaching subscription.</li>
+        <li>No separate AI Coaching subscription.</li>
         <li>
           No RunToMax email/password account. Optional training-history sync
           with Sign in with Apple requires your opt-in.
@@ -745,7 +756,7 @@ export default function PrivacyPage() {
         <li>
           <strong>Google</strong> — optional website analytics after you accept,
           and paid Gemini processing, only after an
-          eligible Pro user explicitly enables cloud coaching ({" "}
+          eligible Pro subscriber explicitly enables cloud coaching ({" "}
           <a
             href="https://policies.google.com/privacy"
             target="_blank"
